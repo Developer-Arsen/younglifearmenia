@@ -54,9 +54,9 @@ const YL_IMAGES = {
   watermelon:      { local:"images/games/games-watermelon.jpg",   remote:"images/games/games-watermelon.jpg" },
   /* Each film's own first frame, served by the Worker from R2, so a
      film's poster is never a photo that also appears on the page. */
-  film25Short:     { local:"/video/25-years-short.webp", remote:"/video/25-years-short.webp" },
-  film25:          { local:"/video/25-years.webp",       remote:"/video/25-years.webp" },
-  filmCampTour:    { local:"/video/camp-tour.webp",      remote:"/video/camp-tour.webp" },
+  film25Short:     { local:"/video/25-years-short.webp?v=2", remote:"/video/25-years-short.webp?v=2" },
+  film25:          { local:"/video/25-years.webp?v=2",       remote:"/video/25-years.webp?v=2" },
+  filmCampTour:    { local:"/video/camp-tour.webp?v=2",      remote:"/video/camp-tour.webp?v=2" },
   way1:      { local:"images/wet-games/wet-games-group-wide.jpg", remote:"images/wet-games/wet-games-group-wide.jpg" },
   way2:      { local:"images/games/games-stilts-team.jpg", remote:"images/games/games-stilts-team.jpg" },
   way3:      { local:"images/archive/archive-stage.jpg", remote:"images/archive/archive-stage.jpg" },
@@ -223,6 +223,7 @@ const YL_VIDEOS = [
   },
   {
     file:   "younglife-2",
+    hd:     false,
     /* TODO: rename this once someone confirms what the film is. */
     title:  "Young Life Armenia",
     blurb:  "<span class=\"ph\">A short description of this film</span>",

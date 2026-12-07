@@ -56,9 +56,9 @@ const YL_IMAGES = {
   watermelon:      { local:"images/games/games-watermelon.jpg",   remote:"images/games/games-watermelon.jpg" },
   /* Each film's own first frame, served by the Worker from R2, so a
      film's poster is never a photo that also appears on the page. */
-  film25Short:     { local:"/video/25-years-short.webp", remote:"/video/25-years-short.webp" },
-  film25:          { local:"/video/25-years.webp",       remote:"/video/25-years.webp" },
-  filmCampTour:    { local:"/video/camp-tour.webp",      remote:"/video/camp-tour.webp" },
+  film25Short:     { local:"/video/25-years-short.webp?v=2", remote:"/video/25-years-short.webp?v=2" },
+  film25:          { local:"/video/25-years.webp?v=2",       remote:"/video/25-years.webp?v=2" },
+  filmCampTour:    { local:"/video/camp-tour.webp?v=2",      remote:"/video/camp-tour.webp?v=2" },
   way1:      { local:"images/wet-games/wet-games-group-wide.jpg", remote:"images/wet-games/wet-games-group-wide.jpg" },
   way2:      { local:"images/games/games-stilts-team.jpg", remote:"images/games/games-stilts-team.jpg" },
   way3:      { local:"images/archive/archive-stage.jpg", remote:"images/archive/archive-stage.jpg" },
@@ -225,6 +225,7 @@ const YL_VIDEOS = [
   },
   {
     file:   "younglife-2",
+    hd:     false,
     /* TODO: rename this once someone confirms what the film is. */
     title:  "Young Life Armenia",
     blurb:  "<span class=\"ph\">A short description of this film</span>",
@@ -735,6 +736,15 @@ YL.videos = (function () {
      them; if every one 404s — which is what happens before the file
      has been added — the poster comes back with a line explaining
      why, instead of a black rectangle. */
+  /* 1080p only when it would show: a frame wider than ~1100 real
+     pixels (a laptop, or a large phone held sideways), never on
+     Save-Data. Films without a 1080p copy (hd:false) stay at 720p. */
+  function wantsHd(slot, video) {
+    if (video.hd === false) return false;
+    if (navigator.connection && navigator.connection.saveData) return false;
+    return slot.clientWidth * (window.devicePixelRatio || 1) > 1100;
+  }
+
   function playFile(slot, video) {
     const player = document.createElement("video");
     player.className = "vplayer";
@@ -749,7 +759,7 @@ YL.videos = (function () {
     let failed = 0;
     VIDEO_FORMATS.forEach(format => {
       const source = document.createElement("source");
-      source.src = VIDEO_DIR + video.file + "." + format.ext;
+      source.src = VIDEO_DIR + video.file + (format.ext === "webm" && wantsHd(slot, video) ? "-hd" : "") + "." + format.ext;
       if (format.type) source.type = format.type;
       source.addEventListener("error", () => {
         failed += 1;
