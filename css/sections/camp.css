@@ -22,14 +22,6 @@
 .camp-hero h2{max-width:14ch}
 .camp-hero .lead{color:rgba(251,247,239,.86);margin-top:1.1rem}
 
-/* ---- 06: the photo grid under the camp text ---- */
-.camp-strip{
-  display:grid;gap:1rem;
-  grid-template-columns:1fr;               /* breakpoints in responsive.css */
-  margin-top:clamp(2.5rem,5vw,3.5rem);
-}
-.camp-strip figure{margin:0}
-.camp-strip .media{aspect-ratio:3/4;border-radius:var(--r-md)}
 
 /* 06: the camp tour film, between the camp header and the text. */
 .camp-film-wrap{padding-top:clamp(2.5rem,5vw,4rem)}
@@ -42,6 +34,3 @@
 .camp-aerial{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .camp-aerial.is-playing{opacity:1}
 
-/* 06: two lines about the camp above the photo grid. */
-.camp-more{padding-top:clamp(2rem,4vw,3rem)}
-.camp-text{max-width:62ch;margin:0 0 2rem;font-size:var(--fs-base)}

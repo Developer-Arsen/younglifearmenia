@@ -1,6 +1,5 @@
 /* All breakpoints in one place: 600 / 900 / 1180 / 1280 / 1440 up, plus the small-phone overrides. Everything above is written mobile-first. */
 @media (min-width:600px){
-  .camp-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bn{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
   .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .colour-set{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -24,7 +23,6 @@
   .reels-grid{grid-template-columns:repeat(4,1fr)}
   .wall{grid-template-columns:repeat(4,minmax(0,1fr));--wall-gap:1rem}
   .minis{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .camp-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .header .btn--donate{display:inline-flex}
   .story-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
   .story-photos{grid-template-columns:minmax(0,1fr);gap:2rem}
@@ -85,7 +83,6 @@
 @media (min-width:1280px){
   .reels-grid{grid-template-columns:repeat(5,1fr)}
   .wall{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .parts{grid-template-columns:repeat(4,minmax(0,1fr))}
   /* The gallery has no breakpoint: its grid is auto-fill, so it steps
      1 -> 4 columns by itself. See css/sections/gallery.css. */
   .story-grid{gap:4.5rem}
