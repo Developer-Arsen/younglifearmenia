@@ -28,9 +28,8 @@ YL.reelsFeed = (function () {
       '<p class="reel-error" hidden>This video cannot play on this device.</p>';
     const video = el.firstChild;
     video.poster = "/reels/" + reel.id + ".webp";
-    video.dataset.src = "/reels/" + reel.id + ".webm";
+    video.dataset.reel = reel.id;
     el.querySelector(".reel-title").textContent = reel.title;
-    video.addEventListener("error", () => { el.querySelector(".reel-error").hidden = false; });
     video.addEventListener("click", () => (video.paused ? play(video) : video.pause()));
     watcher.observe(el);
     return el;
@@ -46,16 +45,17 @@ YL.reelsFeed = (function () {
     }
   }
 
+  /* WebM first, MP4 fallback (js/core/reel-sources.js). The message
+     shows only if neither file can play on this device. */
   function load(video, eager) {
-    if (!video.getAttribute("src")) { video.src = video.dataset.src; }
     video.preload = eager ? "auto" : "metadata";
+    YL.reelSources.attach(video, video.dataset.reel, () => {
+      video.parentNode.querySelector(".reel-error").hidden = false;
+    });
   }
 
   function unload(video) {
-    if (!video.getAttribute("src")) return;
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
+    YL.reelSources.detach(video);
   }
 
   function play(video) {

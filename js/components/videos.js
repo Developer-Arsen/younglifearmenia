@@ -157,7 +157,16 @@ YL.videos = (function () {
     const watcher = new IntersectionObserver(entries => entries.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) {
-        if (!v.getAttribute("src")) v.src = v.dataset.loopSrc;
+        if (!v.querySelector("source")) {
+          /* WebM first, then the same clip as MP4 for older iPhones. */
+          [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(([ext, type]) => {
+            const source = document.createElement("source");
+            source.src = v.dataset.loopSrc.replace(/\.webm$/, "." + ext);
+            source.type = type;
+            v.appendChild(source);
+          });
+          v.load();
+        }
         const p = v.play();
         if (p && p.catch) p.catch(() => {});
       } else v.pause();

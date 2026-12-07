@@ -2,7 +2,7 @@
    Worker entry point. The site and its media, one Worker.
 
    1. /video/<id>.webm|.mp4  -> a film (<id>-hd.webm: 1080p); /video/<id>.webp -> its poster
-   2. /reels/<name>.webm     -> a reel
+   2. /reels/<name>.webm|.mp4 -> a reel (MP4 = fallback)
       /reels/<name>.webp     -> that reel's poster
    3. everything else        -> the static assets in dist/
 
@@ -16,14 +16,14 @@ import { serveMedia } from "./media.js";
 const YEAR = 31536000;
 
 /* The films. webm is 720p (~30-65 MB) for phones; hd is 1080p for
-   large screens; mp4 is the original, the fallback for iPhones that
-   cannot play WebM. */
+   large screens; mp4 is a 720p H.264 copy, the fallback for browsers
+   that cannot play WebM (older iPhones). */
 const FILMS = {
-  "camp-tour":      { webm: "films/camp-tour.webm",      hd: "films/camp-tour-1080-v2.webm",      mp4: "videos/CampTourWithLeeAnn.mp4" },
-  "25-years":       { webm: "films/25-years.webm",       hd: "films/25-years-1080-v2.webm",       mp4: "videos/YoungLife25thbirthdayFullHD.mp4" },
+  "camp-tour":      { webm: "films/camp-tour.webm",      hd: "films/camp-tour-1080-v2.webm",      mp4: "films/camp-tour-720.mp4" },
+  "25-years":       { webm: "films/25-years.webm",       hd: "films/25-years-1080-v2.webm",       mp4: "films/25-years-720.mp4" },
   "younglife-2":    { webm: "films/younglife-2.webm",    mp4: "videos/YoungLife-2-New.mp4" },
-  "25-years-short": { webm: "films/25-years-short.webm", hd: "films/25-years-short-1080-v2.webm" },  /* 04 */
-  "camp-aerial":    { webm: "films/camp-aerial.webm" },     /* 06: silent drone loop */
+  "25-years-short": { webm: "films/25-years-short.webm", hd: "films/25-years-short-1080-v2.webm", mp4: "films/25-years-short-720.mp4" },  /* 04 */
+  "camp-aerial":    { webm: "films/camp-aerial.webm", mp4: "films/camp-aerial-720.mp4" },     /* 06: silent drone loop */
 };
 
 /* Posters are cached for a year, so a new poster gets a new key. */
@@ -60,10 +60,10 @@ export default {
       return serveMedia(request, env, ctx, key, ext === "webm" ? YEAR : 86400);
     }
 
-    /* /reels/hiking-day7.webm and /reels/hiking-day7.webp (its poster) */
-    const m = /^\/reels\/([a-z0-9-]{1,80})\.(webm|webp)$/.exec(path);
+    /* /reels/hiking-day7.webm, .mp4 (the fallback) and .webp (its poster) */
+    const m = /^\/reels\/([a-z0-9-]{1,80})\.(webm|mp4|webp)$/.exec(path);
     if (!m) return notFound();
-    const key = m[2] === "webm" ? "reels/" + m[1] + ".webm" : "reels/" + m[1] + "_poster.webp";
+    const key = m[2] === "webp" ? "reels/" + m[1] + "_poster.webp" : "reels/" + m[1] + "." + m[2];
     return serveMedia(request, env, ctx, key, YEAR);
   },
 };

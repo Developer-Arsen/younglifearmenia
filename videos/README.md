@@ -12,8 +12,11 @@ bucket `younglifearmenia` and reaches visitors only through the Worker
 | URL | R2 key | What |
 |---|---|---|
 | `/video/<id>.webm` | `films/<id>.webm` | film, WebM (~40-65 MB) — tried first |
-| `/video/<id>.mp4` (or `/video/<id>`) | `videos/<Original>.mp4` | film, original MP4 — fallback for old iPhones |
+| `/video/<id>-hd.webm` | `films/<id>-1080-v2.webm` | film, 1080p — large screens only |
+| `/video/<id>.mp4` (or `/video/<id>`) | `films/<id>-720.mp4` | film, 720p H.264 — fallback when WebM can't play |
+| `/video/<id>.webp` | `films/<id>_poster-v3.webp` | film poster |
 | `/reels/<id>.webm` | `reels/<id>.webm` | a reel (~1-15 MB) |
+| `/reels/<id>.mp4` | `reels/<id>.mp4` | the same reel as H.264 — fallback when WebM can't play |
 | `/reels/<id>.webp` | `reels/<id>_poster.webp` | that reel's poster |
 
 Film ids (`camp-tour`, `25-years`, `younglife-2`) are listed in `FILMS` in
@@ -40,7 +43,7 @@ Film ids (`camp-tour`, `25-years`, `younglife-2`) are listed in `FILMS` in
 
 ## To add a reel
 
-1. Convert it (same settings as above) to `<id>.webm` and `<id>_poster.webp`;
+1. Convert it (same settings as above) to `<id>.webm`, `<id>.mp4` (H.264 720p, AAC, `-movflags +faststart`) and `<id>_poster.webp`;
    `<id>` is lowercase letters, digits and dashes.
 2. Upload both:
    ```bash

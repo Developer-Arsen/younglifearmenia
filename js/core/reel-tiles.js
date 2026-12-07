@@ -44,7 +44,7 @@ YL.reelTiles = (function () {
       button.innerHTML = '<img alt="" loading="lazy" decoding="async" width="360" height="640">' +
         '<video muted loop playsinline preload="none" aria-hidden="true"></video>';
       button.firstChild.src = "/reels/" + reel.id + ".webp";
-      button.lastChild.dataset.src = "/reels/" + reel.id + ".webm";
+      button.lastChild.dataset.reel = reel.id;
       button.addEventListener("click", () => YL.dom.emit("reels:open", { index, list }));
       watcher.observe(button);
       return button;
@@ -54,7 +54,7 @@ YL.reelTiles = (function () {
       if (!allowVideo || paused || playing.has(button) || playing.size >= opts.cap()) return;
       const video = button.lastChild;
       playing.add(button);
-      video.src = video.dataset.src;
+      YL.reelSources.attach(video, video.dataset.reel);
       video.addEventListener("playing", () => button.classList.add("is-playing"), { once: true });
       const p = video.play();
       /* Autoplay refused (iPhone low-power mode, browser settings): stay on
@@ -69,9 +69,7 @@ YL.reelTiles = (function () {
       if (!playing.delete(button)) return;
       const video = button.lastChild;
       button.classList.remove("is-playing");
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
+      YL.reelSources.detach(video);
       visible.forEach(start);              // hand the freed slot to a visible poster
     }
 

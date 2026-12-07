@@ -389,6 +389,56 @@ YL.images = (function () {
   return { srcFor, wire, wireAll };
 })();
 
+/* ---- js/core/reel-sources.js ---- */
+/* ============================================================
+   Reel sources: WebM first, MP4 as the fallback.
+   Every reel exists twice in R2 (/reels/<id>.webm and .mp4). The
+   browser plays the first <source> it supports, so most get the
+   smaller WebM and anything that can't play WebM (older iPhones)
+   quietly takes the MP4. Used by the wall, the rows and the feed.
+
+   attach(video, id, onFail)  add both sources (once) and load
+   detach(video)              drop them so the download stops
+   attached(video)            true while sources are in place
+   onFail runs only when neither file can play.
+   ============================================================ */
+window.YL = window.YL || {};
+
+YL.reelSources = (function () {
+  "use strict";
+
+  const FORMATS = [
+    { ext: "webm", type: "video/webm" },
+    { ext: "mp4",  type: "video/mp4" }
+  ];
+
+  function attached(video) {
+    return !!video.querySelector("source");
+  }
+
+  function attach(video, id, onFail) {
+    if (attached(video)) return;
+    FORMATS.forEach((f, i) => {
+      const source = document.createElement("source");
+      source.src = "/reels/" + id + "." + f.ext;
+      source.type = f.type;
+      if (onFail && i === FORMATS.length - 1) source.addEventListener("error", onFail);
+      video.appendChild(source);
+    });
+    video.load();
+  }
+
+  function detach(video) {
+    if (!attached(video)) return;
+    video.pause();
+    YL.dom.$$("source", video).forEach(s => s.remove());
+    video.removeAttribute("src");
+    video.load();
+  }
+
+  return { attach, detach, attached };
+})();
+
 /* ---- js/core/reel-tiles.js ---- */
 /* ============================================================
    Reel tiles: shared by the Home wall and the section rows.
@@ -436,7 +486,7 @@ YL.reelTiles = (function () {
       button.innerHTML = '<img alt="" loading="lazy" decoding="async" width="360" height="640">' +
         '<video muted loop playsinline preload="none" aria-hidden="true"></video>';
       button.firstChild.src = "/reels/" + reel.id + ".webp";
-      button.lastChild.dataset.src = "/reels/" + reel.id + ".webm";
+      button.lastChild.dataset.reel = reel.id;
       button.addEventListener("click", () => YL.dom.emit("reels:open", { index, list }));
       watcher.observe(button);
       return button;
@@ -446,7 +496,7 @@ YL.reelTiles = (function () {
       if (!allowVideo || paused || playing.has(button) || playing.size >= opts.cap()) return;
       const video = button.lastChild;
       playing.add(button);
-      video.src = video.dataset.src;
+      YL.reelSources.attach(video, video.dataset.reel);
       video.addEventListener("playing", () => button.classList.add("is-playing"), { once: true });
       const p = video.play();
       /* Autoplay refused (iPhone low-power mode, browser settings): stay on
@@ -461,9 +511,7 @@ YL.reelTiles = (function () {
       if (!playing.delete(button)) return;
       const video = button.lastChild;
       button.classList.remove("is-playing");
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
+      YL.reelSources.detach(video);
       visible.forEach(start);              // hand the freed slot to a visible poster
     }
 
@@ -815,7 +863,16 @@ YL.videos = (function () {
     const watcher = new IntersectionObserver(entries => entries.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) {
-        if (!v.getAttribute("src")) v.src = v.dataset.loopSrc;
+        if (!v.querySelector("source")) {
+          /* WebM first, then the same clip as MP4 for older iPhones. */
+          [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(([ext, type]) => {
+            const source = document.createElement("source");
+            source.src = v.dataset.loopSrc.replace(/\.webm$/, "." + ext);
+            source.type = type;
+            v.appendChild(source);
+          });
+          v.load();
+        }
         const p = v.play();
         if (p && p.catch) p.catch(() => {});
       } else v.pause();
@@ -878,9 +935,8 @@ YL.reelsFeed = (function () {
       '<p class="reel-error" hidden>This video cannot play on this device.</p>';
     const video = el.firstChild;
     video.poster = "/reels/" + reel.id + ".webp";
-    video.dataset.src = "/reels/" + reel.id + ".webm";
+    video.dataset.reel = reel.id;
     el.querySelector(".reel-title").textContent = reel.title;
-    video.addEventListener("error", () => { el.querySelector(".reel-error").hidden = false; });
     video.addEventListener("click", () => (video.paused ? play(video) : video.pause()));
     watcher.observe(el);
     return el;
@@ -896,16 +952,17 @@ YL.reelsFeed = (function () {
     }
   }
 
+  /* WebM first, MP4 fallback (js/core/reel-sources.js). The message
+     shows only if neither file can play on this device. */
   function load(video, eager) {
-    if (!video.getAttribute("src")) { video.src = video.dataset.src; }
     video.preload = eager ? "auto" : "metadata";
+    YL.reelSources.attach(video, video.dataset.reel, () => {
+      video.parentNode.querySelector(".reel-error").hidden = false;
+    });
   }
 
   function unload(video) {
-    if (!video.getAttribute("src")) return;
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
+    YL.reelSources.detach(video);
   }
 
   function play(video) {
