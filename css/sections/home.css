@@ -14,9 +14,10 @@
   position:absolute;left:0;right:0;top:0;height:100svh;z-index:2;
   display:flex;flex-direction:column;justify-content:flex-end;
   padding-bottom:clamp(3rem,9vh,6rem);color:var(--cream);pointer-events:none;
+  text-shadow:0 2px 16px rgba(3,38,56,.7);
 }
 .home-in a,.home-in button{pointer-events:auto}
-.home h1{max-width:14ch;text-shadow:0 2px 26px rgba(3,38,56,.45)}
+.home h1{max-width:14ch}
 .home .lead{color:var(--part-text);max-width:44ch;margin-top:1.25rem;font-weight:500}
 .home-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
 .home-more{position:relative;z-index:2;padding-block:1.5rem 3.5rem;text-align:center}

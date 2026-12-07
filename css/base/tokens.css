@@ -71,7 +71,7 @@
   --row-tile:clamp(150px,40vw,220px);   /* a tile in a section's reel row */
 
   /* 01 Home: darkens the bottom of the reel wall under the headline. */
-  --home-shade:linear-gradient(180deg,rgba(3,38,56,.5) 0%,rgba(3,38,56,0) 20%,rgba(3,38,56,0) 40%,rgba(3,38,56,.8) 72%,rgba(3,38,56,.95) 100%);
+  --home-shade:linear-gradient(180deg,rgba(3,38,56,.45) 0%,rgba(3,38,56,0) 14%,rgba(3,38,56,.2) 30%,rgba(3,38,56,.84) 50%,rgba(3,38,56,.95) 68%,rgba(3,38,56,.97) 100%);
 
   /* 09 How to become a part: the four tiles (Pray, Share, Come & see, Give). */
   --part-gold:#8A5A12;

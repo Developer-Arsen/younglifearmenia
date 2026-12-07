@@ -73,7 +73,7 @@
   --row-tile:clamp(150px,40vw,220px);   /* a tile in a section's reel row */
 
   /* 01 Home: darkens the bottom of the reel wall under the headline. */
-  --home-shade:linear-gradient(180deg,rgba(3,38,56,.5) 0%,rgba(3,38,56,0) 20%,rgba(3,38,56,0) 40%,rgba(3,38,56,.8) 72%,rgba(3,38,56,.95) 100%);
+  --home-shade:linear-gradient(180deg,rgba(3,38,56,.45) 0%,rgba(3,38,56,0) 14%,rgba(3,38,56,.2) 30%,rgba(3,38,56,.84) 50%,rgba(3,38,56,.95) 68%,rgba(3,38,56,.97) 100%);
 
   /* 09 How to become a part: the four tiles (Pray, Share, Come & see, Give). */
   --part-gold:#8A5A12;
@@ -186,7 +186,7 @@ b.ph{display:inline-block}
 .btn--donate:hover{background:var(--green-strong);box-shadow:0 10px 26px rgba(3,38,56,.3)}
 .btn--solid{background:var(--brand-800);color:var(--cream)}
 .btn--solid:hover{background:var(--brand-700)}
-.btn--outline{border-color:currentColor;color:var(--brand-800)}
+.btn--outline{background:transparent;border-color:currentColor;color:var(--brand-800)}
 .btn--outline:hover{background:var(--brand-800);color:var(--cream);border-color:var(--brand-800)}
 .on-dark .btn--outline,.hero .btn--outline,.cta .btn--outline{color:var(--cream)}
 .on-dark .btn--outline:hover,.hero .btn--outline:hover,.cta .btn--outline:hover{background:var(--cream);color:var(--brand-900);border-color:var(--cream)}
@@ -487,9 +487,10 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   position:absolute;left:0;right:0;top:0;height:100svh;z-index:2;
   display:flex;flex-direction:column;justify-content:flex-end;
   padding-bottom:clamp(3rem,9vh,6rem);color:var(--cream);pointer-events:none;
+  text-shadow:0 2px 16px rgba(3,38,56,.7);
 }
 .home-in a,.home-in button{pointer-events:auto}
-.home h1{max-width:14ch;text-shadow:0 2px 26px rgba(3,38,56,.45)}
+.home h1{max-width:14ch}
 .home .lead{color:var(--part-text);max-width:44ch;margin-top:1.25rem;font-weight:500}
 .home-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
 .home-more{position:relative;z-index:2;padding-block:1.5rem 3.5rem;text-align:center}

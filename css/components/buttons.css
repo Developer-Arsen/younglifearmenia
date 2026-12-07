@@ -17,7 +17,7 @@
 .btn--donate:hover{background:var(--green-strong);box-shadow:0 10px 26px rgba(3,38,56,.3)}
 .btn--solid{background:var(--brand-800);color:var(--cream)}
 .btn--solid:hover{background:var(--brand-700)}
-.btn--outline{border-color:currentColor;color:var(--brand-800)}
+.btn--outline{background:transparent;border-color:currentColor;color:var(--brand-800)}
 .btn--outline:hover{background:var(--brand-800);color:var(--cream);border-color:var(--brand-800)}
 .on-dark .btn--outline,.hero .btn--outline,.cta .btn--outline{color:var(--cream)}
 .on-dark .btn--outline:hover,.hero .btn--outline:hover,.cta .btn--outline:hover{background:var(--cream);color:var(--brand-900);border-color:var(--cream)}
