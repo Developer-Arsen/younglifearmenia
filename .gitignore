@@ -1,7 +1,8 @@
 # Build output
-# dist/ is the deploy artifact for wrangler; it must be committed
-# unless the Cloudflare build command runs ./build.sh first.
-dist/
+# dist/ IS committed: Cloudflare deploys the repo's dist/ on every push
+# (no build step), about a minute after any manual `wrangler deploy`.
+# Run ./build.sh and commit dist/ with every change, or new files
+# (photos!) go missing from the live site.
 node_modules/
 
 # OS
