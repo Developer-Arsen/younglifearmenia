@@ -633,7 +633,7 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 
 
 /* 06: the camp tour film, between the camp header and the text. */
-.camp-film-wrap{padding-top:clamp(2.5rem,5vw,4rem)}
+.camp-film-wrap{padding-block:clamp(2.5rem,5vw,4rem)}
 .camp-film{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--brand-900)}
 .camp-film .media{aspect-ratio:16/9;border-radius:0}
 .camp-film-wrap .photo-cap{margin-top:.75rem}
