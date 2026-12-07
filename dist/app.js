@@ -996,6 +996,267 @@ YL.videos = (function () {
   return { init };
 })();
 
+/* ---- js/reels/feed.js ---- */
+/* ============================================================
+   Reels feed — full screen, swipe up for the next one.
+   Opens on "reels:open" {index}. Slides are added 10 at a time.
+
+   What keeps it light on an old phone:
+   - only the reel on screen plays; the next two preload;
+   - reels more than three away are unloaded (src removed), so
+     memory stays flat however far somebody scrolls;
+   - every slide shows its poster until its video is ready.
+   Starts muted (browsers block autoplay with sound); one tap on
+   the sound button unmutes this and every following reel.
+   ============================================================ */
+window.YL = window.YL || {};
+
+YL.reelsFeed = (function () {
+  "use strict";
+
+  const PAGE = 10, PRELOAD = 2, KEEP = 3;
+  let reels = [], slides = [], muted = true, active = -1;
+  let feed, track, soundBtn, watcher;
+
+  function slide(reel) {
+    const el = document.createElement("section");
+    el.className = "reel";
+    el.innerHTML =
+      '<video class="reel-video" playsinline loop muted preload="none"></video>' +
+      '<p class="reel-title"></p>' +
+      '<p class="reel-error" hidden>This video cannot play on this device.</p>';
+    const video = el.firstChild;
+    video.poster = "/reels/" + reel.id + ".webp";
+    video.dataset.src = "/reels/" + reel.id + ".webm";
+    el.querySelector(".reel-title").textContent = reel.title;
+    video.addEventListener("error", () => { el.querySelector(".reel-error").hidden = false; });
+    video.addEventListener("click", () => (video.paused ? play(video) : video.pause()));
+    watcher.observe(el);
+    return el;
+  }
+
+  function addPage() {
+    const start = slides.length, end = Math.min(start + PAGE, reels.length);
+    for (let i = start; i < end; i++) {
+      const el = slide(reels[i]);
+      el.dataset.index = i;
+      slides.push(el);
+      track.appendChild(el);
+    }
+  }
+
+  function load(video, eager) {
+    if (!video.getAttribute("src")) { video.src = video.dataset.src; }
+    video.preload = eager ? "auto" : "metadata";
+  }
+
+  function unload(video) {
+    if (!video.getAttribute("src")) return;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+
+  function play(video) {
+    video.muted = muted;
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
+  function activate(index) {
+    if (index === active) return;
+    active = index;
+    if (index >= slides.length - PRELOAD - 1) addPage();
+    slides.forEach((el, i) => {
+      const video = el.firstChild, d = i - index;
+      if (d === 0) { load(video, true); play(video); }
+      else if (d > 0 && d <= PRELOAD) { video.pause(); load(video, true); }
+      else if (Math.abs(d) > KEEP) unload(video);
+      else video.pause();
+    });
+  }
+
+  function open(index) {
+    while (slides.length <= index + PRELOAD && slides.length < reels.length) addPage();
+    feed.hidden = false;
+    YL.dom.lockScroll();
+    history.pushState({ reelsFeed: true }, "");
+    track.scrollTop = slides[index].offsetTop;
+    activate(index);
+    YL.dom.$("#feed-close").focus();
+  }
+
+  function close() {
+    if (feed.hidden) return;
+    slides.forEach(el => unload(el.firstChild));
+    feed.hidden = true;
+    active = -1;
+    YL.dom.unlockScroll();
+    YL.dom.emit("reels:closed");
+  }
+
+  function toggleSound() {
+    muted = !muted;
+    soundBtn.setAttribute("aria-pressed", String(!muted));
+    soundBtn.setAttribute("aria-label", muted ? "Turn sound on" : "Turn sound off");
+    soundBtn.textContent = muted ? "🔇" : "🔊";
+    const current = slides[active] && slides[active].firstChild;
+    if (current) play(current);
+  }
+
+  function init(list) {
+    feed = YL.dom.$("#feed");
+    track = YL.dom.$("#feed-track");
+    soundBtn = YL.dom.$("#feed-sound");
+    if (!feed || !track) return;
+    reels = list;
+
+    /* The slide that is at least 60% on screen is the one playing. */
+    watcher = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) activate(Number(e.target.dataset.index)); });
+    }, { root: track, threshold: 0.6 });
+
+    YL.dom.on("reels:open", e => open(e.detail.index));
+    soundBtn.addEventListener("click", toggleSound);
+    /* Close = go back, so the phone's back button closes the feed too. */
+    YL.dom.$("#feed-close").addEventListener("click", () => history.back());
+    window.addEventListener("popstate", close);
+    document.addEventListener("keydown", e => {
+      if (feed.hidden) return;
+      if (e.key === "Escape") history.back();
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const next = Math.max(0, active + (e.key === "ArrowDown" ? 1 : -1));
+        if (slides[next]) track.scrollTo({ top: slides[next].offsetTop, behavior: "smooth" });
+      }
+    });
+  }
+
+  return { init };
+})();
+
+/* ---- js/components/reel-wall.js ---- */
+/* ============================================================
+   Reel wall — the moving columns of reels under the hero.
+   Built from reels.json: the first COLS x PER_COL reels, spread
+   over columns that drift slowly up or down (CSS animation, each
+   column's tiles repeated once so the loop has no seam).
+
+   Tiles on screen play muted; the rest are posters. At most
+   cap() play at once (fewer on phones), and none on Save-Data
+   or reduced motion. Tapping a tile announces "reels:open" and
+   the full-screen feed (js/reels/feed.js) takes over.
+   ============================================================ */
+window.YL = window.YL || {};
+
+YL.reelWall = (function () {
+  "use strict";
+
+  const COLS = 5, PER_COL = 6;
+  const visible = new Set(), playing = new Set();
+  let wall, watcher, allowVideo = true, paused = false;
+
+  const cap = () => (window.innerWidth >= 900 ? 8 : 3);
+
+  function tile(reel, index, copy) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "wall-tile";
+    button.setAttribute("aria-label", "Play: " + reel.title);
+    if (copy) { button.tabIndex = -1; button.setAttribute("aria-hidden", "true"); }
+    button.innerHTML = '<img alt="" loading="lazy" decoding="async" width="360" height="640">' +
+      '<video muted loop playsinline preload="none" aria-hidden="true"></video>';
+    button.firstChild.src = "/reels/" + reel.id + ".webp";
+    button.lastChild.dataset.src = "/reels/" + reel.id + ".webm";
+    button.addEventListener("click", () => YL.dom.emit("reels:open", { index }));
+    return button;
+  }
+
+  function start(button) {
+    if (!allowVideo || paused || playing.has(button) || playing.size >= cap()) return;
+    const video = button.lastChild;
+    playing.add(button);
+    video.src = video.dataset.src;
+    video.addEventListener("playing", () => button.classList.add("is-playing"), { once: true });
+    const p = video.play();
+    /* Autoplay refused (iPhone low-power mode, browser settings):
+       stay on posters for the rest of the visit instead of retrying. */
+    if (p && p.catch) p.catch(err => {
+      if (err && err.name === "NotAllowedError") { allowVideo = false; stop(button); }
+    });
+  }
+
+  function stop(button) {
+    if (!playing.delete(button)) return;
+    const video = button.lastChild;
+    button.classList.remove("is-playing");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    visible.forEach(start);              // hand the freed slot to a visible poster
+  }
+
+  function pauseAll() {
+    paused = true;
+    wall.classList.add("is-paused");
+    Array.from(playing).forEach(stop);
+  }
+
+  function resume() {
+    paused = false;
+    wall.classList.remove("is-paused");
+    visible.forEach(start);
+  }
+
+  function build(list) {
+    const cols = [];
+    for (let c = 0; c < COLS; c++) {
+      const col = document.createElement("div");
+      col.className = "wall-col";
+      col.innerHTML = '<div class="wall-track"></div>';
+      cols.push(col);
+      wall.appendChild(col);
+    }
+    const count = Math.min(list.length, COLS * PER_COL);
+    for (let copy = 0; copy < 2; copy++) {
+      for (let i = 0; i < count; i++) {
+        const button = tile(list[i], i, copy === 1);
+        cols[i % COLS].firstChild.appendChild(button);
+        watcher.observe(button);
+      }
+    }
+  }
+
+  function init() {
+    wall = YL.dom.$("#reel-wall");
+    if (!wall) return;
+
+    const saveData = navigator.connection && navigator.connection.saveData;
+    allowVideo = !saveData && !YL.dom.prefersReducedMotion();
+
+    watcher = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { visible.add(e.target); start(e.target); }
+        else { visible.delete(e.target); stop(e.target); }
+      });
+    }, { threshold: 0.5 });
+
+    fetch("/reels.json")
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error("reels.json " + r.status))))
+      .then(list => {
+        build(list);
+        YL.reelsFeed.init(list);
+      })
+      .catch(err => console.error("YL: reel wall failed to load", err));
+
+    YL.dom.on("reels:open", pauseAll);
+    YL.dom.on("reels:closed", resume);
+    document.addEventListener("visibilitychange", () => (document.hidden ? pauseAll() : resume()));
+  }
+
+  return { init };
+})();
+
 /* ---- js/components/testimonials.js ---- */
 /* ============================================================
    Testimonials carousel.
@@ -1163,6 +1424,7 @@ YL.reveal = (function () {
 
   start("gallery",      () => YL.gallery.init());     // builds the masonry markup
   start("videos",       () => YL.videos.init());      // builds the videos section
+  start("reelWall",     () => YL.reelWall.init());    // reel wall + its full-screen feed
   start("images",       () => YL.images.wireAll());   // every remaining <img data-img>
   start("lightbox",     () => YL.lightbox.init());
   start("header",       () => YL.header.init());

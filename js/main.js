@@ -19,6 +19,7 @@
 
   start("gallery",      () => YL.gallery.init());     // builds the masonry markup
   start("videos",       () => YL.videos.init());      // builds the videos section
+  start("reelWall",     () => YL.reelWall.init());    // reel wall + its full-screen feed
   start("images",       () => YL.images.wireAll());   // every remaining <img data-img>
   start("lightbox",     () => YL.lightbox.init());
   start("header",       () => YL.header.init());

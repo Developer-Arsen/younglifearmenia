@@ -12,4 +12,5 @@
   .js .reveal{opacity:1;transform:none}
   .trail li::after{transform:scale(1)}
   .btn:hover,.media--zoom:hover img.loaded{transform:none}
+  .wall-track{animation:none!important}
 }

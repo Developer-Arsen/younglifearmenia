@@ -63,4 +63,9 @@
   --feed-shade:rgba(0,0,0,.72);
   --feed-btn:rgba(0,0,0,.45);
   --feed-btn-hover:rgba(0,0,0,.7);
+
+  /* Reel wall under the hero. */
+  --wall-gap:.75rem;
+  --wall-height:min(85svh,780px);
+  --wall-speed:70s;   /* one full loop of a column */
 }

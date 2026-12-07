@@ -65,6 +65,11 @@
   --feed-shade:rgba(0,0,0,.72);
   --feed-btn:rgba(0,0,0,.45);
   --feed-btn-hover:rgba(0,0,0,.7);
+
+  /* Reel wall under the hero. */
+  --wall-gap:.75rem;
+  --wall-height:min(85svh,780px);
+  --wall-speed:70s;   /* one full loop of a column */
 }
 
 /* ---- css/base/reset.css ---- */
@@ -498,6 +503,40 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 }
 .form-ok[hidden]{display:none}
 
+/* ---- css/components/reel-feed.css ---- */
+/* Full-screen reels feed (js/reels/feed.js). Used on the homepage
+   reel wall and on reels.html. */
+.feed{position:fixed;inset:0;z-index:100;background:var(--feed-bg)}
+.feed[hidden]{display:none}
+.feed-track{
+  height:100%;overflow-y:auto;scroll-snap-type:y mandatory;
+  overscroll-behavior:contain;scrollbar-width:none;
+}
+.feed-track::-webkit-scrollbar{display:none}
+
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.reel-video{width:100%;height:100%;object-fit:contain;display:block;background:var(--feed-bg)}
+.reel-title{
+  position:absolute;left:0;right:0;bottom:0;margin:0;
+  padding:3rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  font-size:var(--fs-base);font-weight:700;color:var(--cream);pointer-events:none;
+  background:linear-gradient(transparent,var(--feed-shade));
+}
+.reel-error{
+  position:absolute;top:50%;left:1rem;right:1rem;transform:translateY(-50%);margin:0;
+  text-align:center;color:var(--cream);font-size:var(--fs-sm);
+}
+.reel-error[hidden]{display:none}
+
+.feed-btn{
+  position:absolute;top:calc(.75rem + env(safe-area-inset-top));z-index:1;
+  width:var(--tap);height:var(--tap);border:0;border-radius:var(--r-pill);cursor:pointer;
+  font-size:var(--fs-lg);line-height:1;color:var(--cream);background:var(--feed-btn);
+}
+.feed-btn:hover,.feed-btn:focus-visible{background:var(--feed-btn-hover)}
+.feed-close{left:.75rem}
+.feed-sound{right:.75rem}
+
 /* ---- css/sections/hero.css ---- */
 /* Hero: full-height photo, headline, two calls to action. */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate}
@@ -520,6 +559,39 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   color:rgba(251,247,239,.75);
 }
 .hero-scroll::after{content:"";display:block;width:1px;height:34px;background:currentColor;margin:.6rem auto 0;opacity:.6}
+
+/* ---- css/sections/reel-wall.css ---- */
+/* Reel wall: moving columns of reels under the hero (js/components/reel-wall.js).
+   How many columns show per screen width lives in css/responsive.css. */
+.reel-wall{background:var(--brand-900);overflow:hidden}
+
+.wall{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wall-gap);
+  height:var(--wall-height);margin-top:2.5rem;padding-inline:var(--wall-gap);overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
+          mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
+}
+.wall-col:nth-child(n+3){display:none}
+
+/* Each track holds its tiles twice; moving it by half (plus half a gap)
+   lands the second copy exactly where the first began, so the loop is seamless. */
+.wall-track{display:flex;flex-direction:column;gap:var(--wall-gap);animation:wall-drift var(--wall-speed) linear infinite}
+.wall-col:nth-child(even) .wall-track{animation-direction:reverse}
+.wall-col:nth-child(3) .wall-track{animation-duration:calc(var(--wall-speed) * 1.2)}
+.wall-col:nth-child(4) .wall-track{animation-duration:calc(var(--wall-speed) * .85)}
+.wall:hover .wall-track,.wall.is-paused .wall-track{animation-play-state:paused}
+@keyframes wall-drift{to{transform:translateY(calc(-50% - var(--wall-gap) / 2))}}
+
+.wall-tile{
+  position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;cursor:pointer;
+  border-radius:var(--r-md);overflow:hidden;background:var(--brand-800);
+}
+.wall-tile img,.wall-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wall-tile video{opacity:0;transition:opacity .4s ease}
+.wall-tile.is-playing video{opacity:1}
+.wall-tile:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+
+.wall-more{margin-top:2.5rem;text-align:center}
 
 /* ---- css/sections/story.css ---- */
 /* Our Story: split editorial layout + the trail timeline. */
@@ -1143,6 +1215,7 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   .js .reveal{opacity:1;transform:none}
   .trail li::after{transform:scale(1)}
   .btn:hover,.media--zoom:hover img.loaded{transform:none}
+  .wall-track{animation:none!important}
 }
 
 /* ---- css/responsive.css ---- */
@@ -1164,9 +1237,13 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .reels-grid{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wall-col:nth-child(3){display:block}
 }
 @media (min-width:900px){
   .reels-grid{grid-template-columns:repeat(4,1fr)}
+  .wall{grid-template-columns:repeat(4,minmax(0,1fr));--wall-gap:1rem}
+  .wall-col:nth-child(4){display:block}
   .camp-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .header .btn--donate{display:inline-flex}
   .story-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
@@ -1230,6 +1307,8 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 }
 @media (min-width:1280px){
   .reels-grid{grid-template-columns:repeat(5,1fr)}
+  .wall{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .wall-col:nth-child(5){display:block}
   /* The gallery has no breakpoint: its grid is auto-fill, so it steps
      1 -> 4 columns by itself. See css/sections/gallery.css. */
   .story-grid{gap:4.5rem}

@@ -93,6 +93,7 @@ YL.reelsFeed = (function () {
     feed.hidden = true;
     active = -1;
     YL.dom.unlockScroll();
+    YL.dom.emit("reels:closed");
   }
 
   function toggleSound() {

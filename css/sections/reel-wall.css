@@ -1,0 +1,31 @@
+/* Reel wall: moving columns of reels under the hero (js/components/reel-wall.js).
+   How many columns show per screen width lives in css/responsive.css. */
+.reel-wall{background:var(--brand-900);overflow:hidden}
+
+.wall{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wall-gap);
+  height:var(--wall-height);margin-top:2.5rem;padding-inline:var(--wall-gap);overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
+          mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
+}
+.wall-col:nth-child(n+3){display:none}
+
+/* Each track holds its tiles twice; moving it by half (plus half a gap)
+   lands the second copy exactly where the first began, so the loop is seamless. */
+.wall-track{display:flex;flex-direction:column;gap:var(--wall-gap);animation:wall-drift var(--wall-speed) linear infinite}
+.wall-col:nth-child(even) .wall-track{animation-direction:reverse}
+.wall-col:nth-child(3) .wall-track{animation-duration:calc(var(--wall-speed) * 1.2)}
+.wall-col:nth-child(4) .wall-track{animation-duration:calc(var(--wall-speed) * .85)}
+.wall:hover .wall-track,.wall.is-paused .wall-track{animation-play-state:paused}
+@keyframes wall-drift{to{transform:translateY(calc(-50% - var(--wall-gap) / 2))}}
+
+.wall-tile{
+  position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;cursor:pointer;
+  border-radius:var(--r-md);overflow:hidden;background:var(--brand-800);
+}
+.wall-tile img,.wall-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wall-tile video{opacity:0;transition:opacity .4s ease}
+.wall-tile.is-playing video{opacity:1}
+.wall-tile:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+
+.wall-more{margin-top:2.5rem;text-align:center}

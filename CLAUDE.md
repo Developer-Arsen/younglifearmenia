@@ -45,6 +45,7 @@ Find the row, open that file, change it. Do not open anything else.
 | Add/remove/reorder gallery photos | `js/config.js` → `YL_GALLERY` (+ a `g.N` caption key in each i18n file) |
 | Add/remove/reorder a film, or its title and caption | `js/config.js` → `YL_VIDEOS` |
 | Move the films to another host (R2, Stream, Drive) | `js/config.js` → `VIDEO_DIR` + the `file`/`drive`/`stream` key on each entry — full steps in `videos/README.md` |
+| The moving reel wall under the hero | `js/components/reel-wall.js` (how many, how many play), `css/sections/reel-wall.css`, speed/height in `css/base/tokens.css` |
 | Add/remove/reorder a reel, or the reels page | `reels.json` (the list), `reels.html`, `js/reels/*.js`, `css/sections/reels.css` — steps in `videos/README.md` |
 | How videos are served (R2, cache, hotlink block) | `src/index.js` + `src/media.js` — see `videos/README.md` |
 | Gallery filtering | `js/components/gallery.js` |
@@ -65,6 +66,7 @@ Only file over 130 lines. Jump straight to the line — do not read from the top
 | 77 | header |
 | 112 | mobile menu |
 | 149 | hero |
+| ~175 | reel wall (`#reels`, built by JS from `reels.json`) |
 | 172 | our story + trail timeline |
 | 239 | 25 years |
 | 291 | pioneer camp |
@@ -121,7 +123,7 @@ sed -i 's/?v=20/?v=21/g' index.html    # then ./build.sh
 loaded the site on `localhost:8000` will happily reuse old files and show you a
 stale, sometimes broken page. The version parameter makes that impossible.
 `build.sh` carries the same number onto `dist/styles.css` and `dist/app.js`.
-Current version: **28**.
+Current version: **29**.
 
 ## Two safety nets, do not remove
 
