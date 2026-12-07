@@ -72,6 +72,7 @@
 
   /* 01 Home: darkens the bottom of the reel wall under the headline. */
   --home-shade:linear-gradient(180deg,rgba(3,38,56,.45) 0%,rgba(3,38,56,0) 14%,rgba(3,38,56,.2) 30%,rgba(3,38,56,.84) 50%,rgba(3,38,56,.95) 68%,rgba(3,38,56,.97) 100%);
+  --home-shade-phone:linear-gradient(180deg,rgba(3,38,56,.45) 0%,rgba(3,38,56,0) 14%,rgba(3,38,56,0) 42%,rgba(3,38,56,.85) 62%,rgba(3,38,56,.96) 78%,rgba(3,38,56,.97) 100%);
 
   /* 09 How to become a part: the four tiles (Pray, Share, Come & see, Give). */
   --part-gold:#8A5A12;

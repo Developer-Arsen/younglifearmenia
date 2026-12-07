@@ -74,6 +74,7 @@
 
   /* 01 Home: darkens the bottom of the reel wall under the headline. */
   --home-shade:linear-gradient(180deg,rgba(3,38,56,.45) 0%,rgba(3,38,56,0) 14%,rgba(3,38,56,.2) 30%,rgba(3,38,56,.84) 50%,rgba(3,38,56,.95) 68%,rgba(3,38,56,.97) 100%);
+  --home-shade-phone:linear-gradient(180deg,rgba(3,38,56,.45) 0%,rgba(3,38,56,0) 14%,rgba(3,38,56,0) 42%,rgba(3,38,56,.85) 62%,rgba(3,38,56,.96) 78%,rgba(3,38,56,.97) 100%);
 
   /* 09 How to become a part: the four tiles (Pray, Share, Come & see, Give). */
   --part-gold:#8A5A12;
@@ -986,8 +987,15 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   /* With the language switcher gone the phone header has room for the
      name again — it was only ever hidden to fit ՀԱՅ | RU | EN. */
   .header-in{gap:.5rem;min-height:72px}
-  .hero .lead{font-size:var(--fs-base)}
   .burger{width:52px;height:52px}
+  /* 01 Home on phones: phone-sized text, so the reels above it show. */
+  .home h1{font-size:clamp(2rem,8.6vw,2.4rem);line-height:1.08;max-width:13ch}
+  .home .eyebrow{font-size:.8rem}
+  .home .lead{font-size:var(--fs-sm);line-height:1.5;margin-top:.75rem}
+  .home-actions{margin-top:1.25rem}
+  .home-actions .btn{min-height:var(--tap);padding:.8rem 1.6rem;font-size:var(--fs-sm)}
+  .home-in{padding-bottom:2.25rem}
+  .home-shade{background:var(--home-shade-phone)}
 }
 @media (max-width:359px){
   :root{--fs-base:1.0625rem;--fs-lg:1.1875rem}
