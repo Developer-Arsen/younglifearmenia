@@ -13,6 +13,4 @@ binding = "ASSETS"
 binding = "MEDIA"
 bucket_name = "younglifearmenia"
 # `wrangler dev` serves the site locally but reads the real bucket.
-# (`wrangler dev --remote` uploads the site files to Cloudflare and
-# caused photos to go missing from a later deploy; don't use it.)
 remote = true
