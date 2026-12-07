@@ -1,103 +1,67 @@
 /* ============================================================
-   Worker entry point.
+   Worker entry point. The site and its media, one Worker.
 
-   Two jobs:
-   1. /video/<id>  -> stream the film out of the private R2
-      bucket, with byte-range support so seeking works.
-   2. everything else -> hand back to the static assets in dist/.
+   1. /video/<id>.webm|.mp4  -> one of the three films
+   2. /reels/<name>.webm     -> a reel
+      /reels/<name>.webp     -> that reel's poster
+   3. everything else        -> the static assets in dist/
 
-   Static assets are served before this Worker runs (assets are
-   matched first unless run_worker_first is set), so in practice
-   only /video/* and genuine 404s reach the code below.
+   The R2 bucket is private and never listable: only the keys
+   built below can be read, and only through this Worker.
+   Static assets are matched before this Worker runs, so in
+   practice only /video/*, /reels/* and genuine 404s reach it.
    ============================================================ */
+import { serveMedia } from "./media.js";
 
-/* The only three keys that can ever be read out of the bucket.
-   A request for anything else is a 404 — the bucket is never
-   browsable and no other object can be addressed. */
-const ALLOWED_VIDEOS = {
-  "camp-tour":   "videos/CampTourWithLeeAnn.mp4",
-  "25-years":    "videos/YoungLife25thbirthdayFullHD.mp4",
-  "younglife-2": "videos/YoungLife-2-New.mp4",
+const YEAR = 31536000;
+
+/* The films. WebM is the small one (~40-65 MB); the original
+   MP4 stays as the fallback for iPhones that cannot play WebM. */
+const FILMS = {
+  "camp-tour":   { webm: "films/camp-tour.webm",   mp4: "videos/CampTourWithLeeAnn.mp4" },
+  "25-years":    { webm: "films/25-years.webm",    mp4: "videos/YoungLife25thbirthdayFullHD.mp4" },
+  "younglife-2": { webm: "films/younglife-2.webm", mp4: "videos/YoungLife-2-New.mp4" },
 };
+
+/* Hosts allowed to embed our media. A request whose Referer is
+   some other site gets a 403, so nobody can hotlink the videos. */
+const OWN_HOSTS = /(^|\.)younglifearmenia\.com$|\.workers\.dev$|^localhost$|^127\.0\.0\.1$/;
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const path = url.pathname;
 
-    if (!url.pathname.startsWith("/video/")) {
+    if (!path.startsWith("/video/") && !path.startsWith("/reels/")) {
       return env.ASSETS.fetch(request);
     }
 
-    const id = url.pathname.slice("/video/".length).replace(/\.(mp4|webm|mov)$/i, "");
-    const key = ALLOWED_VIDEOS[id];
-    if (!key) return new Response("Not found", { status: 404 });
-
-    if (request.method !== "GET" && request.method !== "HEAD") {
-      return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+    const referer = request.headers.get("Referer");
+    if (referer && !OWN_HOSTS.test(safeHost(referer))) {
+      return new Response("Forbidden", { status: 403 });
     }
 
-    const head = await env.MEDIA.head(key);
-    if (!head) return new Response("Not found", { status: 404 });
-
-    const size = head.size;
-    const base = {
-      "Content-Type": "video/mp4",
-      "Accept-Ranges": "bytes",
-      "Cache-Control": "public, max-age=86400",
-    };
-
-    if (request.method === "HEAD") {
-      return new Response(null, { status: 200, headers: { ...base, "Content-Length": String(size) } });
+    if (path.startsWith("/video/")) {
+      /* /video/camp-tour.webm, /video/camp-tour.mp4, /video/camp-tour (= mp4) */
+      const m = /^\/video\/([a-z0-9-]+)(?:\.(webm|mp4))?$/.exec(path);
+      const film = m && FILMS[m[1]];
+      if (!film) return notFound();
+      const ext = m[2] || "mp4";
+      return serveMedia(request, env, ctx, film[ext], ext === "webm" ? YEAR : 86400);
     }
 
-    /* Range request: what the browser sends when someone drags the
-       scrubber. Without a 206 here, seeking restarts the download. */
-    const range = request.headers.get("Range");
-    if (range) {
-      const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-      if (match) {
-        const hasStart = match[1] !== "";
-        const hasEnd = match[2] !== "";
-        let start, end;
-
-        if (hasStart) {
-          start = parseInt(match[1], 10);
-          end = hasEnd ? parseInt(match[2], 10) : size - 1;
-        } else if (hasEnd) {
-          const suffix = parseInt(match[2], 10);   /* bytes=-500 = last 500 */
-          start = Math.max(0, size - suffix);
-          end = size - 1;
-        }
-
-        if (start !== undefined && start <= end && start < size) {
-          end = Math.min(end, size - 1);
-          const length = end - start + 1;
-          const part = await env.MEDIA.get(key, { range: { offset: start, length } });
-          if (part) {
-            return new Response(part.body, {
-              status: 206,
-              headers: {
-                ...base,
-                "Content-Length": String(length),
-                "Content-Range": `bytes ${start}-${end}/${size}`,
-              },
-            });
-          }
-        }
-
-        return new Response("Range not satisfiable", {
-          status: 416,
-          headers: { ...base, "Content-Range": `bytes */${size}` },
-        });
-      }
-    }
-
-    const object = await env.MEDIA.get(key);
-    if (!object) return new Response("Not found", { status: 404 });
-
-    return new Response(object.body, {
-      status: 200,
-      headers: { ...base, "Content-Length": String(size) },
-    });
+    /* /reels/hiking-day7.webm and /reels/hiking-day7.webp (its poster) */
+    const m = /^\/reels\/([a-z0-9-]{1,80})\.(webm|webp)$/.exec(path);
+    if (!m) return notFound();
+    const key = m[2] === "webm" ? "reels/" + m[1] + ".webm" : "reels/" + m[1] + "_poster.webp";
+    return serveMedia(request, env, ctx, key, YEAR);
   },
 };
+
+function safeHost(value) {
+  try { return new URL(value).hostname; } catch { return ""; }
+}
+
+function notFound() {
+  return new Response("Not found", { status: 404 });
+}

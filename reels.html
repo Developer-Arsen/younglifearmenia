@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#05334C" name="theme-color"/>
+<!-- Young Life Armenia — reels.
+     The list of reels is reels.json (id + title). Each id is served by
+     the Worker (src/index.js) from the private R2 bucket:
+       /reels/<id>.webm  the video     /reels/<id>.webp  its poster
+     The grid and the feed are built by js/reels/*.js. -->
+<title>Reels — Young Life Armenia</title>
+<meta content="Short videos from clubs, camps and hiking days at Young Life Armenia." name="description"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<script>document.documentElement.className += " js";</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base/tokens.css?v=28">
+<link rel="stylesheet" href="css/base/reset.css?v=28">
+<link rel="stylesheet" href="css/base/typography.css?v=28">
+<link rel="stylesheet" href="css/sections/reels.css?v=28">
+<link rel="stylesheet" href="css/responsive.css?v=28">
+</head>
+<body class="reels-page">
+<a class="skip" href="#reels-grid">Skip to the reels</a>
+
+<header class="reels-top">
+<div class="wrap reels-top-inner">
+<a class="reels-home" href="/"><span aria-hidden="true">←</span> Young Life Armenia</a>
+</div>
+</header>
+
+<main class="section reels" id="top">
+<div class="wrap">
+<div class="head-block">
+<p class="eyebrow">Clubs, camps and hiking days</p>
+<h1>Reels</h1>
+<p class="lead">Tap any video to watch. Swipe up for the next one.</p>
+</div>
+<!-- Filled by js/reels/grid.js from reels.json, 12 at a time. -->
+<div class="reels-grid" id="reels-grid" aria-live="polite"></div>
+<div class="reels-more" id="reels-more" aria-hidden="true"></div>
+<noscript><p class="lead">The reels need JavaScript to play.</p></noscript>
+</div>
+</main>
+
+<!-- Full-screen feed. Built by js/reels/feed.js when a reel is opened. -->
+<div class="feed" id="feed" role="dialog" aria-modal="true" aria-label="Reels" hidden>
+<div class="feed-track" id="feed-track"></div>
+<button class="feed-btn feed-close" id="feed-close" type="button" aria-label="Close">✕</button>
+<button class="feed-btn feed-sound" id="feed-sound" type="button" aria-label="Turn sound on" aria-pressed="false">🔇</button>
+</div>
+
+<script src="js/core/dom.js?v=28" defer></script>
+<script src="js/reels/grid.js?v=28" defer></script>
+<script src="js/reels/feed.js?v=28" defer></script>
+<script src="js/reels/main.js?v=28" defer></script>
+</body>
+</html>

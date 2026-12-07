@@ -57,4 +57,10 @@
   --shadow-lg:0 26px 70px rgba(3,38,56,.22);
 
   --tap:56px; /* minimum interactive height, everywhere */
+
+  /* Reels feed: video sits on black, controls on translucent black. */
+  --feed-bg:#000;
+  --feed-shade:rgba(0,0,0,.72);
+  --feed-btn:rgba(0,0,0,.45);
+  --feed-btn-hover:rgba(0,0,0,.7);
 }

@@ -20,37 +20,40 @@ mkdir -p dist
 
 echo "→ concatenating stylesheets"
 python3 - <<'PY'
-import re, os
-html = open('index.html', encoding='utf-8').read()
-# reuse the version already stamped on the source refs
-m = re.search(r'\?v=(\d+)', html)
-VERSION = m.group(1) if m else '1'
-# refs carry a ?v= cache-busting suffix; strip it to get the real path
-css = [p.split('?')[0] for p in re.findall(r'<link rel="stylesheet" href="(css/[^"]+)"', html)]
-js  = [p.split('?')[0] for p in re.findall(r'<script src="(js/[^"]+)" defer></script>', html)]
+import re
+# Each page is bundled on its own: its stylesheets, in the order the
+# page declares them, become one file, and so do its scripts.
+PAGES = [("index.html", "styles.css", "app.js"),
+         ("reels.html", "reels.css",  "reels.js")]
 
 def bundle(files, out):
-    with open(out, 'w', encoding='utf-8') as fh:
+    with open('dist/' + out, 'w', encoding='utf-8') as fh:
         for f in files:
             fh.write("\n/* ---- %s ---- */\n" % f)
             fh.write(open(f, encoding='utf-8').read())
     return len(files)
 
-n_css = bundle(css, 'dist/styles.css')
-n_js  = bundle(js,  'dist/app.js')
-
-# rewrite the tags: many links become one, many scripts become one
-html = re.sub(r'<link rel="stylesheet" href="css/[^"]+">\n', '', html)
-html = html.replace('</head>', '<link rel="stylesheet" href="styles.css?v=' + VERSION + '">\n</head>')
-html = re.sub(r'<script src="js/[^"]+" defer></script>\n', '', html)
-html = html.replace('</body>', '<script src="app.js?v=' + VERSION + '" defer></script>\n</body>')
-open('dist/index.html', 'w', encoding='utf-8').write(html)
-print("   %d stylesheets -> dist/styles.css" % n_css)
-print("   %d scripts     -> dist/app.js" % n_js)
+for page, css_out, js_out in PAGES:
+    html = open(page, encoding='utf-8').read()
+    # reuse the version already stamped on the source refs
+    m = re.search(r'\?v=(\d+)', html)
+    VERSION = m.group(1) if m else '1'
+    # refs carry a ?v= cache-busting suffix; strip it to get the real path
+    css = [p.split('?')[0] for p in re.findall(r'<link rel="stylesheet" href="(css/[^"]+)">', html)]
+    js  = [p.split('?')[0] for p in re.findall(r'<script src="(js/[^"]+)" defer></script>', html)]
+    n_css = bundle(css, css_out)
+    n_js  = bundle(js,  js_out)
+    # rewrite the tags: many links become one, many scripts become one
+    html = re.sub(r'<link rel="stylesheet" href="css/[^"]+">\n', '', html)
+    html = html.replace('</head>', '<link rel="stylesheet" href="' + css_out + '?v=' + VERSION + '">\n</head>')
+    html = re.sub(r'<script src="js/[^"]+" defer></script>\n', '', html)
+    html = html.replace('</body>', '<script src="' + js_out + '?v=' + VERSION + '" defer></script>\n</body>')
+    open('dist/' + page, 'w', encoding='utf-8').write(html)
+    print("   %s: %d stylesheets -> %s, %d scripts -> %s" % (page, n_css, css_out, n_js, js_out))
 PY
 
 echo "→ copying assets"
-for asset in favicon.svg site.webmanifest robots.txt sitemap.xml; do
+for asset in favicon.svg site.webmanifest robots.txt sitemap.xml reels.json; do
   [ -f "$asset" ] && cp "$asset" dist/
 done
 if [ -d images ]; then
@@ -59,11 +62,11 @@ if [ -d images ]; then
   # copied whole — flattening it here would break every image on the page.
   # README.md in images/ is guidance for the team, not a deployable asset.
   mkdir -p dist/images
-  (cd images && find . -type f ! -name '*.md' -exec cp --parents {} ../dist/images/ \;)
+  cp -R images/. dist/images/ && find dist/images -name '*.md' -delete
 fi
 if [ -d videos ]; then
   mkdir -p dist/videos
-  (cd videos && find . -type f ! -name '*.md' -exec cp --parents {} ../dist/videos/ \;)
+  cp -R videos/. dist/videos/ && find dist/videos -name '*.md' -delete
 fi
 
 echo "→ checking for placeholders left in the build"

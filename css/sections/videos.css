@@ -55,3 +55,6 @@
   font-family:var(--font-label);font-size:.95em;
   background:rgba(164,189,82,.18);padding:.1em .35em;border-radius:4px;
 }
+
+/* Link to the reels page, under the film cards. */
+.videos-reels{margin-top:2.5rem;text-align:center}

@@ -176,13 +176,12 @@ const VIDEO_DIR = "/video/";
    customer-a1b2c3d4e5.cloudflarestream.com. Leave "" if unused. */
 const STREAM_CUSTOMER = "";
 
-/* Only used for `file:` videos. Tried in order. .mov carries no type
-   on purpose: some browsers refuse video/quicktime outright but play
-   the H.264 inside it happily when left to sniff the file. */
+/* Only used for `file:` videos. Tried in order: the browser plays the
+   first it supports. WebM is ~15x smaller; the original MP4 is the
+   fallback for older iPhones that cannot play WebM. */
 const VIDEO_FORMATS = [
-  { ext:"mp4",  type:"video/mp4" },
   { ext:"webm", type:"video/webm" },
-  { ext:"mov",  type:"" }
+  { ext:"mp4",  type:"video/mp4" }
 ];
 
 const YL_VIDEOS = [

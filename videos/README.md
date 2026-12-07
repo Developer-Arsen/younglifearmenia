@@ -1,61 +1,60 @@
 ---
 name: videos
-description: The three films are on a Cloudflare R2 bucket, streamed via CDN. The folder is empty.
+description: Films and reels live in the private R2 bucket `younglifearmenia`, served by the Worker. This folder is empty.
 ---
 
 # Videos
 
-**This folder is empty on purpose.** The films are hosted on a private Cloudflare R2 bucket and served via Cloudflare's CDN at:
+**This folder is empty on purpose.** Every video is in the **private** R2
+bucket `younglifearmenia` and reaches visitors only through the Worker
+(`src/index.js`). The bucket is never public and cannot be listed.
 
-```
-https://younglife-media.r2.cloudflarecdn.com/videos/
-```
+| URL | R2 key | What |
+|---|---|---|
+| `/video/<id>.webm` | `films/<id>.webm` | film, WebM (~40-65 MB) — tried first |
+| `/video/<id>.mp4` (or `/video/<id>`) | `videos/<Original>.mp4` | film, original MP4 — fallback for old iPhones |
+| `/reels/<id>.webm` | `reels/<id>.webm` | a reel (~1-15 MB) |
+| `/reels/<id>.webp` | `reels/<id>_poster.webp` | that reel's poster |
 
-The bucket itself is **private** — visitors can only access these three files:
-
-- `CampTourWithLeeAnn.mp4` — Camp tour
-- `YoungLife25thbirthdayFullHD.mp4` — 25th anniversary film  
-- `YoungLife-2-New.mp4` — Young Life Armenia
+Film ids (`camp-tour`, `25-years`, `younglife-2`) are listed in `FILMS` in
+`src/index.js`. Reel ids are listed in `reels.json` at the repo root.
 
 ## How it works
 
-1. Videos are in `younglife-media` R2 bucket (private)
-2. Only the three files above have public read access
-3. Cloudflare CDN caches them at the edge for fast delivery worldwide
-4. Accept-Ranges header is set, so visitors can skip/scrub through videos
-
-## To change a video
-
-1. Upload new `.mp4` to `younglife-media` R2 bucket in the `videos/` folder
-2. If replacing a file, use the exact same name (or update the name in `js/config.js`)
-3. Make sure the file has public read access in R2
-4. Redeploy the site (builds will pick up `VIDEO_DIR` from config)
-
-## To add a fourth video
-
-1. Upload `.mp4` to `videos/` in R2, e.g. `MyNewFilm.mp4`
-2. Add entry to `YL_VIDEOS` in `js/config.js`:
-   ```js
-   {
-     file:   "MyNewFilm",
-     title:  "What the film is",
-     blurb:  "One sentence.",
-     poster: "campHero",
-     scene:  "forest",
-     dur:    "06:40"
-   }
-   ```
-3. Redeploy
+1. The Worker reads the object from R2 and answers byte ranges (206), so
+   seeking works.
+2. The first request in each Cloudflare location stores the whole file in
+   that location's edge cache; later requests there never touch R2
+   (`X-Media-Cache: HIT`).
+3. Requests whose `Referer` is another site get a 403 (no hotlinking).
+4. A WAF rule caps `/video/*` and `/reels/*` at 100 requests per 10 s per
+   IP (`cloudflare-tf`, `zones/younglifearmenia.com/rate_limit_media.tf`).
 
 ## Video format
 
-- **MP4 (H.264 + AAC)** with faststart flag
-- HandBrake "Fast 1080p30" preset + Web Optimized tick usually gives 40–120 MB from a 600 MB export
+- **WebM: VP9 + Opus**, short side 720 px. Reels max 30 fps, films 25 fps.
+- iPhone HDR clips are tone-mapped to normal (SDR) colour.
+- Poster: one WebP frame per video.
+- Cache headers are `immutable` for a year, so **never overwrite a file
+  under the same name** — upload it under a new name and update the list.
 
-## R2 bucket setup
+## To add a reel
 
-Bucket name: `younglife-media`  
-Location: Automatic  
-Access: Private (only these three files have public access)
+1. Convert it (same settings as above) to `<id>.webm` and `<id>_poster.webp`;
+   `<id>` is lowercase letters, digits and dashes.
+2. Upload both:
+   ```bash
+   npx wrangler r2 object put younglifearmenia/reels/<id>.webm --file <id>.webm --remote \
+     --content-type video/webm --cache-control "public, max-age=31536000, immutable"
+   npx wrangler r2 object put younglifearmenia/reels/<id>_poster.webp --file <id>_poster.webp --remote \
+     --content-type image/webp --cache-control "public, max-age=31536000, immutable"
+   ```
+3. Add `{ "id": "<id>", "title": "..." }` to `reels.json` (order = order on the page).
+4. Redeploy.
 
-The `VIDEO_DIR` in `js/config.js` points to the public CDN URL so videos play directly in the browser's `<video>` tag.
+## To change or add a film
+
+1. Upload `films/<id>.webm` (and, for old iPhones, an MP4 under `videos/`).
+2. Add or update the entry in `FILMS` in `src/index.js` and in `YL_VIDEOS`
+   in `js/config.js`.
+3. Redeploy.

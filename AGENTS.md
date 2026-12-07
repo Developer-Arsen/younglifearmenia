@@ -45,6 +45,8 @@ Find the row, open that file, change it. Do not open anything else.
 | Add/remove/reorder gallery photos | `js/config.js` → `YL_GALLERY` (+ a `g.N` caption key in each i18n file) |
 | Add/remove/reorder a film, or its title and caption | `js/config.js` → `YL_VIDEOS` |
 | Move the films to another host (R2, Stream, Drive) | `js/config.js` → `VIDEO_DIR` + the `file`/`drive`/`stream` key on each entry — full steps in `videos/README.md` |
+| Add/remove/reorder a reel, or the reels page | `reels.json` (the list), `reels.html`, `js/reels/*.js`, `css/sections/reels.css` — steps in `videos/README.md` |
+| How videos are served (R2, cache, hotlink block) | `src/index.js` + `src/media.js` — see `videos/README.md` |
 | Gallery filtering | `js/components/gallery.js` |
 | Lightbox behaviour | `js/components/lightbox.js` |
 | Carousel behaviour | `js/components/testimonials.js` |
@@ -119,7 +121,7 @@ sed -i 's/?v=20/?v=21/g' index.html    # then ./build.sh
 loaded the site on `localhost:8000` will happily reuse old files and show you a
 stale, sometimes broken page. The version parameter makes that impossible.
 `build.sh` carries the same number onto `dist/styles.css` and `dist/app.js`.
-Current version: **26**.
+Current version: **28**.
 
 ## Two safety nets, do not remove
 
@@ -172,9 +174,6 @@ Everything the Young Life Armenia team has to supply:
 - A high-resolution original of the Water Games group shot. The copy supplied
   is 724px wide, so it spans two columns rather than four (see the note in
   `css/responsive.css`). Widen it once a larger file arrives.
-- **Videos use direct R2 CDN URLs** (`younglife-media.r2.cloudflarecdn.com`) for simplicity
-  and reliability. The R2 bucket is private; only these three files have public access.
-  Set faststart on `.mp4` files so scrubbing/skipping works smoothly.
 - The real domain (`example.org` in `index.html`, `robots.txt`, `sitemap.xml`)
 - Every value marked with `class="ph"`: founding dates, phone, email,
   testimonial names, article dates
