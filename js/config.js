@@ -54,9 +54,9 @@ const YL_IMAGES = {
   watermelon:      { local:"images/games/games-watermelon.jpg",   remote:"images/games/games-watermelon.jpg" },
   /* Each film's own first frame, served by the Worker from R2, so a
      film's poster is never a photo that also appears on the page. */
-  film25Short:     { local:"/video/25-years-short.webp?v=3", remote:"/video/25-years-short.webp?v=3" },
-  film25:          { local:"/video/25-years.webp?v=3",       remote:"/video/25-years.webp?v=3" },
-  filmCampTour:    { local:"/video/camp-tour.webp?v=3",      remote:"/video/camp-tour.webp?v=3" },
+  film25Short:     { local:"/video/25-years-short.webp?v=4", remote:"/video/25-years-short.webp?v=4" },
+  film25:          { local:"/video/25-years.webp?v=4",       remote:"/video/25-years.webp?v=4" },
+  filmCampTour:    { local:"/video/camp-tour.webp?v=4",      remote:"/video/camp-tour.webp?v=4" },
   way1:      { local:"images/wet-games/wet-games-group-wide.jpg", remote:"images/wet-games/wet-games-group-wide.jpg" },
   way2:      { local:"images/games/games-stilts-team.jpg", remote:"images/games/games-stilts-team.jpg" },
   way3:      { local:"images/archive/archive-stage.jpg", remote:"images/archive/archive-stage.jpg" },

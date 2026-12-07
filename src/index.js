@@ -27,7 +27,7 @@ const FILMS = {
 };
 
 /* Posters are cached for a year, so a new poster gets a new key. */
-const POSTER = "_poster-v3.webp";
+const POSTER = "_poster-v4.webp";
 
 /* Hosts allowed to embed our media. A request whose Referer is
    some other site gets a 403, so nobody can hotlink the videos. */
