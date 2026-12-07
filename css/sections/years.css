@@ -14,14 +14,6 @@
   position:relative;
 }
 .big25 span{color:var(--green);-webkit-text-stroke:0}
-.years-strip{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;
-  margin-top:clamp(2.5rem,5vw,4rem);
-}
-.years-strip .media{aspect-ratio:3/4;border-radius:var(--r-sm)}
-.years-strip .media:nth-child(even){margin-top:1.75rem}
-.years-strip .media img{filter:grayscale(1) sepia(.25) contrast(1.05)}
-.years-strip .media:hover img{filter:none}
 .years-film{
   margin-top:clamp(2.5rem,5vw,4rem);border-radius:var(--r-lg);
   overflow:hidden;box-shadow:0 20px 50px rgba(3,38,56,.35);

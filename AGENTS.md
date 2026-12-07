@@ -47,7 +47,6 @@ Find the row, open that file, change it. Do not open anything else.
 | Add/remove/reorder a reel, or the reels page | `reels.json` (the list), `reels.html`, `js/reels/*.js`, `css/sections/reels.css` — steps in `videos/README.md` |
 | A reel row in a section (by tag in `reels.json`) | `js/components/reel-row.js`, tiles/playback in `js/core/reel-tiles.js` |
 | How videos are served (R2, cache, hotlink block) | `src/index.js` + `src/media.js` — see `videos/README.md` |
-| Camp history tabs | `js/components/camp-history.js` |
 | When the sticky donate bar appears | `js/components/header.js` → `STICKY_AFTER` |
 | Connect the contact form to a backend | `js/components/contact-form.js` → the `submit` handler, nothing else |
 | Section order, or adding a section | `index.html` (see the map below) |
@@ -63,8 +62,8 @@ The homepage follows the team's 10-step flow, in this order. Search for the
 | 02 | `#story` | Our Story (text from Drive: Web site/02/text) |
 | 03 | `#numbers` | Statistics + "Where we are" (town list to come) |
 | 04 | `#years` | YL 25 video: short cut, button for the full film |
-| 05 | `#camp-history` | Camp transformation: then / transformation / today tabs |
-| 06 | `#camp` | Pioneer Camp: drone loop, camp tour film, camp details |
+| 05 | `#camp-history` | Camp transformation: Then and Today photos side by side |
+| 06 | `#camp` | Pioneer Camp: drone loop, camp tour film, two lines, photo grid |
 | 07 | `#club` | Clubs, with the club reels row (`data-tag="club"`) |
 | 08 | `#ministries` | Our Ministries cards |
 | 09 | `#involved` | How to become a part: Pray, Share, Come & see, Give |
@@ -132,7 +131,7 @@ sed -i 's/?v=20/?v=21/g' index.html    # then ./build.sh
 loaded the site on `localhost:8000` will happily reuse old files and show you a
 stale, sometimes broken page. The version parameter makes that impossible.
 `build.sh` carries the same number onto `dist/styles.css` and `dist/app.js`.
-Current version: **30**.
+Current version: **36**.
 
 ## Two safety nets, do not remove
 

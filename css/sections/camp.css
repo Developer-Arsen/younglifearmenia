@@ -22,27 +22,7 @@
 .camp-hero h2{max-width:14ch}
 .camp-hero .lead{color:rgba(251,247,239,.86);margin-top:1.1rem}
 
-.camp-feats{
-  display:grid;gap:1rem;margin-top:clamp(2.5rem,5vw,4rem);
-  grid-template-columns:1fr;
-}
-.feat{
-  background:var(--cream);border-radius:var(--r-md);padding:1.5rem;
-  border:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start;
-}
-.feat .ic{
-  width:46px;height:46px;flex:none;border-radius:12px;background:var(--brand-800);
-  display:grid;place-items:center;color:var(--green);
-}
-.feat h3{font-size:var(--fs-lg);margin-bottom:.3rem}
-.feat p{margin:0;color:var(--muted);font-size:var(--fs-sm)}
-
-/* ---- Photographs in "In the mountains, with friends" -----------------
-   A wide band under the text, then a strip of six below the features.
-   The section used to be text and icons alone, which read as unfinished. */
-.camp-band{margin:clamp(2.5rem,5vw,3.5rem) 0 0}
-.camp-band .media{aspect-ratio:16/9;border-radius:var(--r-lg)}
-
+/* ---- 06: the photo grid under the camp text ---- */
 .camp-strip{
   display:grid;gap:1rem;
   grid-template-columns:1fr;               /* breakpoints in responsive.css */
@@ -61,3 +41,7 @@
 .camp-hero .media{position:relative}
 .camp-aerial{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .camp-aerial.is-playing{opacity:1}
+
+/* 06: two lines about the camp above the photo grid. */
+.camp-more{padding-top:clamp(2rem,4vw,3rem)}
+.camp-text{max-width:62ch;margin:0 0 2rem;font-size:var(--fs-base)}

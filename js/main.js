@@ -26,7 +26,6 @@
   start("header",       () => YL.header.init());
   start("mobileMenu",   () => YL.mobileMenu.init());
   start("navSubmenu",   () => YL.navSubmenu.init());
-  start("campHistory",  () => YL.campHistory.init());
   start("contactForm",  () => YL.contactForm.init());
   start("donate",       () => YL.donate.init());
   start("reveal",       () => YL.reveal.init());

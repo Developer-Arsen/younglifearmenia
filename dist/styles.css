@@ -591,14 +591,6 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   position:relative;
 }
 .big25 span{color:var(--green);-webkit-text-stroke:0}
-.years-strip{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;
-  margin-top:clamp(2.5rem,5vw,4rem);
-}
-.years-strip .media{aspect-ratio:3/4;border-radius:var(--r-sm)}
-.years-strip .media:nth-child(even){margin-top:1.75rem}
-.years-strip .media img{filter:grayscale(1) sepia(.25) contrast(1.05)}
-.years-strip .media:hover img{filter:none}
 .years-film{
   margin-top:clamp(2.5rem,5vw,4rem);border-radius:var(--r-lg);
   overflow:hidden;box-shadow:0 20px 50px rgba(3,38,56,.35);
@@ -639,27 +631,7 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 .camp-hero h2{max-width:14ch}
 .camp-hero .lead{color:rgba(251,247,239,.86);margin-top:1.1rem}
 
-.camp-feats{
-  display:grid;gap:1rem;margin-top:clamp(2.5rem,5vw,4rem);
-  grid-template-columns:1fr;
-}
-.feat{
-  background:var(--cream);border-radius:var(--r-md);padding:1.5rem;
-  border:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start;
-}
-.feat .ic{
-  width:46px;height:46px;flex:none;border-radius:12px;background:var(--brand-800);
-  display:grid;place-items:center;color:var(--green);
-}
-.feat h3{font-size:var(--fs-lg);margin-bottom:.3rem}
-.feat p{margin:0;color:var(--muted);font-size:var(--fs-sm)}
-
-/* ---- Photographs in "In the mountains, with friends" -----------------
-   A wide band under the text, then a strip of six below the features.
-   The section used to be text and icons alone, which read as unfinished. */
-.camp-band{margin:clamp(2.5rem,5vw,3.5rem) 0 0}
-.camp-band .media{aspect-ratio:16/9;border-radius:var(--r-lg)}
-
+/* ---- 06: the photo grid under the camp text ---- */
 .camp-strip{
   display:grid;gap:1rem;
   grid-template-columns:1fr;               /* breakpoints in responsive.css */
@@ -679,30 +651,24 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 .camp-aerial{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .camp-aerial.is-playing{opacity:1}
 
-/* ---- css/sections/camp-history.css ---- */
-/* Camp history: then / transformation / today tabs. */
-.hist{background:var(--cream)}
-.hist-tabs{display:grid;gap:.75rem;margin-top:2.5rem;grid-template-columns:1fr}
-.hist-tab{
-  display:flex;align-items:center;gap:1rem;width:100%;text-align:left;
-  min-height:var(--tap);padding:1rem 1.25rem;cursor:pointer;
-  background:var(--cream-2);border:2px solid transparent;border-radius:var(--r-md);
-  font-weight:800;font-size:var(--fs-sm);transition:background-color .18s,border-color .18s;
-}
-.hist-tab .dot{width:14px;height:14px;border-radius:50%;background:var(--sand);flex:none}
-.hist-tab[aria-selected="true"]{background:var(--brand-800);color:var(--cream);border-color:var(--brand-800)}
-.hist-tab[aria-selected="true"] .dot{background:var(--green)}
-.hist-panel{margin-top:2rem;display:grid;gap:2rem;align-items:center}
-.hist-panel[hidden]{display:none}
-.hist-panel .media{aspect-ratio:4/3}
-.hist-panel .yr{font-family:var(--font-label);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:var(--fs-xs)}
-.hist-panel h3{margin:.5rem 0 .8rem}
+/* 06: two lines about the camp above the photo grid. */
+.camp-more{padding-top:clamp(2rem,4vw,3rem)}
+.camp-text{max-width:62ch;margin:0 0 2rem;font-size:var(--fs-base)}
 
-/* Two of the three stages have no photograph yet — no archive image of the
-   Soviet camp, none of the refurbishment — so those panels run as text at
-   a readable measure rather than beside a stock photo of somewhere else. */
-.hist-panel--text{grid-template-columns:minmax(0,1fr)}
-.hist-panel--text > div{max-width:60ch}
+/* ---- css/sections/camp-history.css ---- */
+/* 05 Camp transformation: the same ground, Then and Today, side by side.
+   Two columns from 600px up: css/responsive.css. */
+.hist{background:var(--cream)}
+.bn{display:grid;gap:1.5rem;margin-top:2.5rem;grid-template-columns:minmax(0,1fr)}
+.bn-item{margin:0}
+.bn-item .media{position:relative;aspect-ratio:4/3;border-radius:var(--r-lg)}
+.bn-item figcaption{margin-top:.9rem;color:var(--muted);font-size:var(--fs-sm);max-width:52ch}
+.bn-tag{
+  position:absolute;left:1rem;top:1rem;z-index:2;padding:.35rem .8rem;border-radius:var(--r-pill);
+  font-family:var(--font-label);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;
+  background:var(--brand-900);color:var(--cream);
+}
+.bn-tag--now{background:var(--green);color:var(--brand-900)}
 
 /* ---- css/sections/club.css ---- */
 /* Club nights.
@@ -938,6 +904,7 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 /* All breakpoints in one place: 600 / 900 / 1180 / 1280 / 1440 up, plus the small-phone overrides. Everything above is written mobile-first. */
 @media (min-width:600px){
   .camp-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bn{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
   .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .colour-set{grid-template-columns:repeat(2,minmax(0,1fr))}
   .club-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -945,9 +912,7 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   .gives{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prayers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .story-photos{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-  .camp-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hist-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero-actions .btn{flex:0 1 auto;min-width:240px}
   .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -972,8 +937,6 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   .trail li::before{left:0;top:-16px}
   .trail li::after{left:8px;top:-8px}
   .years-head{grid-template-columns:auto 1fr;gap:3rem}
-  .years-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .hist-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
   .wet-wall{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wet-wall figure:nth-child(even){margin-top:2.5rem}
   .games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
@@ -1006,7 +969,6 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   .foot-grid{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
   .footer{padding-bottom:clamp(3rem,6vw,5rem)}
   .camp-hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-  .camp-feats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .feat{flex-direction:column;gap:1.1rem;padding:1.75rem}
 }
 /* The Armenian navigation is the widest of the three languages; the full

@@ -237,6 +237,7 @@ b.ph{display:inline-block}
 /* All breakpoints in one place: 600 / 900 / 1180 / 1280 / 1440 up, plus the small-phone overrides. Everything above is written mobile-first. */
 @media (min-width:600px){
   .camp-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bn{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
   .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .colour-set{grid-template-columns:repeat(2,minmax(0,1fr))}
   .club-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -244,9 +245,7 @@ b.ph{display:inline-block}
   .gives{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prayers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .story-photos{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-  .camp-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hist-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero-actions .btn{flex:0 1 auto;min-width:240px}
   .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -271,8 +270,6 @@ b.ph{display:inline-block}
   .trail li::before{left:0;top:-16px}
   .trail li::after{left:8px;top:-8px}
   .years-head{grid-template-columns:auto 1fr;gap:3rem}
-  .years-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .hist-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
   .wet-wall{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wet-wall figure:nth-child(even){margin-top:2.5rem}
   .games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
@@ -305,7 +302,6 @@ b.ph{display:inline-block}
   .foot-grid{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
   .footer{padding-bottom:clamp(3rem,6vw,5rem)}
   .camp-hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-  .camp-feats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .feat{flex-direction:column;gap:1.1rem;padding:1.75rem}
 }
 /* The Armenian navigation is the widest of the three languages; the full
