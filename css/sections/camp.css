@@ -50,3 +50,14 @@
 }
 .camp-strip figure{margin:0}
 .camp-strip .media{aspect-ratio:3/4;border-radius:var(--r-md)}
+
+/* 06: the camp tour film, between the camp header and the text. */
+.camp-film-wrap{padding-top:clamp(2.5rem,5vw,4rem)}
+.camp-film{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--brand-900)}
+.camp-film .media{aspect-ratio:16/9;border-radius:0}
+.camp-film-wrap .photo-cap{margin-top:.75rem}
+
+/* 06: the silent drone loop over the camp photo (Drive: Web site/06/video). */
+.camp-hero .media{position:relative}
+.camp-aerial{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.camp-aerial.is-playing{opacity:1}

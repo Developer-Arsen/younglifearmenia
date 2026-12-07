@@ -1,10 +1,10 @@
-/* Reel wall: moving columns of reels under the hero (js/components/reel-wall.js).
+/* Reel wall: moving columns of reels (js/components/reel-wall.js), used as
+   01 Home. Its placement on the page is in css/sections/home.css.
    How many columns show per screen width lives in css/responsive.css. */
-.reel-wall{background:var(--brand-900);overflow:hidden}
 
 .wall{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wall-gap);
-  height:var(--wall-height);margin-top:2.5rem;padding-inline:var(--wall-gap);overflow:hidden;
+  padding-inline:var(--wall-gap);overflow:hidden;
   -webkit-mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
           mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
 }
@@ -28,4 +28,6 @@
 .wall-tile.is-playing video{opacity:1}
 .wall-tile:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
 
-.wall-more{margin-top:2.5rem;text-align:center}
+/* After "Show more reels": tiles sit straight in the wall's grid, still. */
+.wall.is-grid{align-items:start}
+.wall.is-grid .wall-tile{animation:none}

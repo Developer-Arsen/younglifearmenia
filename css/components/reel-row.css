@@ -1,0 +1,9 @@
+/* A section's row of reels (js/components/reel-row.js): vertical tiles in
+   a sideways-swiping row. Tiles reuse .wall-tile from reel-wall.css. */
+.reel-row{
+  display:grid;grid-auto-flow:column;grid-auto-columns:var(--row-tile);gap:var(--wall-gap);
+  margin-block:2.5rem;padding-bottom:.75rem;overflow-x:auto;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;
+}
+.reel-row .wall-tile{scroll-snap-align:start}
+.reel-row:empty{display:none}

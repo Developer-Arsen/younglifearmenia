@@ -70,6 +70,15 @@
   --wall-gap:.75rem;
   --wall-height:min(85svh,780px);
   --wall-speed:70s;   /* one full loop of a column */
+  --row-tile:clamp(150px,40vw,220px);   /* a tile in a section's reel row */
+
+  /* 01 Home: darkens the bottom of the reel wall under the headline. */
+  --home-shade:linear-gradient(180deg,rgba(3,38,56,.5) 0%,rgba(3,38,56,0) 20%,rgba(3,38,56,0) 40%,rgba(3,38,56,.8) 72%,rgba(3,38,56,.95) 100%);
+
+  /* 09 How to become a part: the four tiles (Pray, Share, Come & see, Give). */
+  --part-gold:#8A5A12;
+  --part-red:#9B3A2E;
+  --part-text:rgba(251,247,239,.88);
 }
 
 /* ---- css/base/reset.css ---- */
@@ -244,11 +253,14 @@ b.ph{display:inline-block}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .reels-grid{grid-template-columns:repeat(3,1fr);gap:1rem}
   .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wall-col:nth-child(3){display:block}
 }
 @media (min-width:900px){
   .reels-grid{grid-template-columns:repeat(4,1fr)}
   .wall{grid-template-columns:repeat(4,minmax(0,1fr));--wall-gap:1rem}
+  .minis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .wall-col:nth-child(4){display:block}
   .camp-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .header .btn--donate{display:inline-flex}
@@ -314,6 +326,7 @@ b.ph{display:inline-block}
 @media (min-width:1280px){
   .reels-grid{grid-template-columns:repeat(5,1fr)}
   .wall{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .parts{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wall-col:nth-child(5){display:block}
   /* The gallery has no breakpoint: its grid is auto-fill, so it steps
      1 -> 4 columns by itself. See css/sections/gallery.css. */

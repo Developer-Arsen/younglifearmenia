@@ -1,9 +1,9 @@
 /* ============================================================
    Videos.
-   Builds the Videos section from YL_VIDEOS (config.js): one large
-   featured player, then a card for each of the rest. Nothing is
-   downloaded until somebody presses play — until then each slot is
-   a poster photograph, exactly like the rest of the page.
+   Puts the films from YL_VIDEOS (config.js) into their sections:
+   04 (#years-film) and any <div data-film>. Nothing is downloaded
+   until somebody presses play — until then each slot is a poster
+   photograph, exactly like the rest of the page.
 
    A film is hosted in one of three places, chosen per entry in
    config.js — Google Drive (`drive`), a plain .mp4 under VIDEO_DIR
@@ -11,8 +11,7 @@
    (`stream`). Only the first two lines of play() differ between
    them; everything else on the page is identical.
 
-   Also mounts the anniversary film in the 25 Years section, from
-   the entry marked years:true.
+   Also starts the silent looping clips (video[data-loop-src]).
    ============================================================ */
 window.YL = window.YL || {};
 
@@ -134,78 +133,48 @@ YL.videos = (function () {
 
   /* ---------- build ---------- */
 
-  function buildFeatured(host, video) {
-    const slot = document.createElement("div");
-    slot.className = "video-main reveal d1";
-    slot.innerHTML = posterHtml(video);
-    host.appendChild(slot);
-
-    const meta = document.createElement("div");
-    meta.className = "video-meta";
-    meta.innerHTML =
-      durHtml(video) +
-      "<h3>" + video.title + "</h3>" +
-      '<p class="lead">' + video.blurb + "</p>";
-    host.appendChild(meta);
-
-    YL.images.wireAll(slot);
-    wire(slot, video);
-  }
-
-  function buildCard(grid, video, index) {
-    const card = document.createElement("article");
-    card.className = "vcard reveal" + (index ? " d" + index : "");
-
-    const slot = document.createElement("div");
-    slot.className = "thumb";
-    slot.innerHTML = posterHtml(video);
-    card.appendChild(slot);
-
-    const body = document.createElement("div");
-    body.className = "vcard-body";
-    body.innerHTML =
-      durHtml(video) +
-      "<h4>" + video.title + "</h4>" +
-      "<p>" + video.blurb + "</p>";
-    card.appendChild(body);
-
-    grid.appendChild(card);
-    YL.images.wireAll(slot);
-    wire(slot, video);
-  }
-
-  /* The 25 Years section shows the anniversary film in its own
-     wide frame. Same poster-then-player behaviour, different shell. */
-  function buildYears(video) {
-    const slot = YL.dom.$("#years-film");
+  function mount(slot, video) {
     if (!slot || !video) return;
-
     slot.innerHTML = posterHtml(video);
     YL.images.wireAll(slot);
     wire(slot, video);
   }
 
+  /* Silent looping clips (<video data-loop-src>): play only while on
+     screen, never on Save-Data or reduced motion. */
+  function loops() {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData || YL.dom.prefersReducedMotion()) return;
+    const watcher = new IntersectionObserver(entries => entries.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.getAttribute("src")) v.src = v.dataset.loopSrc;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      } else v.pause();
+    }), { threshold: 0.25 });
+    YL.dom.$$("video[data-loop-src]").forEach(v => {
+      v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
+      watcher.observe(v);
+    });
+  }
+
+  /* 04: the section opens on the short cut (years:true); a button swaps
+     the full film into the same frame. 06 and any other section use
+     <div data-film="<file>">. */
   function init() {
     if (typeof YL_VIDEOS === "undefined") return;
+    const byFile = f => YL_VIDEOS.filter(v => v.file === f)[0];
 
-    const host = YL.dom.$("#video-featured");
-    const grid = YL.dom.$("#video-grid");
-    if (!host || !grid) {
-      buildYears(YL_VIDEOS.filter(v => v.years)[0]);
-      return;
-    }
-
-    host.innerHTML = "";
-    grid.innerHTML = "";
-
-    /* The one marked featured leads; if nobody is, the first does. */
-    const featured = YL_VIDEOS.filter(v => v.featured)[0] || YL_VIDEOS[0];
-    if (!featured) return;
-
-    buildFeatured(host, featured);
-    YL_VIDEOS.filter(v => v !== featured).forEach((v, i) => buildCard(grid, v, i));
-
-    buildYears(YL_VIDEOS.filter(v => v.years)[0]);
+    mount(YL.dom.$("#years-film"), YL_VIDEOS.filter(v => v.years)[0]);
+    YL.dom.$$("[data-film]").forEach(slot => mount(slot, byFile(slot.getAttribute("data-film"))));
+    YL.dom.$$(".js-film-swap").forEach(button => button.addEventListener("click", () => {
+      const video = byFile(button.getAttribute("data-film"));
+      const slot = YL.dom.$(button.getAttribute("data-target"));
+      if (video && slot) { play(slot, video); slot.scrollIntoView({ block: "center" }); }
+      button.hidden = true;
+    }));
+    loops();
   }
 
   return { init };

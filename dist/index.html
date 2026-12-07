@@ -41,7 +41,7 @@
 <!-- Source stylesheets, in cascade order: tokens -> base -> components
      -> sections -> motion -> responsive. Run ./build.sh before deploying
      to replace all of these with a single minified dist/styles.css. -->
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -57,25 +57,21 @@
 </a>
 <nav aria-label="Main menu" class="nav">
 <a href="#story">Our Story</a>
+<a href="#numbers">Numbers</a>
+<a href="#years">25 Years</a>
 <span class="has-sub" data-open="false">
 <button aria-controls="submenu-camp" aria-expanded="false" class="sub-toggle" type="button">
 <span>Pioneer Camp</span>
 <svg aria-hidden="true" class="chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="14"><path d="M6 9l6 6 6-6"></path></svg>
 </button>
 <span class="submenu" id="submenu-camp">
-<a href="#camp"><span>About the camp</span></a>
-<a href="#camp-history"><span>Camp history</span></a>
-<a href="#wet-games"><span>Water Games</span><small>the wettest day of summer</small></a>
-<a href="#colour-day"><span>Colour Day</span><small>paint, foam and a hosepipe</small></a>
-<a href="#games"><span>Relays &amp; games</span><small>team competitions</small></a>
+<a href="#camp-history"><span>Camp history</span><small>then, transformation, today</small></a>
+<a href="#camp"><span>About the camp</span><small>the camp tour film</small></a>
 </span>
 </span>
-<a href="#club">Club Nights</a>
-<a href="#years">25 Years</a>
-<a href="#gallery">Gallery</a>
-<a href="#reels">Reels</a>
-<a href="#videos">Videos</a>
-<a href="#blog">Stories</a>
+<a href="#club">Clubs</a>
+<a href="#ministries">Ministries</a>
+<a href="#involved">Get involved</a>
 <a href="#contact">Contact</a>
 </nav>
 
@@ -97,19 +93,13 @@
 </div>
 <nav aria-label="Menu">
 <a href="#story">Our Story</a>
-<a href="#camp">Pioneer Camp</a>
-<span class="subnav">
-<a href="#camp-history">Camp history</a>
-<a href="#wet-games">Water Games</a>
-<a href="#colour-day">Colour Day</a>
-<a href="#games">Relays &amp; games</a>
-</span>
-<a href="#club">Club Nights</a>
+<a href="#numbers">Numbers</a>
 <a href="#years">25 Years</a>
-<a href="#gallery">Gallery</a>
-<a href="#reels">Reels</a>
-<a href="#videos">Videos</a>
-<a href="#blog">Stories</a>
+<a href="#camp-history">Camp history</a>
+<a href="#camp">Pioneer Camp</a>
+<a href="#club">Clubs</a>
+<a href="#ministries">Ministries</a>
+<a href="#involved">Get involved</a>
 <a href="#contact">Contact</a>
 </nav>
 <div class="menu-foot">
@@ -122,52 +112,49 @@
 </div>
 </div>
 <main id="main">
-<!-- ========================= HERO ========================= -->
-<section class="hero" id="top">
-<div aria-hidden="true" class="media">
-<span class="scene scene--ridge"></span>
-<img alt="" data-img="hero" decoding="async" fetchpriority="high"/>
-</div>
-<div aria-hidden="true" class="hero-shade"></div>
-<div class="wrap hero-in">
-<p class="eyebrow reveal">Youth ministry in Armenia</p>
-<h1 class="reveal d1">Camp, friendship and faith</h1>
-<p class="lead reveal d2">Young Life Armenia builds friendships with teenagers across the country, brings them to Pioneer Camp in the mountains, and stays alongside them while they work out who Jesus is.</p>
-<div class="hero-actions reveal d3">
-      <a class="btn btn--light btn--lg" href="#camp">SEE PIONEER CAMP</a>
-      <a class="btn btn--outline btn--lg" href="#story">OUR STORY</a>
-    </div>
-</div>
-</section>
-<!-- ========================= REELS ========================= -->
-<!-- Moving wall of reels, built by js/components/reel-wall.js from reels.json.
-     Tapping one opens the full-screen feed (#feed, near the end of <body>). -->
-<section class="section reel-wall on-dark" id="reels">
-<div class="wrap">
-<div class="head-block reveal">
-<p class="eyebrow">Reels</p>
-<h2>Life at Young Life Armenia</h2>
-<p class="lead">Clubs, camps and hiking days, filmed by the kids and their leaders. Tap any video to watch it full screen.</p>
-</div>
-</div>
+<!-- ========================= 01 HOME ========================= -->
+<!-- The first screen is the reels: a moving wall built by
+     js/components/reel-wall.js from reels.json, with the headline laid
+     over it. "Show more reels" turns the wall into a still grid and adds
+     12 at a time. Tapping a reel opens the full-screen feed (#feed). -->
+<section class="home on-dark" id="top">
 <div class="wall" id="reel-wall"></div>
-<div class="wrap">
-<p class="wall-more"><a class="btn btn--outline" href="/reels">See all reels</a></p>
+<div aria-hidden="true" class="home-shade"></div>
+<div class="wrap home-in">
+<p class="eyebrow reveal">Young Life Armenia</p>
+<h1 class="reveal d1">Every kid in Armenia needs Jesus</h1>
+<p class="lead reveal d2">For 26 years we have been older friends to teenagers across Armenia.</p>
+<div class="home-actions reveal d3">
+<a class="btn btn--light btn--lg" href="#story">OUR STORY</a>
+</div>
+</div>
+<div class="wrap home-more">
+<button class="btn btn--outline btn--lg" id="wall-more" type="button">Show more reels</button>
 </div>
 </section>
-<!-- ========================= OUR STORY ========================= -->
+<!-- ========================= 02 OUR STORY ========================= -->
+<!-- Text from the team's Drive folder (Web site/02/text). -->
 <section class="section story" id="story">
 <div class="wrap">
 <div class="story-grid">
 <div class="head-block reveal">
 <p class="eyebrow">How it started</p>
 <h2>Our Story</h2>
-<p class="lead">It began with a handful of adults who made time for teenagers, and kept making it.</p>
-<p>In 301 AD Armenia became the first country in the world to embrace Christianity as its national faith. After the Soviet decades of the 20th century, the country regained independence in 1991 and returned to its spiritual heritage.</p>
-<p>Young Life Armenia works in that inheritance. Leaders spend months, sometimes years, with the same young people — at school, at club, on the way to camp — and in those friendships talk plainly about Jesus. Nobody is asked to agree with anything to be welcome.</p>
+<p class="lead">A few adults stepped into kids’ lives. 26 years later, we still do.</p>
+<p>The story of Young Life in Armenia began 26 years ago, when two adults decided to change their “home address.” They chose to live in the world of teenagers, to get to know them, share in their lives, and become older friends to them.</p>
+<p>We opened the door of our home for the first clubs. We played, laughed, and got to know each other little by little. After the games, we stayed to talk. The teens shared their joys and worries with us, and we shared with them the good news we held most dear: the good news of Jesus and His love. Through those friendships, we began to walk together on the journey of faith.</p>
+<p>Today, our address is the same, and our community has grown. Some of the teens who came to our home for club years ago are now leaders themselves, becoming older friends to other teens. Our disciples’ disciples now have disciples of their own. The seventh generation is growing up now.</p>
+<p>When we look at them, we’re filled with hope. We believe they’ll keep serving for years to come and change the course of Armenia’s history, beginning with the same simple step we took: becoming an older friend to a teenager.</p>
 <p><a class="link" href="#years">Read the 25-year story <span aria-hidden="true" class="arw">→</span></a></p>
 </div>
 <div class="story-photos reveal d1">
+<figure>
+<div class="media media--now media--zoom">
+<span aria-hidden="true" class="scene scene--sun"></span>
+<img alt="A man and a woman sitting on the stone steps of an old house with a pale green door, smiling" data-img="founders" decoding="async" loading="lazy"/>
+</div>
+<figcaption class="photo-cap">Where it began: two adults and an open door. <span class="ph">Names to confirm</span></figcaption>
+</figure>
 <figure>
 <div class="media media--now media--zoom">
 <span aria-hidden="true" class="scene scene--people"></span>
@@ -175,13 +162,7 @@
 </div>
 <figcaption class="photo-cap">Today — an ordinary afternoon</figcaption>
 </figure>
-<figure>
-<div class="media media--now media--zoom">
-<span aria-hidden="true" class="scene scene--sun"></span>
-<img alt="Three girls playing cards at a table by a window" data-img="storyFriends" decoding="async" loading="lazy"/>
-</div>
-<figcaption class="photo-cap">Nothing planned, and nobody in a hurry</figcaption>
-</figure>
+
 </div>
 </div>
 <!-- A milestone timeline stood here. Every date was still "to be
@@ -190,17 +171,28 @@
      when the real years arrive. -->
 </div>
 </section>
-<!-- ========================= SCRIPTURE + MISSION ========================= -->
-<section class="section scripture" id="mission">
-<div class="wrap scripture-in">
-<blockquote class="reveal">
-<span>“The harvest is plentiful, but the workers are few. Ask the Lord of the harvest, therefore, to send out workers into his harvest field.”</span>
-</blockquote>
-<cite class="reveal d1">Matthew 9:37</cite>
-<p class="mission reveal d2">Our mission is introducing adolescents to Jesus Christ and helping them grow in their faith.</p>
+<!-- ========================= 03 STATISTICS & MAP ========================= -->
+<section class="section impact on-dark" id="numbers">
+<div class="wrap">
+<div class="head-block reveal">
+<p class="eyebrow">In numbers</p>
+<h2>How far the work reaches</h2>
+</div>
+<div class="stats">
+<div class="stat reveal"><b data-count="9835">9,835</b><span>kids known by name</span></div>
+<div class="stat reveal d1"><b data-count="3938">3,938</b><span>kids to camp</span></div>
+<div class="stat reveal d2"><b data-count="543">543</b><span>kids to club weekly</span></div>
+<div class="stat reveal d3"><b data-count="309">309</b><span>kids to campaigners</span></div>
+<div class="stat reveal"><b data-count="256">256</b><span>volunteer leaders</span></div>
+</div>
+<p class="photo-cap" style="color:rgba(251,247,239,.6);margin-top:1.25rem">Figures as of mission year-end, May 2025.</p>
+<div class="where reveal">
+<h3>Where we are</h3>
+<p>Clubs and ministries in <span class="ph">the list of towns and cities, to come</span>. A map follows once the list is in.</p>
+</div>
 </div>
 </section>
-<!-- ========================= 25 YEARS ========================= -->
+<!-- ========================= 04 YL 25 VIDEO ========================= -->
 <section class="section years on-dark" id="years">
 <div class="wrap years-in">
 <div class="years-head">
@@ -223,7 +215,7 @@
 <p class="years-film-cap"><a class="link" href="/video/25-years">Watch the 25th anniversary film <span aria-hidden="true" class="arw">→</span></a></p>
 </noscript>
 </div>
-<p class="years-film-cap">Archive footage and today's camp, twenty-five years side by side.</p>
+<p class="years-film-cap">Archive footage and today's camp, twenty-five years side by side. <button class="link js-film-swap" data-film="25-years" data-target="#years-film" type="button">Watch the full film (5 min) <span aria-hidden="true" class="arw">→</span></button></p>
 <div class="years-strip">
 <div class="media media--zoom reveal"><span aria-hidden="true" class="scene scene--archive"></span><img alt="A team walking together, holding each other's legs" data-img="arch1" decoding="async" loading="lazy"/></div>
 <div class="media media--zoom reveal d1"><span aria-hidden="true" class="scene scene--stone"></span><img alt="A girl caught in a jet of water during the water games" data-img="arch2" decoding="async" loading="lazy"/></div>
@@ -232,7 +224,52 @@
 </div>
 </div>
 </section>
-<!-- ========================= PIONEER CAMP ========================= -->
+<!-- ========================= 05 CAMP TRANSFORMATION ========================= -->
+<section class="section hist" id="camp-history">
+<div class="wrap">
+<div class="head-block reveal">
+<p class="eyebrow">Camp history</p>
+<h2>Then, transformation, today</h2>
+<p class="lead">Choose a stage and see how the camp has changed.</p>
+</div>
+<div aria-label="Camp stages" class="hist-tabs" role="tablist">
+<button aria-controls="panel-then" aria-selected="true" class="hist-tab" id="tab-then" role="tab" type="button">
+<span aria-hidden="true" class="dot"></span><span>The old camp</span>
+</button>
+<button aria-controls="panel-mid" aria-selected="false" class="hist-tab" id="tab-mid" role="tab" tabindex="-1" type="button">
+<span aria-hidden="true" class="dot"></span><span>The transformation</span>
+</button>
+<button aria-controls="panel-now" aria-selected="false" class="hist-tab" id="tab-now" role="tab" tabindex="-1" type="button">
+<span aria-hidden="true" class="dot"></span><span>The camp today</span>
+</button>
+</div>
+<div aria-labelledby="tab-then" class="hist-panel" id="panel-then" role="tabpanel" tabindex="0">
+<div class="media media--zoom"><span aria-hidden="true" class="scene scene--archive"></span><img alt="An old faded photo of children in Soviet pioneer uniforms lined up on the camp square" data-img="campSovietYears" decoding="async" loading="lazy"/></div>
+<div>
+<span class="yr">the Soviet years</span>
+<h3>A former Soviet camp</h3>
+<p>This place was once a gathering ground for Soviet youth, where Armenian teenagers were taught atheism and communism.</p>
+</div>
+</div>
+<div aria-labelledby="tab-mid" class="hist-panel hist-panel--text" hidden="" id="panel-mid" role="tabpanel" tabindex="0">
+<div>
+<span class="yr">the refurbishment</span>
+<h3>The transformation</h3>
+<p>Young Life rebuilt the site as a Christian camp. It now serves close to the opposite of the purpose it was built for.</p>
+</div>
+</div>
+<div aria-labelledby="tab-now" class="hist-panel" hidden="" id="panel-now" role="tabpanel" tabindex="0">
+<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span><img alt="Pioneer Camp today from above: stone buildings, lawns and a winding path, with forested hills behind" data-img="campAerialToday" decoding="async" loading="lazy"/></div>
+<div>
+<span class="yr">today</span>
+<h3>The camp today</h3>
+<p>Today it hosts groups from across Armenia through the summer and winter programmes. For a good number of them it is the first place the Christian faith is explained to them rather than argued at them.</p>
+<p><a class="link" href="#contact">Ask about visiting <span aria-hidden="true" class="arw">→</span></a></p>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================= 06 PIONEER CAMP VIDEO ========================= -->
 <section class="camp" id="camp">
 <div class="camp-hero">
 <div class="wrap">
@@ -241,9 +278,17 @@
 <h2 class="reveal d1">Pioneer Camp</h2>
 <p class="lead reveal d2">A week in the mountains: sport, hiking, meals together, and an honest conversation about faith.</p>
 </div>
-<div class="media media--zoom reveal d1"><span aria-hidden="true" class="scene scene--forest"></span><img alt="The main building at Pioneer Camp, with forested hills behind" data-img="campHero" decoding="async" loading="lazy"/></div>
+<div class="media media--zoom reveal d1"><span aria-hidden="true" class="scene scene--forest"></span><img alt="The main building at Pioneer Camp, with forested hills behind" data-img="campHero" decoding="async" loading="lazy"/>
+<video aria-hidden="true" class="camp-aerial" data-loop-src="/video/camp-aerial.webm" loop muted playsinline poster="/video/camp-aerial.webp" preload="none"></video>
 </div>
 </div>
+</div>
+</div>
+<div class="wrap camp-film-wrap">
+<!-- The camp tour film. Mounted by js/components/videos.js from the
+     YL_VIDEOS entry whose file matches data-film. -->
+<div class="camp-film reveal" data-film="camp-tour"></div>
+<p class="photo-cap">A tour of Pioneer Camp with Lee Ann. <a class="link" href="#" rel="noopener"><span class="ph">Pioneer Camp website link, to come</span></a></p>
 </div>
 <div class="wrap section">
 <div class="story-grid">
@@ -306,265 +351,17 @@
 </div>
 </div>
 </section>
-<!-- ========================= CAMP HISTORY ========================= -->
-<section class="section hist" id="camp-history">
-<div class="wrap">
-<div class="head-block reveal">
-<p class="eyebrow">Camp history</p>
-<h2>Then, transformation, today</h2>
-<p class="lead">Choose a stage and see how the camp has changed.</p>
-</div>
-<div aria-label="Camp stages" class="hist-tabs" role="tablist">
-<button aria-controls="panel-then" aria-selected="true" class="hist-tab" id="tab-then" role="tab" type="button">
-<span aria-hidden="true" class="dot"></span><span>The old camp</span>
-</button>
-<button aria-controls="panel-mid" aria-selected="false" class="hist-tab" id="tab-mid" role="tab" tabindex="-1" type="button">
-<span aria-hidden="true" class="dot"></span><span>The transformation</span>
-</button>
-<button aria-controls="panel-now" aria-selected="false" class="hist-tab" id="tab-now" role="tab" tabindex="-1" type="button">
-<span aria-hidden="true" class="dot"></span><span>The camp today</span>
-</button>
-</div>
-<div aria-labelledby="tab-then" class="hist-panel hist-panel--text" id="panel-then" role="tabpanel" tabindex="0">
-<div>
-<span class="yr">the Soviet years</span>
-<h3>A former Soviet camp</h3>
-<p>This place was once a gathering ground for Soviet youth, where Armenian teenagers were taught atheism and communism.</p>
-</div>
-</div>
-<div aria-labelledby="tab-mid" class="hist-panel hist-panel--text" hidden="" id="panel-mid" role="tabpanel" tabindex="0">
-<div>
-<span class="yr">the refurbishment</span>
-<h3>The transformation</h3>
-<p>Young Life rebuilt the site as a Christian camp. It now serves close to the opposite of the purpose it was built for.</p>
-</div>
-</div>
-<div aria-labelledby="tab-now" class="hist-panel" hidden="" id="panel-now" role="tabpanel" tabindex="0">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span><img alt="The camp grounds today, seen from above" data-img="histNew" decoding="async" loading="lazy"/></div>
-<div>
-<span class="yr">today</span>
-<h3>The camp today</h3>
-<p>Today it hosts groups from across Armenia through the summer and winter programmes. For a good number of them it is the first place the Christian faith is explained to them rather than argued at them.</p>
-<p><a class="link" href="#contact">Ask about visiting <span aria-hidden="true" class="arw">→</span></a></p>
-</div>
-</div>
-</div>
-</section>
-<!-- ========================= WET GAMES ========================= -->
-<section class="section wet on-dark" id="wet-games">
-<div class="wrap wet-in">
-<div class="head-block reveal">
-<p class="eyebrow">The most anticipated day of summer</p>
-<h2>Water Games</h2>
-</div>
-<ul aria-hidden="true" class="wet-words reveal d1">
-<li>WATER <span class="dot">·</span></li>
-<li>LAUGHTER <span class="dot">·</span></li>
-<li>FRIENDSHIP</li>
-</ul>
-<div class="wet-copy story-grid">
-<p class="lead reveal">One afternoon each summer when the whole camp ends up on the same field, soaked.</p>
-<div class="reveal d1">
-<p>Buckets, water balloons, a garden hose and a few paddling pools. Nobody stays dry.</p>
-<p>When it is over everyone gathers on the field for one photograph.</p>
-</div>
-</div>
-<div class="wet-wall">
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--water"></span>
-<img alt="A girl caught in a jet of water on the camp field" data-img="wetHose" decoding="async" loading="lazy"/></div>
-<figcaption>The hose reaches everybody</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--people"></span>
-<img alt="Young people splashing water beside a paddling pool" data-img="wetPool" decoding="async" loading="lazy"/></div>
-<figcaption>The pool is the most dangerous place to stand</figcaption>
-</figure>
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span>
-<img alt="A soaked leader running across the field" data-img="wetRun" decoding="async" loading="lazy"/></div>
-<figcaption>Running away doesn't help</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--sun"></span>
-<img alt="A girl laughing at the edge of the pool" data-img="wetLaugh" decoding="async" loading="lazy"/></div>
-<figcaption>Laughing to the last drop</figcaption>
-</figure>
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--water"></span>
-<img alt="A leader sliding onto an inflatable orca in a foam-filled pool" data-img="wetFoamOrca" decoding="async" loading="lazy"/></div>
-<figcaption>Into the foam, head first</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--sun"></span>
-<img alt="A girl laughing as she drags an inflatable orca back across the grass" data-img="wetOrcaGirl" decoding="async" loading="lazy"/></div>
-<figcaption>Dragging it back for another go</figcaption>
-</figure>
-<figure class="reveal d2">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--people"></span>
-<img alt="A boy in swimming goggles and flippers walking across the field" data-img="wetFlippers" decoding="async" loading="lazy"/></div>
-<figcaption>Goggles and flippers, on dry grass</figcaption>
-</figure>
-</div>
-<div class="wet-foot">
-<a class="link" href="#gallery">See all the photos <span aria-hidden="true" class="arw">→</span></a>
-</div>
-</div>
-</section>
-<!-- ========================= COLOUR DAY ========================= -->
-<section class="section colour" id="colour-day">
-<div class="wrap">
-<div class="head-block reveal">
-<p class="eyebrow">Once every summer</p>
-<h2>Colour Day</h2>
-<p class="lead">Everyone starts the afternoon in a white shirt. Nobody finishes in one.</p>
-</div>
-<div class="colour-copy story-grid">
-<div class="reveal">
-<p>Powder paint by the bucket, shaving foam, a hosepipe and whatever the kitchen can spare. It runs for one afternoon and takes the rest of the evening to wash out.</p>
-<p>It is an easy day for a newcomer. After twenty minutes everybody looks the same, and the quietest person on the field is in every photograph with the rest.</p>
-</div>
-<ul aria-label="What the afternoon needs" class="colour-kit reveal d1">
-<li>A white shirt nobody loves</li>
-<li>Powder paint, by the bucket</li>
-<li>Shaving foam</li>
-<li>One hosepipe, running</li>
-</ul>
-</div>
-<div class="colour-set">
-<figure class="colour-tall reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--sun"></span>
-<img alt="A boy in a paint-covered shirt wearing a watermelon rind on his head" data-img="colourHelmet" decoding="async" loading="lazy"/></div>
-<figcaption>A watermelon rind makes a good helmet</figcaption>
-</figure>
-<figure class="colour-wide reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span>
-<img alt="A leader throwing red powder paint from a tub across the camp lawn" data-img="colourThrow" decoding="async" loading="lazy"/></div>
-<figcaption>The bucket that starts it</figcaption>
-</figure>
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--ridge"></span>
-<img alt="Two girls with their arms around each other, covered in orange paint and water" data-img="colourPair" decoding="async" loading="lazy"/></div>
-<figcaption>Soaked, painted, still standing</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--people"></span>
-<img alt="A boy with shaving foam across his face, smiling at the camera" data-img="colourFoam" decoding="async" loading="lazy"/></div>
-<figcaption>Shaving foam, and no complaints</figcaption>
-</figure>
-<figure class="colour-tall reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--sun"></span>
-<img alt="A girl with green and red powder paint across her face, pushing her hair back" data-img="colourFace" decoding="async" loading="lazy"/></div>
-<figcaption>Green on one side, red on the other</figcaption>
-</figure>
-<figure class="colour-wide reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--ridge"></span>
-<img alt="Five girls leaning on each other, faces and shirts covered in paint" data-img="colourCrew" decoding="async" loading="lazy"/></div>
-<figcaption>Five of them, unrecognisable</figcaption>
-</figure>
-</div>
-</div>
-<figure class="colour-finale reveal">
-<div class="media"><span aria-hidden="true" class="scene scene--ridge"></span>
-<img alt="The whole group in paint-covered white shirts, gathered in front of the marquee with the mountains behind" data-img="colourGroup" decoding="async" loading="lazy"/></div>
-<figcaption><span class="wrap">Everyone, at the end of Colour Day</span></figcaption>
-</figure>
-</section>
-<!-- ========================= RELAYS & TEAM GAMES ========================= -->
-<section class="section games" id="games">
-<div class="wrap">
-<div class="head-block reveal">
-<p class="eyebrow">On the field</p>
-<h2>Relays &amp; Team Games</h2>
-<p class="lead">Team games on the field, most days of the week.</p>
-</div>
-<figure class="games-lead reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--people"></span>
-<img alt="Two girls running with a hoop around their waists" data-img="gameHoopRelay" decoding="async" loading="lazy"/></div>
-<figcaption>The hoop must not drop — everything else is a detail</figcaption>
-</figure>
-<div class="games-copy story-grid">
-<div class="reveal">
-<p>Every day brings a few contests on the field: a hoop relay, walking on wooden stilts, hand-offs, and games that simply do not work without a team.</p>
-<p>Scores are forgotten by dinner. Teams are mixed on purpose, so campers spend the afternoon alongside people they did not arrive with.</p>
-</div>
-<ul aria-label="Rules of the day" class="games-rules reveal d1">
-<li>Team</li>
-<li>Speed</li>
-<li>Trust</li>
-<li>Plenty of laughing</li>
-</ul>
-</div>
-<div class="games-grid">
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--people"></span>
-<img alt="Two girls in orange bibs during the game" data-img="gameDuo" decoding="async" loading="lazy"/></div>
-<figcaption>The orange team, halfway through</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span>
-<img alt="Boys running during a relay race" data-img="gameBoysRelay" decoding="async" loading="lazy"/></div>
-<figcaption>The reds are ahead, for now</figcaption>
-</figure>
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--ridge"></span>
-<img alt="The green team walking while holding each other's legs" data-img="gameLegs" decoding="async" loading="lazy"/></div>
-<figcaption>The green team learning to walk together</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--stone"></span>
-<img alt="Girls trying to walk on wooden stilts" data-img="gameStilts" decoding="async" loading="lazy"/></div>
-<figcaption>First steps on the stilts</figcaption>
-</figure>
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span>
-<img alt="A leader holding out a hand to a girl on stilts" data-img="gameStiltsTeam" decoding="async" loading="lazy"/></div>
-<figcaption>There is always a hand held out</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--sun"></span>
-<img alt="Girls passing a hoop between them" data-img="gamePass" decoding="async" loading="lazy"/></div>
-<figcaption>The hand-off, without hands</figcaption>
-</figure>
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span>
-<img alt="Two boys in green bibs running with a hoop between them" data-img="gameHoopBoys" decoding="async" loading="lazy"/></div>
-<figcaption>The green team, hoop still on</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--ridge"></span>
-<img alt="A whole team squeezed inside a single hoop" data-img="gameHoopRun" decoding="async" loading="lazy"/></div>
-<figcaption>The whole team inside one hoop</figcaption>
-</figure>
-</div>
-<div class="games-faces">
-<figure class="reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--people"></span>
-<img alt="Portrait of a girl in an orange bib" data-img="gameFaceGirl" decoding="async" loading="lazy"/></div>
-<figcaption>After the game</figcaption>
-</figure>
-<figure class="reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span>
-<img alt="Portrait of a boy in a blue bib" data-img="gameFaceBoy" decoding="async" loading="lazy"/></div>
-<figcaption>Waiting for the evening programme</figcaption>
-</figure>
-<figure class="reveal d2">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--sun"></span>
-<img alt="A boy eating watermelon during the break" data-img="gameWatermelon" decoding="async" loading="lazy"/></div>
-<figcaption>A break, with watermelon</figcaption>
-</figure>
-</div>
-<p class="games-foot"><a class="link" href="#gallery">See all the photos <span aria-hidden="true" class="arw">→</span></a></p>
-</div>
-</section>
-<!-- ========================= CLUB NIGHTS ========================= -->
+<!-- ========================= 07 CLUBS ========================= -->
 <section class="section club on-dark" id="club">
 <div class="wrap club-in">
 <div class="head-block reveal">
 <p class="eyebrow">Every week, not only in summer</p>
-<h2>Club Nights</h2>
+<h2>Clubs</h2>
 <p class="lead">Camp is one week of the year. Club is the other fifty-one.</p>
 </div>
+<!-- Club reels: built by js/components/reel-row.js from the reels in
+     reels.json tagged "club". Tapping one opens a club-only feed. -->
+<div aria-label="Club night reels" class="reel-row reveal" data-tag="club" id="club-reels"></div>
 <div class="club-copy story-grid">
 <div class="reveal">
 <p>A club night is loud on purpose: songs, a game that makes very little sense, and leaders on stage who were campers themselves a few years ago.</p>
@@ -614,251 +411,76 @@
 </div>
 </div>
 </section>
-<!-- ========================= PHOTO GALLERY ========================= -->
-<section class="section gallery" id="gallery">
+<!-- ========================= 08 OUR MINISTRIES ========================= -->
+<section class="section ministries" id="ministries">
 <div class="wrap">
 <div class="head-block reveal">
-<p class="eyebrow">Photo archive</p>
-<h2>Gallery</h2>
-<p class="lead">Choose a part of the year below. Tap any photo to see it larger.</p>
+<p class="eyebrow">Different doors, the same message</p>
+<h2>Our Ministries</h2>
+<p class="lead">Every way we reach kids. <span class="ph">Final list to confirm</span></p>
 </div>
-<!-- Chips are built by js/components/gallery.js from the categories
-     present in YL_GALLERY, so a new category in the config cannot end
-     up without a filter here. There is no "All": one category at a
-     time keeps the section to a few rows instead of fifty photographs. -->
-<div aria-label="Filter" class="gal-filters" id="gal-filters" role="group"></div>
-<div class="masonry" id="masonry"></div>
-</div>
-</section>
-<!-- lightbox -->
-<div aria-label="Photo" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
-<div class="lb-top">
-<button aria-label="Previous photo" class="lb-btn" id="lbPrev" type="button">‹</button>
-<button aria-label="Next photo" class="lb-btn" id="lbNext" type="button">›</button>
-<button aria-label="Close" class="lb-btn" id="lbClose" type="button">×</button>
-</div>
-<div class="lb-body">
-<figure class="lb-figure">
-<div class="media"><span aria-hidden="true" class="scene scene--forest"></span><img alt="" id="lbImg"/></div>
-<figcaption id="lbCap"></figcaption>
-</figure>
-</div>
-<p class="lb-count" id="lbCount"></p>
-</div>
-<!-- ========================= VIDEOS ========================= -->
-<section class="section videos on-dark" id="videos">
-<div class="wrap">
-<div class="head-block reveal">
-<p class="eyebrow">Filmed stories</p>
-<h2>Videos</h2>
-<p class="lead">A tour of the camp, the anniversary film, and days at Young Life Armenia.</p>
-</div>
-<!-- Both blocks below are filled by js/components/videos.js from the
-     YL_VIDEOS list in js/config.js. To add, remove or reorder a film,
-     edit that list — there is nothing to change here. -->
-<div id="video-featured"></div>
-<div class="video-grid" id="video-grid"></div>
-<p class="lead videos-reels reveal"><a class="link" href="/reels">Watch all the reels from clubs and camps <span aria-hidden="true" class="arw">→</span></a></p>
-<noscript>
-<ul class="lead">
-<li><a class="link" href="/video/camp-tour">A tour of Pioneer Camp with Lee Ann</a></li>
-<li><a class="link" href="/video/25-years">25 years of Young Life Armenia</a></li>
-<li><a class="link" href="/video/younglife-2">Young Life Armenia</a></li>
-</ul>
-</noscript>
-</div>
-</section>
-<!-- ========================= STORIES / BLOG ========================= -->
-<section class="section blog" id="blog">
-<div class="wrap">
-<div class="head-block reveal">
-<p class="eyebrow">Magazine</p>
-<h2>Stories</h2>
-<p class="lead">People, camps, ministry and news.</p>
-</div>
-<div class="posts">
-<article class="post reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--forest"></span><img alt="A soaked leader running across the field" data-img="blog1" decoding="async" loading="lazy"/></div>
-<p class="post-cat">Pioneer Camp</p>
-<h3>The first week of summer</h3>
-<p>How the season opened: new friendships, the first hike and a fire that lasted into the night.</p>
+<div class="minis">
+<article class="mini reveal">
+<div class="media"><span aria-hidden="true" class="scene scene--fire"></span><img alt="Young people with their hands raised, singing at a club night" data-img="clubHands" decoding="async" loading="lazy"/></div>
+<div class="mini-body"><h3>Clubs</h3><p>Weekly club nights: games, songs, a short talk about Jesus and time to talk.</p><a class="link" href="#club">Club nights <span aria-hidden="true" class="arw">→</span></a></div>
 </article>
-<article class="post reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--people"></span><img alt="Girls learning to walk on wooden stilts" data-img="blog2" decoding="async" loading="lazy"/></div>
-<p class="post-cat">Leaders</p>
-<h3>Why leadership starts with listening</h3>
-<p>Volunteer leaders on what it means to show up without judging.</p>
+<article class="mini reveal d1">
+<div class="media"><span aria-hidden="true" class="scene scene--forest"></span><img alt="The main building at Pioneer Camp" data-img="campBuilding" decoding="async" loading="lazy"/></div>
+<div class="mini-body"><h3>Pioneer Camp</h3><p>A week in the mountains at Artavaz, with sport, hiking and honest conversations about faith.</p><a class="link" href="#camp">About the camp <span aria-hidden="true" class="arw">→</span></a></div>
 </article>
-<article class="post reveal d2">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--archive"></span><img alt="The main camp building" data-img="blog3" decoding="async" loading="lazy"/></div>
-<p class="post-cat">Young Life Armenia</p>
-<h3>From the archive: photos of the first camp</h3>
-<p>Frames found in old albums, and the people who still remember those days.</p>
+<article class="mini reveal d2">
+<div class="media"><span aria-hidden="true" class="scene scene--sun"></span><img alt="A football match on a grass pitch" data-img="sportMatch" decoding="async" loading="lazy"/></div>
+<div class="mini-body"><h3>YL Sport</h3><p>Football teams and tournaments, where leaders coach, play and stay alongside the players.</p></div>
 </article>
-<article class="post reveal">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--fire"></span><img alt="Two girls covered in orange paint on Colour Day" data-img="blog4" decoding="async" loading="lazy"/></div>
-<p class="post-cat">Camper stories</p>
-<h3>“I didn't want to come at first”</h3>
-<p>A story about how one week changed a whole year.</p>
+<article class="mini reveal">
+<div class="media"><span aria-hidden="true" class="scene scene--ridge"></span><img alt="Two hikers on a mountain path" data-img="mtnHikers" decoding="async" loading="lazy"/></div>
+<div class="mini-body"><h3>Hiking</h3><p>Day hikes and longer trips into the mountains, with plenty of time to talk on the way.</p></div>
 </article>
-<article class="post reveal d1">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--ridge"></span><img alt="A crowd with their hands raised at a club night" data-img="blog5" decoding="async" loading="lazy"/></div>
-<p class="post-cat">Ministry</p>
-<h3>How a club works in one town</h3>
-<p>Weekly meetings, small groups and the trust built over a year.</p>
+<article class="mini reveal d1">
+<div class="media"><span aria-hidden="true" class="scene scene--people"></span><img alt="Teenagers laughing together at a club meeting" data-img="clubLaugh" decoding="async" loading="lazy"/></div>
+<div class="mini-body"><h3>Small groups</h3><p>A few teenagers and a leader reading the Bible together and asking honest questions.</p></div>
 </article>
-<article class="post reveal d2">
-<div class="media media--zoom"><span aria-hidden="true" class="scene scene--stone"></span><img alt="The camp grounds and paths from above" data-img="blog6" decoding="async" loading="lazy"/></div>
-<p class="post-cat">News</p>
-<h3>Getting the camp ready before the season</h3>
-<p>A volunteer week: paint, timber, the kitchen and a lot of coffee.</p>
-</article>
-</div>
-<p class="blog-note">Full stories are published on <a href="https://www.instagram.com/armeniayounglife" rel="noopener" target="_blank">Instagram</a> while this section is being built.</p>
-</div>
-</section>
-<!-- ========================= IMPACT ========================= -->
-<section class="section impact on-dark" id="impact">
-<div class="wrap">
-<div class="head-block reveal">
-<p class="eyebrow">In numbers</p>
-<h2>What these years have held</h2>
-</div>
-<div class="stats">
-<div class="stat reveal"><b data-count="9835">9,835</b><span>kids known by name</span></div>
-<div class="stat reveal d1"><b data-count="3938">3,938</b><span>kids to camp</span></div>
-<div class="stat reveal d2"><b data-count="543">543</b><span>kids to club weekly</span></div>
-<div class="stat reveal d3"><b data-count="309">309</b><span>kids to campaigners</span></div>
-<div class="stat reveal"><b data-count="256">256</b><span>volunteer leaders</span></div>
-</div>
-<p class="photo-cap" style="color:rgba(251,247,239,.6);margin-top:1.25rem">Figures as of mission year-end, May 2025.</p>
-</div>
-</section>
-<!-- ========================= TESTIMONIALS ========================= -->
-<section class="section voices" id="voices">
-<div class="wrap">
-<div class="head-block reveal">
-<p class="eyebrow">People</p>
-<h2>What supporters say</h2>
-</div>
-<div aria-live="polite" class="voice-track" id="voiceTrack">
-<figure class="voice active">
-<div class="media"><span aria-hidden="true" class="scene scene--stone"></span><img alt="Jerry and Nelda Baker smiling together, arms around each other" data-img="jerryNelda" decoding="async" loading="lazy"/></div>
-<div>
-<blockquote>Once you get to know someone personally like this, you fall in love with them and develop an urge to give. They are getting the gift, but we feel it is a gift to us.</blockquote>
-<figcaption class="who"><b>Jerry &amp; Nelda Baker</b><span>Young Life Armenia staff sponsors</span></figcaption>
-</div>
-</figure>
-</div>
 </div>
 </div>
 </section>
-<!-- ========================= GET INVOLVED ========================= -->
+<!-- ========================= 09 HOW TO BECOME A PART ========================= -->
 <section class="section involved" id="involved">
 <div class="wrap">
 <div class="head-block reveal">
 <p class="eyebrow">Together</p>
-<h2>How to get involved</h2>
-<p class="lead">Three ways to be part of it.</p>
+<h2>How to become a part</h2>
+<p class="lead">Pray for us, share it, come and see — or give.</p>
 </div>
-<div class="ways">
-<article class="way way--support reveal">
-<div class="media"><span aria-hidden="true" class="scene scene--sun"></span><img alt="The whole camp gathered on the field" data-img="way1" decoding="async" loading="lazy"/></div>
-<div class="way-body">
-<h3>Support</h3>
-<p>Your gift pays for days at camp, the journey there, and the training of leaders.</p>
-<a class="btn btn--donate btn--lg js-donate" href="#">
-<span aria-hidden="true" class="heart">♥</span><span>DONATE</span>
-</a>
-</div>
+<div class="parts">
+<article class="part part--pray reveal">
+<h3>Pray</h3>
+<ul class="part-list">
+<li>For peace in Armenia and God’s protection over its people.</li>
+<li>For our staff and volunteer leaders, to serve with wisdom, strength and joy.</li>
+<li>For continued growth, and for God to provide the leaders and resources to reach every young person.</li>
+</ul>
+<a class="link" href="https://mea.younglife.org/action-team" rel="noopener" target="_blank">Pray with our Action Team <span aria-hidden="true" class="arw">→</span></a>
 </article>
-<article class="way reveal d1">
-<div class="media"><span aria-hidden="true" class="scene scene--people"></span><img alt="A leader helping a girl on stilts" data-img="way2" decoding="async" loading="lazy"/></div>
-<div class="way-body">
-<h3>Serve</h3>
-<p>Become a volunteer leader, help prepare the camp, or join a club meeting.</p>
-<a class="btn btn--solid btn--lg" href="#contact">Write to us</a>
-</div>
-</article>
-<article class="way reveal d2">
-<div class="media"><span aria-hidden="true" class="scene scene--ridge"></span><img alt="Two leaders on stage at a club night" data-img="way3" decoding="async" loading="lazy"/></div>
-<div class="way-body">
+<article class="part part--share reveal d1">
 <h3>Share</h3>
-<p>Tell your friends, send this page on, or invite someone to the next meeting.</p>
-<a class="btn btn--outline btn--lg" href="#blog">Read the stories</a>
-</div>
+<p><span class="ph">A short message people can send to friends, to come</span></p>
+<button class="btn btn--light btn--lg js-share" type="button">Share this page</button>
 </article>
-</div>
-<div class="head-block reveal" style="margin-top:clamp(3rem,6vw,4.5rem)">
-<h3 style="font-size:var(--fs-h3)">What your gift does</h3>
-</div>
-<div class="gives">
-<article class="give reveal">
-<span class="amount">$25<small>per month</small></span>
-<div><h3>Sponsor a club</h3>
-<p>You help a leader establish a club in the area, covering rent, equipment and programme supplies.</p></div>
+<article class="part part--visit reveal d2">
+<h3>Come &amp; see</h3>
+<p>Visit a club night or Pioneer Camp. Come with your church, your family, friends, or on your own, and meet the young people.</p>
+<a class="btn btn--light btn--lg" href="#contact">Ask about a visit</a>
 </article>
-<article class="give reveal d1">
-<span class="amount">$150<small>per camper</small></span>
-<div><h3>Send a kid to camp</h3>
-<p>Every kid wants to experience the best week of their life, but not every family can afford the trip.</p></div>
+<article class="part part--give reveal d3">
+<h3>Give</h3>
+<p>$25 a month sponsors a club. $150 sends a kid to camp.</p>
+<a class="btn btn--light btn--lg js-donate" href="#"><span aria-hidden="true" class="heart">♥</span><span>DONATE</span></a>
+<p class="part-note">Gifts go through Young Life’s official giving site.</p>
 </article>
-<article class="give reveal d2">
-<span class="amount">$200<small>+ $25 · 3 years</small></span>
-<div><h3>Plant a tree, grow a life</h3>
-<p>Your gift plants a tree at Pioneer Camp and sends one teenager to camp, and monthly support walks with them in faith and leadership for three years.</p></div>
-</article>
-</div>
-<p class="cta-note" style="color:var(--muted);margin-top:1.25rem">Amounts are shown in US dollars, as in Young Life’s own materials.</p>
-<div class="head-block reveal" style="margin-top:clamp(3rem,6vw,4.5rem)">
-<h3 style="font-size:var(--fs-h3)">Ways that cost time, not money</h3>
-</div>
-<div class="gives gives--two">
-<article class="give give--time reveal">
-<span class="amount">1 hr<small>once a month</small></span>
-<div>
-<h3>Join our Action Team</h3>
-<p>Every second Tuesday, join a community of people who pray, hear ministry updates, and stand behind our leaders and students. Then take the story with you — invite a friend, speak at your church, host a coffee.</p>
-<p><a class="link" href="https://mea.younglife.org/action-team" target="_blank" rel="noopener">Learn about the Action Team <span class="arw" aria-hidden="true">→</span></a></p>
-</div>
-</article>
-<article class="give give--time reveal d1">
-<span class="amount">Visit<small>come &amp; see</small></span>
-<div>
-<h3>Come and see for yourself</h3>
-<p>Experience the mission firsthand. Travel with your church, your family, friends, or on your own. Meet the young people, hear stories of transformed lives, and see how the ministry works from the inside.</p>
-<p><a class="link" href="#contact">Ask about a visit <span class="arw" aria-hidden="true">→</span></a></p>
-</div>
-</article>
-</div>
-<div class="head-block reveal" style="margin-top:clamp(3rem,6vw,4.5rem)">
-<h3 style="font-size:var(--fs-h3)">Pray with us</h3>
-<p class="lead">This is what our team is praying for.</p>
-</div>
-<div class="prayers">
-<p class="prayer reveal">For peace in Armenia and God’s protection over its people.</p>
-<p class="prayer reveal d1">For our staff and volunteer leaders, to serve with wisdom, strength and joy.</p>
-<p class="prayer reveal d2">For continued growth, and for God to provide the leaders and resources to reach every young person.</p>
 </div>
 </div>
 </section>
-<!-- ========================= DONATION CTA ========================= -->
-<section class="section cta" id="donate">
-<div aria-hidden="true" class="media"><span class="scene scene--fire"></span><img alt="" data-img="cta" decoding="async" loading="lazy"/></div>
-<div aria-hidden="true" class="cta-shade"></div>
-<div class="wrap narrow">
-<p class="eyebrow reveal">Support</p>
-<h2 class="reveal d1">Be part of this story</h2>
-<p class="lead reveal d2">A gift sends a young person to camp, and keeps a leader alongside them after they come home.</p>
-<p class="reveal d3">
-<a class="btn btn--donate btn--lg js-donate" href="#">
-<span aria-hidden="true" class="heart">♥</span><span>DONATE</span>
-</a>
-</p>
-<p class="cta-note">Donations are processed on the official external website.</p>
-</div>
-</section>
-<!-- ========================= CONTACT ========================= -->
+<!-- ========================= 10 CONTACT US ========================= -->
 <section class="section contact" id="contact">
 <div class="wrap">
 <div class="head-block reveal">
@@ -931,17 +553,17 @@
 
 </div>
 <nav aria-label="Footer menu" class="foot-col">
-<h3>Site</h3>
+<h3>Who we are</h3>
 <a href="#story">Our Story</a>
-<a href="#camp">Pioneer Camp</a>
+<a href="#numbers">Numbers</a>
 <a href="#years">25 Years</a>
-<a href="#gallery">Gallery</a>
+<a href="#camp-history">Camp history</a>
+<a href="#camp">Pioneer Camp</a>
 </nav>
 <nav aria-label="Footer menu" class="foot-col">
-<h3>More</h3>
-<a href="#reels">Reels</a>
-<a href="#videos">Videos</a>
-<a href="#blog">Stories</a>
+<h3>What we do</h3>
+<a href="#club">Clubs</a>
+<a href="#ministries">Ministries</a>
 <a href="#involved">Get involved</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -971,6 +593,6 @@
 
 
 
-<script src="app.js?v=29" defer></script>
+<script src="app.js?v=30" defer></script>
 </body>
 </html>

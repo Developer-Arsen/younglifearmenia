@@ -1,0 +1,27 @@
+/* 01 Home: the reel wall fills the first screen, the headline sits over it.
+   "Show more reels" (js/components/reel-wall.js) adds .is-grid: the wall
+   stops, becomes a grid, and the headline moves above it. */
+.home{position:relative;display:flex;flex-direction:column;background:var(--brand-900);isolation:isolate}
+.home .wall{
+  height:100svh;margin:0;
+  -webkit-mask-image:linear-gradient(var(--feed-bg) 88%,transparent);
+          mask-image:linear-gradient(var(--feed-bg) 88%,transparent);
+}
+.home-shade{position:absolute;left:0;right:0;top:0;height:100svh;z-index:1;pointer-events:none;background:var(--home-shade)}
+
+/* The text never blocks taps on the reels behind it; only its links do. */
+.home-in{
+  position:absolute;left:0;right:0;top:0;height:100svh;z-index:2;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-bottom:clamp(3rem,9vh,6rem);color:var(--cream);pointer-events:none;
+}
+.home-in a,.home-in button{pointer-events:auto}
+.home h1{max-width:14ch;text-shadow:0 2px 26px rgba(3,38,56,.45)}
+.home .lead{color:var(--part-text);max-width:44ch;margin-top:1.25rem;font-weight:500}
+.home-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.home-more{position:relative;z-index:2;padding-block:1.5rem 3.5rem;text-align:center}
+.home-more[hidden]{display:none}
+
+.home.is-grid .home-in{order:-1;position:static;height:auto;padding-top:calc(82px + 2.5rem);padding-bottom:2.5rem;pointer-events:auto}
+.home.is-grid .home-shade{display:none}
+.home.is-grid .wall{height:auto;-webkit-mask-image:none;mask-image:none}

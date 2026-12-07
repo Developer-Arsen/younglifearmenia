@@ -68,4 +68,13 @@
   --wall-gap:.75rem;
   --wall-height:min(85svh,780px);
   --wall-speed:70s;   /* one full loop of a column */
+  --row-tile:clamp(150px,40vw,220px);   /* a tile in a section's reel row */
+
+  /* 01 Home: darkens the bottom of the reel wall under the headline. */
+  --home-shade:linear-gradient(180deg,rgba(3,38,56,.5) 0%,rgba(3,38,56,0) 20%,rgba(3,38,56,0) 40%,rgba(3,38,56,.8) 72%,rgba(3,38,56,.95) 100%);
+
+  /* 09 How to become a part: the four tiles (Pray, Share, Come & see, Give). */
+  --part-gold:#8A5A12;
+  --part-red:#9B3A2E;
+  --part-text:rgba(251,247,239,.88);
 }

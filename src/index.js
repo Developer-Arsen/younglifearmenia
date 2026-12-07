@@ -1,7 +1,7 @@
 /* ============================================================
    Worker entry point. The site and its media, one Worker.
 
-   1. /video/<id>.webm|.mp4  -> one of the three films
+   1. /video/<id>.webm|.mp4  -> a film; /video/<id>.webp -> its poster
    2. /reels/<name>.webm     -> a reel
       /reels/<name>.webp     -> that reel's poster
    3. everything else        -> the static assets in dist/
@@ -18,9 +18,11 @@ const YEAR = 31536000;
 /* The films. WebM is the small one (~40-65 MB); the original
    MP4 stays as the fallback for iPhones that cannot play WebM. */
 const FILMS = {
-  "camp-tour":   { webm: "films/camp-tour.webm",   mp4: "videos/CampTourWithLeeAnn.mp4" },
-  "25-years":    { webm: "films/25-years.webm",    mp4: "videos/YoungLife25thbirthdayFullHD.mp4" },
-  "younglife-2": { webm: "films/younglife-2.webm", mp4: "videos/YoungLife-2-New.mp4" },
+  "camp-tour":      { webm: "films/camp-tour.webm",      mp4: "videos/CampTourWithLeeAnn.mp4" },
+  "25-years":       { webm: "films/25-years.webm",       mp4: "videos/YoungLife25thbirthdayFullHD.mp4" },
+  "younglife-2":    { webm: "films/younglife-2.webm",    mp4: "videos/YoungLife-2-New.mp4" },
+  "25-years-short": { webm: "films/25-years-short.webm" },  /* 04: the shortened cut */
+  "camp-aerial":    { webm: "films/camp-aerial.webm" },     /* 06: silent drone loop */
 };
 
 /* Hosts allowed to embed our media. A request whose Referer is
@@ -42,11 +44,13 @@ export default {
     }
 
     if (path.startsWith("/video/")) {
-      /* /video/camp-tour.webm, /video/camp-tour.mp4, /video/camp-tour (= mp4) */
-      const m = /^\/video\/([a-z0-9-]+)(?:\.(webm|mp4))?$/.exec(path);
+      /* /video/camp-tour.webm, .mp4, .webp (its poster); /video/camp-tour (= mp4) */
+      const m = /^\/video\/([a-z0-9-]+)(?:\.(webm|mp4|webp))?$/.exec(path);
       const film = m && FILMS[m[1]];
       if (!film) return notFound();
       const ext = m[2] || "mp4";
+      if (ext === "webp") return serveMedia(request, env, ctx, "films/" + m[1] + "_poster.webp", YEAR);
+      if (!film[ext]) return notFound();
       return serveMedia(request, env, ctx, film[ext], ext === "webm" ? YEAR : 86400);
     }
 

@@ -70,6 +70,15 @@
   --wall-gap:.75rem;
   --wall-height:min(85svh,780px);
   --wall-speed:70s;   /* one full loop of a column */
+  --row-tile:clamp(150px,40vw,220px);   /* a tile in a section's reel row */
+
+  /* 01 Home: darkens the bottom of the reel wall under the headline. */
+  --home-shade:linear-gradient(180deg,rgba(3,38,56,.5) 0%,rgba(3,38,56,0) 20%,rgba(3,38,56,0) 40%,rgba(3,38,56,.8) 72%,rgba(3,38,56,.95) 100%);
+
+  /* 09 How to become a part: the four tiles (Pray, Share, Come & see, Give). */
+  --part-gold:#8A5A12;
+  --part-red:#9B3A2E;
+  --part-text:rgba(251,247,239,.88);
 }
 
 /* ---- css/base/reset.css ---- */
@@ -197,6 +206,9 @@ b.ph{display:inline-block}
 .on-dark .link{color:var(--green);border-bottom-color:rgba(164,189,82,.4)}
 .link .arw{transition:transform .18s ease}
 .link:hover .arw{transform:translateX(4px)}
+
+/* A button that should read as a link (e.g. "Watch the full film"). */
+button.link{background:none;border-top:0;border-left:0;border-right:0;padding:0;font:inherit;cursor:pointer}
 
 /* ---- css/components/ornament.css ---- */
 /* The khachkar-derived interlace rule used between sections.
@@ -394,96 +406,6 @@ b.ph{display:inline-block}
 .menu nav a .num{font-family:var(--font-label);font-size:.9rem;opacity:.55;font-weight:500}
 .menu-foot{margin-top:auto;padding-bottom:2.5rem;display:grid;gap:1rem}
 
-/* ---- css/components/scripture.css ---- */
-/* Scripture band.
-   The verse the ministry is built on, given its own quiet full-width
-   moment between the story and the camp — set large, centred, and
-   never competing with a photograph. */
-
-.scripture{
-  background:var(--brand-800);color:var(--cream);
-  text-align:center;position:relative;overflow:hidden;
-}
-.scripture::before{
-  content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
-  background:radial-gradient(circle at 50% 0%,var(--green),transparent 62%);
-}
-.scripture-in{position:relative;max-width:56ch;margin-inline:auto}
-.scripture blockquote{
-  margin:0;font-size:clamp(1.5rem,1rem + 2.6vw,2.75rem);
-  line-height:1.34;font-weight:700;letter-spacing:-.01em;
-}
-.scripture blockquote em{
-  font-style:normal;color:var(--green);
-}
-.scripture cite{
-  display:block;margin-top:1.75rem;font-style:normal;
-  font-family:var(--font-label);font-size:var(--fs-xs);
-  letter-spacing:.18em;text-transform:uppercase;color:rgba(251,247,239,.7);
-}
-.scripture .mission{
-  margin:2.5rem auto 0;padding-top:2rem;
-  border-top:1px solid var(--line-dark);
-  font-size:var(--fs-lg);color:rgba(251,247,239,.85);max-width:48ch;
-}
-
-/* Ways to give — the real asks, with real amounts. */
-.gives{display:grid;gap:1rem;margin-top:2.5rem;grid-template-columns:minmax(0,1fr)}
-.give{
-  display:flex;gap:1.1rem;align-items:flex-start;
-  background:var(--cream);border:1px solid var(--line);
-  border-radius:var(--r-md);padding:1.5rem;
-}
-.give{flex-wrap:wrap}
-.give > div{min-width:0;flex:1 1 200px}   /* the text column must be allowed to shrink */
-.give .amount{
-  flex:none;min-width:92px;font-weight:800;font-size:1.5rem;
-  color:var(--accent);line-height:1.1;letter-spacing:-.02em;
-}
-.give .amount small{
-  display:block;font-family:var(--font-label);font-size:.75rem;
-  font-weight:500;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);margin-top:.25rem;
-}
-.give h3{font-size:var(--fs-lg);margin-bottom:.35rem}
-.give p{margin:0;color:var(--muted);font-size:var(--fs-sm)}
-
-/* Prayer requests, as the handout lists them. */
-.prayers{display:grid;gap:1rem;margin-top:1.5rem;grid-template-columns:minmax(0,1fr)}
-.prayer{
-  padding:1.25rem 1.5rem;border-left:3px solid var(--green);
-  background:rgba(164,189,82,.1);border-radius:0 var(--r-md) var(--r-md) 0;
-  color:var(--muted);font-size:var(--fs-sm);
-}
-
-/* Ways that cost time rather than money: same card, but the "amount"
-   slot carries a duration instead of a figure. */
-.give--time .amount{
-  font-size:1.25rem;color:var(--brand-700);
-}
-
-/* ---- css/components/lightbox.css ---- */
-/* Gallery lightbox dialog. */
-.lightbox{
-  position:fixed;inset:0;z-index:150;background:rgba(3,38,56,.96);
-  display:none;flex-direction:column;padding:1rem;
-}
-.lightbox.open{display:flex}
-.lb-top{display:flex;justify-content:flex-end;gap:.5rem}
-.lb-btn{
-  width:var(--tap);height:var(--tap);border-radius:50%;
-  background:rgba(251,247,239,.14);border:1px solid var(--line-dark);
-  color:var(--cream);font-size:1.5rem;line-height:1;cursor:pointer;
-  display:grid;place-items:center;
-}
-.lb-btn:hover{background:rgba(251,247,239,.26)}
-.lb-body{flex:1;display:flex;align-items:center;justify-content:center;gap:.75rem;min-height:0}
-.lb-figure{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;min-width:0}
-.lb-figure .media{max-height:74vh;aspect-ratio:auto;height:74vh;background:var(--brand-900)}
-.lb-figure .media img{object-fit:contain}
-.lb-figure figcaption{color:rgba(251,247,239,.85);text-align:center;padding:1rem 0 0;font-size:var(--fs-sm)}
-.lb-count{font-family:var(--font-label);font-size:var(--fs-xs);color:rgba(251,247,239,.6);text-align:center;padding-bottom:1rem}
-
 /* ---- css/components/forms.css ---- */
 /* Contact form fields, submit state, success message. */
 form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,4vw,2.5rem)}
@@ -537,37 +459,54 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 .feed-close{left:.75rem}
 .feed-sound{right:.75rem}
 
-/* ---- css/sections/hero.css ---- */
-/* Hero: full-height photo, headline, two calls to action. */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate}
-.hero .media{position:absolute;inset:0;border-radius:0;z-index:-2}
-.hero .media::after{display:none}
-.hero-shade{
-  position:absolute;inset:0;z-index:-1;
-  background:
-    linear-gradient(90deg,rgba(3,38,56,.6),rgba(3,38,56,.1) 62%),
-    linear-gradient(180deg,rgba(3,38,56,.5) 0%,rgba(3,38,56,.15) 34%,rgba(3,38,56,.72) 78%,rgba(3,38,56,.9) 100%);
+/* ---- css/components/reel-row.css ---- */
+/* A section's row of reels (js/components/reel-row.js): vertical tiles in
+   a sideways-swiping row. Tiles reuse .wall-tile from reel-wall.css. */
+.reel-row{
+  display:grid;grid-auto-flow:column;grid-auto-columns:var(--row-tile);gap:var(--wall-gap);
+  margin-block:2.5rem;padding-bottom:.75rem;overflow-x:auto;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;
 }
-.hero-in{padding-block:clamp(3rem,10vh,7rem) clamp(3.5rem,9vh,6rem);color:var(--cream)}
-.hero h1{max-width:15ch;text-shadow:0 2px 26px rgba(3,38,56,.35)}
-.hero .lead{color:rgba(251,247,239,.9);max-width:48ch;margin-top:1.5rem;font-weight:500}
-.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.25rem}
-.hero-actions .btn{flex:1 1 260px}
-.hero-scroll{
-  display:none;position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%);
-  font-family:var(--font-label);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(251,247,239,.75);
+.reel-row .wall-tile{scroll-snap-align:start}
+.reel-row:empty{display:none}
+
+/* ---- css/sections/home.css ---- */
+/* 01 Home: the reel wall fills the first screen, the headline sits over it.
+   "Show more reels" (js/components/reel-wall.js) adds .is-grid: the wall
+   stops, becomes a grid, and the headline moves above it. */
+.home{position:relative;display:flex;flex-direction:column;background:var(--brand-900);isolation:isolate}
+.home .wall{
+  height:100svh;margin:0;
+  -webkit-mask-image:linear-gradient(var(--feed-bg) 88%,transparent);
+          mask-image:linear-gradient(var(--feed-bg) 88%,transparent);
 }
-.hero-scroll::after{content:"";display:block;width:1px;height:34px;background:currentColor;margin:.6rem auto 0;opacity:.6}
+.home-shade{position:absolute;left:0;right:0;top:0;height:100svh;z-index:1;pointer-events:none;background:var(--home-shade)}
+
+/* The text never blocks taps on the reels behind it; only its links do. */
+.home-in{
+  position:absolute;left:0;right:0;top:0;height:100svh;z-index:2;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-bottom:clamp(3rem,9vh,6rem);color:var(--cream);pointer-events:none;
+}
+.home-in a,.home-in button{pointer-events:auto}
+.home h1{max-width:14ch;text-shadow:0 2px 26px rgba(3,38,56,.45)}
+.home .lead{color:var(--part-text);max-width:44ch;margin-top:1.25rem;font-weight:500}
+.home-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.home-more{position:relative;z-index:2;padding-block:1.5rem 3.5rem;text-align:center}
+.home-more[hidden]{display:none}
+
+.home.is-grid .home-in{order:-1;position:static;height:auto;padding-top:calc(82px + 2.5rem);padding-bottom:2.5rem;pointer-events:auto}
+.home.is-grid .home-shade{display:none}
+.home.is-grid .wall{height:auto;-webkit-mask-image:none;mask-image:none}
 
 /* ---- css/sections/reel-wall.css ---- */
-/* Reel wall: moving columns of reels under the hero (js/components/reel-wall.js).
+/* Reel wall: moving columns of reels (js/components/reel-wall.js), used as
+   01 Home. Its placement on the page is in css/sections/home.css.
    How many columns show per screen width lives in css/responsive.css. */
-.reel-wall{background:var(--brand-900);overflow:hidden}
 
 .wall{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wall-gap);
-  height:var(--wall-height);margin-top:2.5rem;padding-inline:var(--wall-gap);overflow:hidden;
+  padding-inline:var(--wall-gap);overflow:hidden;
   -webkit-mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
           mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
 }
@@ -591,7 +530,9 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 .wall-tile.is-playing video{opacity:1}
 .wall-tile:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
 
-.wall-more{margin-top:2.5rem;text-align:center}
+/* After "Show more reels": tiles sit straight in the wall's grid, still. */
+.wall.is-grid{align-items:start}
+.wall.is-grid .wall-tile{animation:none}
 
 /* ---- css/sections/story.css ---- */
 /* Our Story: split editorial layout + the trail timeline. */
@@ -726,6 +667,17 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 .camp-strip figure{margin:0}
 .camp-strip .media{aspect-ratio:3/4;border-radius:var(--r-md)}
 
+/* 06: the camp tour film, between the camp header and the text. */
+.camp-film-wrap{padding-top:clamp(2.5rem,5vw,4rem)}
+.camp-film{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--brand-900)}
+.camp-film .media{aspect-ratio:16/9;border-radius:0}
+.camp-film-wrap .photo-cap{margin-top:.75rem}
+
+/* 06: the silent drone loop over the camp photo (Drive: Web site/06/video). */
+.camp-hero .media{position:relative}
+.camp-aerial{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.camp-aerial.is-playing{opacity:1}
+
 /* ---- css/sections/camp-history.css ---- */
 /* Camp history: then / transformation / today tabs. */
 .hist{background:var(--cream)}
@@ -750,152 +702,6 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
    a readable measure rather than beside a stock photo of somewhere else. */
 .hist-panel--text{grid-template-columns:minmax(0,1fr)}
 .hist-panel--text > div{max-width:60ch}
-
-/* ---- css/sections/wet-games.css ---- */
-/* Wet Games: the loudest day of the summer, so the section is allowed to
-   be the loudest on the page — dark navy, three big words, and a wall of
-   portrait photographs pinned at alternating heights. */
-
-.wet{background:var(--brand-900);position:relative;overflow:hidden}
-.wet::before{
-  content:"";position:absolute;inset:0;opacity:.2;pointer-events:none;
-  background:
-    radial-gradient(circle at 12% 8%,var(--green),transparent 42%),
-    radial-gradient(circle at 88% 78%,var(--brand-600),transparent 46%);
-}
-.wet-in{position:relative}
-
-/* the three words: water, laughter, friendship */
-.wet-words{
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.25rem;
-  margin:2rem 0 0;padding:0;
-}
-.wet-words li{
-  font-size:clamp(1.75rem,6vw,4rem);line-height:1;font-weight:800;
-  letter-spacing:-.02em;color:var(--green);
-}
-.wet-words li:nth-child(2){color:var(--cream)}
-.wet-words li .dot{color:var(--brand-mist);opacity:.5;margin-left:1.25rem}
-:lang(hy) .wet-words li{letter-spacing:0}
-
-.wet-copy{display:grid;gap:2rem;margin-top:clamp(2.5rem,5vw,3.5rem)}
-.wet-copy p{color:rgba(251,247,239,.78);margin:0}
-.wet-copy p + p{margin-top:1.1em}
-
-/* the photo wall — every frame is portrait, so they hang like a strip of
-   prints rather than sitting in a tidy grid */
-.wet-wall{
-  display:grid;gap:1rem;margin-top:clamp(2.5rem,5vw,4rem);
-  grid-template-columns:repeat(2,minmax(0,1fr));
-}
-.wet-wall figure{margin:0}
-.wet-wall .media{aspect-ratio:2/3;border-radius:var(--r-md)}
-.wet-wall figcaption{
-  font-family:var(--font-label);font-size:var(--fs-xs);
-  color:rgba(251,247,239,.62);margin-top:.6rem;line-height:1.45;
-}
-
-.wet-foot{
-  display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;
-  margin-top:clamp(2rem,4vw,3rem);
-}
-
-/* ---- css/sections/colour.css ---- */
-/* Colour Day.
-   Wet Games is dark and vertical; this one is the opposite — the warmest
-   surface on the page, sand rather than cream, because the day itself is
-   powder paint in full sun. One thing is allowed to be loud: the closing
-   group photograph breaks the 1240px column and runs edge to edge. It is
-   the only full-bleed image on the site, which is the point. */
-
-.colour{background:var(--sand)}
-
-.colour-copy{display:grid;gap:1.5rem;margin-top:clamp(2rem,4vw,3rem)}
-.colour-copy p{margin:0;color:var(--muted)}
-.colour-copy p + p{margin-top:1.1em}
-
-/* what the day needs — a packing list, not a feature grid */
-.colour-kit{list-style:none;margin:0;padding:0}
-.colour-kit li{
-  font-family:var(--font-label);font-size:var(--fs-sm);color:var(--brand-800);
-  padding:.7rem 0;border-top:2px dotted rgba(16,32,43,.25);
-}
-.colour-kit li:last-child{border-bottom:2px dotted rgba(16,32,43,.25)}
-
-.colour-set{
-  display:grid;gap:1rem;margin-top:clamp(2.5rem,5vw,4rem);
-  grid-template-columns:minmax(0,1fr);grid-auto-flow:dense;
-}
-.colour-set figure{margin:0}
-.colour-set .media{aspect-ratio:3/2;border-radius:var(--r-md)}
-.colour-set .colour-tall .media{aspect-ratio:2/3}
-.colour-set figcaption{
-  font-family:var(--font-label);font-size:var(--fs-xs);
-  color:var(--muted);margin-top:.55rem;line-height:1.45;
-}
-
-/* the payoff: full-bleed, no radius, no column */
-.colour-finale{margin:clamp(3rem,6vw,5rem) 0 0}
-.colour-finale .media{aspect-ratio:4/3;border-radius:0}
-.colour-finale figcaption{
-  font-family:var(--font-label);font-size:var(--fs-xs);
-  color:var(--muted);padding-top:.8rem;
-}
-
-/* the caption lines up with the text column even though the photo does not */
-.colour-finale figcaption .wrap{display:block}
-
-/* ---- css/sections/games.css ---- */
-/* Relays & team games.
-   These photographs are all landscape, so this section is built the
-   opposite way to Wet Games: one wide lead image, then a grid of
-   horizontal frames, with the two portraits set as a quieter coda. */
-
-.games{background:var(--cream-2)}
-
-.games-lead{margin-top:clamp(2rem,4vw,3rem)}
-.games-lead .media{aspect-ratio:16/10;border-radius:var(--r-lg)}
-.games-lead figcaption{
-  font-family:var(--font-label);font-size:var(--fs-xs);
-  color:var(--muted);margin-top:.7rem;
-}
-
-.games-copy{display:grid;gap:1.5rem;margin-top:clamp(2rem,4vw,3rem)}
-.games-copy p{margin:0;color:var(--muted)}
-.games-copy p + p{margin-top:1.1em}
-
-/* three short rules of the day, set as label-style chips */
-.games-rules{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0}
-.games-rules li{
-  font-family:var(--font-label);font-size:var(--fs-xs);letter-spacing:.1em;
-  text-transform:uppercase;color:var(--brand-800);
-  border:2px solid var(--sand);border-radius:var(--r-pill);
-  padding:.55rem 1.1rem;background:var(--cream);
-}
-
-.games-grid{
-  display:grid;gap:1rem;margin-top:clamp(2.5rem,5vw,4rem);
-  grid-template-columns:minmax(0,1fr);
-}
-.games-grid figure{margin:0}
-.games-grid .media{aspect-ratio:3/2;border-radius:var(--r-md)}
-.games-grid figcaption{
-  font-family:var(--font-label);font-size:var(--fs-xs);
-  color:var(--muted);margin-top:.55rem;line-height:1.45;
-}
-
-/* the two portraits + the watermelon: the quiet minute after the whistle */
-.games-faces{
-  display:grid;gap:1rem;margin-top:1rem;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-}
-.games-faces figure{margin:0}
-.games-faces .media{aspect-ratio:4/5;border-radius:var(--r-md)}
-.games-faces figcaption{
-  font-family:var(--font-label);font-size:var(--fs-xs);
-  color:var(--muted);margin-top:.55rem;
-}
-.games-foot{margin-top:clamp(2rem,4vw,3rem)}
 
 /* ---- css/sections/club.css ---- */
 /* Club nights.
@@ -937,62 +743,6 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 }
 
 .club-foot{margin-top:clamp(2rem,4vw,3rem)}
-
-/* ---- css/sections/gallery.css ---- */
-/* Photo gallery: filter chips + a uniform photo grid.
-
-   Every tile is the same 4:3 landscape frame and nothing stretches to match
-   a neighbour, so a photo can never be cropped into a tall strip. This
-   replaced a `column-count` masonry whose per-photo aspect classes
-   (.g-1 … .g-5) fought with the grid and produced exactly that. Those
-   classes still come out of js/config.js; they are deliberately neutralised
-   at the bottom of this file rather than removed, so config.js stays valid.
-
-   To go back to a staggered masonry: set .masonry to
-   `column-count:3; column-gap:1rem`, give `.masonry figure`
-   `break-inside:avoid`, and drop the aspect-ratio from `.gal-btn .media`
-   so each photo keeps its own proportions. Do not mix the two. */
-.gallery{background:var(--cream-2)}
-.gal-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem}
-.chip{
-  min-height:48px;padding:.5rem 1.25rem;border-radius:var(--r-pill);
-  border:2px solid var(--line);background:var(--cream);cursor:pointer;
-  font-weight:700;font-size:var(--fs-sm);
-}
-.chip[aria-pressed="true"]{background:var(--brand-800);color:var(--cream);border-color:var(--brand-800)}
-
-/* auto-fill handles 1 -> 4 columns on its own; no breakpoints needed.
-   240px steps it 1 -> 2 -> 3 -> 4 columns at roughly 320 / 600 / 900 / 1280;
-     min() keeps a single tile from overflowing a 320px phone. */
-.masonry{
-  margin-top:2rem;
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));
-  gap:1rem;
-  align-items:start;
-}
-.masonry figure{margin:0;position:relative;height:auto}
-.masonry figure[hidden]{display:none}
-.gal-btn{
-  display:block;width:100%;height:auto;padding:0;border:0;background:none;cursor:pointer;
-  border-radius:var(--r-md);overflow:hidden;position:relative;
-}
-.gal-btn .media{border-radius:var(--r-md);aspect-ratio:4/3;height:auto}
-.masonry figcaption{
-  pointer-events:none;
-  position:absolute;left:0;right:0;bottom:0;z-index:3;
-  padding:1.5rem 1rem .9rem;text-align:left;
-  font-size:var(--fs-xs);font-weight:700;color:#fff;
-  background:linear-gradient(180deg,transparent,rgba(3,38,56,.8));
-  border-radius:0 0 var(--r-md) var(--r-md);
-}
-.masonry .tag{
-  font-family:var(--font-label);display:block;font-weight:500;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-size:.75rem;
-  margin-bottom:.2rem;
-}
-/* The per-photo ratios from config.js. One frame for all of them here. */
-.masonry .g-1,.masonry .g-2,.masonry .g-3,.masonry .g-4,.masonry .g-5{aspect-ratio:4/3}
 
 /* ---- css/sections/videos.css ---- */
 /* Videos: cinematic dark section, featured film + cards. */
@@ -1056,28 +806,6 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 /* Link to the reels page, under the film cards. */
 .videos-reels{margin-top:2.5rem;text-align:center}
 
-/* ---- css/sections/blog.css ---- */
-/* Stories: editorial post cards. */
-.blog{background:var(--cream)}
-.posts{display:grid;gap:2rem;margin-top:2.75rem;grid-template-columns:1fr}
-.post{display:flex;flex-direction:column;background:transparent}
-.post .media{aspect-ratio:3/2}
-.post .media img[data-img="blog1"]{object-position:50% 4%}
-.post-cat{
-  font-family:var(--font-label);font-size:var(--fs-xs);letter-spacing:.12em;
-  text-transform:uppercase;color:var(--accent);margin:1.1rem 0 .5rem;
-}
-.post h3{font-size:var(--fs-xl)}
-.post p{color:var(--muted);margin:.6rem 0 1rem;font-size:var(--fs-sm)}
-.post-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;flex-wrap:wrap}
-.post-date{font-family:var(--font-label);font-size:var(--fs-xs);color:var(--muted)}
-.post a.stretch::after{content:"";position:absolute;inset:0}
-.post{position:relative;min-width:0}
-
-/* No article pages exist yet, so the cards are previews rather than links. */
-.blog-note{margin-top:2.5rem;color:var(--muted);font-size:var(--fs-sm)}
-.blog-note a{font-weight:700;color:var(--brand-700)}
-
 /* ---- css/sections/impact.css ---- */
 /* Impact: statistics band. */
 .impact{background:var(--brand-800);color:var(--cream)}
@@ -1094,57 +822,44 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 }
 .stat.pending b{color:rgba(251,247,239,.5)}
 
-/* ---- css/sections/testimonials.css ---- */
-/* Testimonials carousel. */
-.voices{background:var(--cream-2)}
-.voice-track{margin-top:2.5rem}
-.voice{display:none;gap:2rem;align-items:center}
-.voice.active{display:grid}
-.voice .media{aspect-ratio:1/1;border-radius:var(--r-lg);max-width:340px}
-.voice blockquote{margin:0;font-size:var(--fs-xl);line-height:1.42;font-weight:700;letter-spacing:-.01em}
-.voice blockquote::before{content:"«";color:var(--accent)}
-.voice blockquote::after{content:"»";color:var(--accent)}
-.voice .who{margin-top:1.5rem}
-.voice .who b{display:block;font-size:var(--fs-lg)}
-.voice .who span{color:var(--muted);font-size:var(--fs-sm)}
-.voice-nav{display:flex;align-items:center;gap:.75rem;margin-top:2rem}
-.rnd{
-  width:var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--brand-800);
-  background:transparent;color:var(--brand-800);cursor:pointer;display:grid;place-items:center;
+/* 03: where the clubs are. A map replaces the list once the towns are known. */
+.where{margin-top:2rem;padding:1.5rem;border:1px dashed var(--line-dark);border-radius:var(--r-md)}
+.where h3{font-size:var(--fs-xl)}
+.where p{margin:.5rem 0 0;color:var(--part-text)}
+
+/* ---- css/sections/ministries.css ---- */
+/* 08 Our Ministries: one card per ministry. Columns per width: css/responsive.css. */
+.ministries{background:var(--cream)}
+.minis{display:grid;gap:1.25rem;margin-top:2.5rem;grid-template-columns:minmax(0,1fr)}
+.mini{
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--cream-2);
 }
-.rnd:hover{background:var(--brand-800);color:var(--cream)}
-.dots{display:flex;gap:.5rem;margin-left:.5rem}
-.dots button{
-  width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;
-}
-.dots button i{display:block;width:10px;height:10px;border-radius:50%;background:var(--sand)}
-.dots button[aria-current="true"] i{background:var(--accent);width:26px;border-radius:5px}
+.mini .media{aspect-ratio:4/3;border-radius:0}
+.mini-body{display:flex;flex-direction:column;gap:.5rem;flex:1;padding:1.5rem}
+.mini h3{font-size:var(--fs-xl)}
+.mini p{margin:0;color:var(--muted);font-size:var(--fs-sm)}
+.mini .link{margin-top:auto;align-self:flex-start}
 
 /* ---- css/sections/involved.css ---- */
-/* Get Involved: three ways to take part. */
+/* 09 How to become a part: four tiles — Pray, Share, Come & see, Give.
+   Columns per width: css/responsive.css. */
 .involved{background:var(--cream)}
-.ways{display:grid;gap:1.5rem;margin-top:2.75rem;grid-template-columns:1fr}
-.way{
-  border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
-  background:var(--cream-2);display:flex;flex-direction:column;
+.parts{display:grid;gap:1.25rem;margin-top:2.5rem;grid-template-columns:minmax(0,1fr)}
+.part{
+  display:flex;flex-direction:column;gap:.85rem;padding:1.75rem;
+  border-radius:var(--r-lg);color:var(--cream);
 }
-.way .media{aspect-ratio:16/10;border-radius:0}
-.way-body{padding:1.75rem;display:flex;flex-direction:column;flex:1;gap:.5rem}
-.way h3{font-size:var(--fs-h3)}
-.way p{color:var(--muted);font-size:var(--fs-sm);margin:0}
-.way .btn{margin-top:auto;align-self:flex-start}
-.way--support{background:var(--brand-800);color:var(--cream);border-color:var(--brand-800)}
-.way--support p{color:rgba(251,247,239,.78)}
-
-/* ---- css/sections/donation-cta.css ---- */
-/* Full-width donation call to action. */
-.cta{position:relative;isolation:isolate;text-align:center;color:var(--cream)}
-.cta .media{position:absolute;inset:0;border-radius:0;z-index:-2}
-.cta-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,38,56,.82),rgba(5,51,76,.9))}
-.cta h2{max-width:18ch;margin-inline:auto}
-.cta .lead{margin:1.25rem auto 2.25rem;color:rgba(251,247,239,.88)}
-.cta .eyebrow{justify-content:center}
-.cta-note{margin:1.5rem 0 0;font-size:var(--fs-xs);color:rgba(251,247,239,.66);font-family:var(--font-label)}
+.part h3{font-size:var(--fs-h3);color:var(--cream)}
+.part p,.part li{margin:0;color:var(--part-text);font-size:var(--fs-sm)}
+.part-list{display:grid;gap:.6rem;margin:0;padding-left:1.15rem}
+.part .btn,.part > .link{margin-top:auto;align-self:flex-start}
+.part .link{color:var(--cream);border-bottom-color:var(--line-dark)}
+.part-note{font-size:var(--fs-xs)}
+.part--pray{background:var(--brand-800)}
+.part--share{background:var(--accent-strong)}
+.part--visit{background:var(--part-gold)}
+.part--give{background:var(--part-red)}
 
 /* ---- css/sections/contact.css ---- */
 /* Contact details and social links. */
@@ -1238,11 +953,14 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .reels-grid{grid-template-columns:repeat(3,1fr);gap:1rem}
   .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wall-col:nth-child(3){display:block}
 }
 @media (min-width:900px){
   .reels-grid{grid-template-columns:repeat(4,1fr)}
   .wall{grid-template-columns:repeat(4,minmax(0,1fr));--wall-gap:1rem}
+  .minis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .wall-col:nth-child(4){display:block}
   .camp-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .header .btn--donate{display:inline-flex}
@@ -1308,6 +1026,7 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
 @media (min-width:1280px){
   .reels-grid{grid-template-columns:repeat(5,1fr)}
   .wall{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .parts{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wall-col:nth-child(5){display:block}
   /* The gallery has no breakpoint: its grid is auto-fill, so it steps
      1 -> 4 columns by itself. See css/sections/gallery.css. */

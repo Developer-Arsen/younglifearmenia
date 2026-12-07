@@ -1,0 +1,12 @@
+/* 08 Our Ministries: one card per ministry. Columns per width: css/responsive.css. */
+.ministries{background:var(--cream)}
+.minis{display:grid;gap:1.25rem;margin-top:2.5rem;grid-template-columns:minmax(0,1fr)}
+.mini{
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--cream-2);
+}
+.mini .media{aspect-ratio:4/3;border-radius:0}
+.mini-body{display:flex;flex-direction:column;gap:.5rem;flex:1;padding:1.5rem}
+.mini h3{font-size:var(--fs-xl)}
+.mini p{margin:0;color:var(--muted);font-size:var(--fs-sm)}
+.mini .link{margin-top:auto;align-self:flex-start}

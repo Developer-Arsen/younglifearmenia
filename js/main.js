@@ -1,6 +1,6 @@
 /* ============================================================
    Boot sequence.
-   The gallery and the videos build their own markup, so they go
+   The videos and the reels build their own markup, so they go
    first; everything else only attaches behaviour to markup already
    in the page. `reveal` stays last, so it sees those new elements.
 
@@ -17,16 +17,16 @@
     catch (err) { console.error("YL: " + name + " failed to start", err); }
   }
 
-  start("gallery",      () => YL.gallery.init());     // builds the masonry markup
   start("videos",       () => YL.videos.init());      // builds the videos section
-  start("reelWall",     () => YL.reelWall.init());    // reel wall + its full-screen feed
+  start("reelsFeed",    () => YL.reelsFeed.init());   // full-screen feed, opened by the tiles
+  start("reelWall",     () => YL.reelWall.init());    // 01 Home: the reel wall
+  start("reelRow",      () => YL.reelRow.init());     // 07 Clubs: the club reels row
+  start("share",        () => YL.share.init());       // 09: "Share this page"
   start("images",       () => YL.images.wireAll());   // every remaining <img data-img>
-  start("lightbox",     () => YL.lightbox.init());
   start("header",       () => YL.header.init());
   start("mobileMenu",   () => YL.mobileMenu.init());
   start("navSubmenu",   () => YL.navSubmenu.init());
   start("campHistory",  () => YL.campHistory.init());
-  start("testimonials", () => YL.testimonials.init());
   start("contactForm",  () => YL.contactForm.init());
   start("donate",       () => YL.donate.init());
   start("reveal",       () => YL.reveal.init());

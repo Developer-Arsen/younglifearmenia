@@ -49,6 +49,10 @@ const YL_IMAGES = {
   face1:     { local:"images/games/games-face-girl.jpg", remote:"images/games/games-face-girl.jpg" },
   face2:     { local:"images/games/games-face-boy.jpg", remote:"images/games/games-face-boy.jpg" },
   jerryNelda: { local:"images/people/jerry-and-nelda.jpg", remote:"images/people/jerry-and-nelda.jpg" },
+  /* From the team's Drive folder (Web site/02 and 05). */
+  founders:        { local:"images/people/founders.jpg",          remote:"images/people/founders.jpg" },
+  campSovietYears: { local:"images/history/camp-soviet-years.jpg", remote:"images/history/camp-soviet-years.jpg" },
+  campAerialToday: { local:"images/camp/camp-aerial-today.jpg",    remote:"images/camp/camp-aerial-today.jpg" },
   way1:      { local:"images/wet-games/wet-games-group-wide.jpg", remote:"images/wet-games/wet-games-group-wide.jpg" },
   way2:      { local:"images/games/games-stilts-team.jpg", remote:"images/games/games-stilts-team.jpg" },
   way3:      { local:"images/archive/archive-stage.jpg", remote:"images/archive/archive-stage.jpg" },
@@ -193,8 +197,17 @@ const YL_VIDEOS = [
     blurb:  "A walk through the camp — the buildings, the grounds and what happens in them.",
     poster: "campHero",
     scene:  "forest",
-    dur:    "",
-    featured: true
+    dur:    ""
+  },
+  {
+    /* The shortened anniversary film (Drive: Web site/04/video). 04 opens on it. */
+    file:   "25-years-short",
+    title:  "25 years of Young Life Armenia",
+    blurb:  "The anniversary film, shortened.",
+    poster: "arch3",
+    scene:  "archive",
+    dur:    "2:29",
+    years:  true
   },
   {
     file:   "25-years",
@@ -202,8 +215,7 @@ const YL_VIDEOS = [
     blurb:  "The anniversary film: archive footage and today's camp, twenty-five years side by side.",
     poster: "arch3",
     scene:  "archive",
-    dur:    "",
-    years:  true
+    dur:    ""
   },
   {
     file:   "younglife-2",
@@ -368,6 +380,105 @@ YL.images = (function () {
   }
 
   return { srcFor, wire, wireAll };
+})();
+
+/* ---- js/core/reel-tiles.js ---- */
+/* ============================================================
+   Reel tiles: shared by the Home wall and the section rows.
+
+   load()        reels.json, fetched once for the whole page.
+   pool({cap})   a set of tiles that play muted while on screen,
+                 at most cap() at a time; the rest show posters.
+                 No video at all on Save-Data or reduced motion,
+                 or once a browser refuses autoplay.
+   Tapping a tile announces "reels:open" { index, list }, and
+   the full-screen feed (js/reels/feed.js) opens on that list.
+   Every pool stops while the feed is open or the tab is hidden.
+   ============================================================ */
+window.YL = window.YL || {};
+
+YL.reelTiles = (function () {
+  "use strict";
+
+  let listPromise;
+  function load() {
+    listPromise = listPromise || fetch("/reels.json")
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error("reels.json " + r.status))));
+    return listPromise;
+  }
+
+  function pool(opts) {
+    const visible = new Set(), playing = new Set();
+    const saveData = navigator.connection && navigator.connection.saveData;
+    let allowVideo = !saveData && !YL.dom.prefersReducedMotion();
+    let paused = false;
+
+    const watcher = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { visible.add(e.target); start(e.target); }
+        else { visible.delete(e.target); stop(e.target); }
+      });
+    }, { threshold: 0.5 });
+
+    function tile(reel, index, list, copy) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "wall-tile";
+      button.setAttribute("aria-label", "Play: " + reel.title);
+      if (copy) { button.tabIndex = -1; button.setAttribute("aria-hidden", "true"); }
+      button.innerHTML = '<img alt="" loading="lazy" decoding="async" width="360" height="640">' +
+        '<video muted loop playsinline preload="none" aria-hidden="true"></video>';
+      button.firstChild.src = "/reels/" + reel.id + ".webp";
+      button.lastChild.dataset.src = "/reels/" + reel.id + ".webm";
+      button.addEventListener("click", () => YL.dom.emit("reels:open", { index, list }));
+      watcher.observe(button);
+      return button;
+    }
+
+    function start(button) {
+      if (!allowVideo || paused || playing.has(button) || playing.size >= opts.cap()) return;
+      const video = button.lastChild;
+      playing.add(button);
+      video.src = video.dataset.src;
+      video.addEventListener("playing", () => button.classList.add("is-playing"), { once: true });
+      const p = video.play();
+      /* Autoplay refused (iPhone low-power mode, browser settings): stay on
+         posters for the rest of the visit instead of retrying. An interrupted
+         play (the tile scrolled away mid-start) is not a refusal. */
+      if (p && p.catch) p.catch(err => {
+        if (err && err.name === "NotAllowedError") { allowVideo = false; stop(button); }
+      });
+    }
+
+    function stop(button) {
+      if (!playing.delete(button)) return;
+      const video = button.lastChild;
+      button.classList.remove("is-playing");
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      visible.forEach(start);              // hand the freed slot to a visible poster
+    }
+
+    function pauseAll() { paused = true; Array.from(playing).forEach(stop); }
+    function resume() { paused = false; visible.forEach(start); }
+
+    /* Forget every tile, e.g. before the wall is rebuilt as a grid. */
+    function reset() {
+      pauseAll();
+      visible.clear();
+      watcher.disconnect();
+      paused = false;
+    }
+
+    YL.dom.on("reels:open", pauseAll);
+    YL.dom.on("reels:closed", resume);
+    document.addEventListener("visibilitychange", () => (document.hidden ? pauseAll() : resume()));
+
+    return { tile, reset };
+  }
+
+  return { load, pool };
 })();
 
 /* ---- js/components/donate.js ---- */
@@ -580,215 +691,13 @@ YL.campHistory = (function () {
   return { init };
 })();
 
-/* ---- js/components/gallery.js ---- */
-/* ============================================================
-   Photo gallery.
-   Builds the grid from YL_GALLERY (config.js) and filters it by
-   category. Owns the list of currently visible photos; the lightbox
-   reads that list so arrow keys only walk the current filter.
-
-   There is deliberately no "All" chip. All fifty-odd photographs at
-   once made the section an endless scroll; one category at a time is
-   three or four rows. The chips are built from the categories that
-   actually appear in YL_GALLERY, in the order GALLERY_LABELS lists
-   them, so adding a category to the config cannot leave the page
-   without a chip for it.
-   ============================================================ */
-window.YL = window.YL || {};
-
-YL.gallery = (function () {
-  "use strict";
-
-  let grid;
-  let chipHost;
-  let visible = [];   // indices into YL_GALLERY, in display order
-
-  function cardHtml(item, index) {
-    return '' +
-      '<button class="gal-btn" type="button" data-open="' + index + '">' +
-        '<span class="media media--zoom ' + item.r + '">' +
-          '<span class="scene scene--forest"></span>' +
-          '<img data-img="' + item.img + '" loading="lazy" decoding="async" ' +
-               'alt="' + item.cap + '">' +
-        '</span>' +
-      '</button>' +
-      '<figcaption>' +
-        '<span class="tag">' + GALLERY_LABELS[item.cat] + '</span>' +
-        '<span>' + item.cap + '</span>' +
-      '</figcaption>';
-  }
-
-  function build() {
-    grid.innerHTML = "";
-
-    YL_GALLERY.forEach((item, index) => {
-      const figure = document.createElement("figure");
-      figure.setAttribute("data-cat", item.cat);
-      figure.setAttribute("data-index", index);
-      figure.innerHTML = cardHtml(item, index);
-      grid.appendChild(figure);
-    });
-
-    YL.images.wireAll(grid);
-  }
-
-  function categories() {
-    const present = new Set(YL_GALLERY.map(item => item.cat));
-    return Object.keys(GALLERY_LABELS).filter(cat => present.has(cat));
-  }
-
-  function buildChips(list, current) {
-    chipHost.innerHTML = "";
-
-    list.forEach(cat => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip";
-      chip.setAttribute("data-filter", cat);
-      chip.setAttribute("aria-pressed", String(cat === current));
-      chip.textContent = GALLERY_LABELS[cat];
-
-      chip.addEventListener("click", () => {
-        YL.dom.$$(".chip", chipHost).forEach(c => c.setAttribute("aria-pressed", "false"));
-        chip.setAttribute("aria-pressed", "true");
-        filter(cat);
-      });
-
-      chipHost.appendChild(chip);
-    });
-  }
-
-  function filter(category) {
-    visible = [];
-
-    YL.dom.$$("figure", grid).forEach(figure => {
-      const shown = figure.getAttribute("data-cat") === category;
-      figure.hidden = !shown;
-      if (shown) visible.push(parseInt(figure.getAttribute("data-index"), 10));
-    });
-  }
-
-  function init() {
-    grid = YL.dom.$("#masonry");
-    chipHost = YL.dom.$("#gal-filters");
-    if (!grid || !chipHost) return;
-
-    const list = categories();
-    if (!list.length) return;
-
-    build();
-    buildChips(list, list[0]);
-    filter(list[0]);
-
-    grid.addEventListener("click", e => {
-      const button = e.target.closest("[data-open]");
-      if (button) YL.lightbox.open(parseInt(button.getAttribute("data-open"), 10));
-    });
-  }
-
-  return { init, getVisible: () => visible };
-})();
-
-/* ---- js/components/lightbox.js ---- */
-/* ============================================================
-   Gallery lightbox.
-   Modal dialog: Escape closes, arrows move, Tab is trapped, and
-   focus returns to the thumbnail that opened it.
-   ============================================================ */
-window.YL = window.YL || {};
-
-YL.lightbox = (function () {
-  "use strict";
-
-  let box, image, caption, counter;
-  let position = 0;
-  let lastFocused = null;
-
-  const isOpen = () => box.classList.contains("open");
-
-  function refreshText() {
-    if (!isOpen()) return;
-
-    const visible = YL.gallery.getVisible();
-    counter.textContent = (position + 1) + " of " + visible.length;
-
-    const item = YL_GALLERY[visible[position]];
-    if (!item) return;
-    caption.textContent = item.cap;
-    image.alt = item.cap;
-  }
-
-  function show(next) {
-    const visible = YL.gallery.getVisible();
-    if (!visible.length) return;
-
-    position = (next + visible.length) % visible.length;
-    image.classList.remove("loaded");
-    image.src = YL.images.srcFor(YL_GALLERY[visible[position]].img);
-    refreshText();
-  }
-
-  function open(galleryIndex) {
-    lastFocused = document.activeElement;
-    const at = YL.gallery.getVisible().indexOf(galleryIndex);
-
-    box.classList.add("open");
-    YL.dom.lockScroll();
-    show(at > -1 ? at : 0);
-    YL.dom.$("#lbClose").focus();
-  }
-
-  function close() {
-    if (!isOpen()) return;
-    box.classList.remove("open");
-    YL.dom.unlockScroll();
-    if (lastFocused) lastFocused.focus();
-  }
-
-  function trapTab(e) {
-    const focusable = YL.dom.$$("button", box);
-    const first = focusable[0];
-    const last  = focusable[focusable.length - 1];
-
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault(); last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault(); first.focus();
-    }
-  }
-
-  function init() {
-    box     = YL.dom.$("#lightbox");
-    image   = YL.dom.$("#lbImg");
-    caption = YL.dom.$("#lbCap");
-    counter = YL.dom.$("#lbCount");
-    if (!box) return;
-
-    YL.images.wire(image);
-
-    YL.dom.$("#lbClose").addEventListener("click", close);
-    YL.dom.$("#lbPrev").addEventListener("click", () => show(position - 1));
-    YL.dom.$("#lbNext").addEventListener("click", () => show(position + 1));
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") close();
-      if (!isOpen()) return;
-      if (e.key === "ArrowLeft")  show(position - 1);
-      if (e.key === "ArrowRight") show(position + 1);
-      if (e.key === "Tab")        trapTab(e);
-    });
-  }
-
-  return { init, open, close };
-})();
-
 /* ---- js/components/videos.js ---- */
 /* ============================================================
    Videos.
-   Builds the Videos section from YL_VIDEOS (config.js): one large
-   featured player, then a card for each of the rest. Nothing is
-   downloaded until somebody presses play — until then each slot is
-   a poster photograph, exactly like the rest of the page.
+   Puts the films from YL_VIDEOS (config.js) into their sections:
+   04 (#years-film) and any <div data-film>. Nothing is downloaded
+   until somebody presses play — until then each slot is a poster
+   photograph, exactly like the rest of the page.
 
    A film is hosted in one of three places, chosen per entry in
    config.js — Google Drive (`drive`), a plain .mp4 under VIDEO_DIR
@@ -796,8 +705,7 @@ YL.lightbox = (function () {
    (`stream`). Only the first two lines of play() differ between
    them; everything else on the page is identical.
 
-   Also mounts the anniversary film in the 25 Years section, from
-   the entry marked years:true.
+   Also starts the silent looping clips (video[data-loop-src]).
    ============================================================ */
 window.YL = window.YL || {};
 
@@ -919,78 +827,48 @@ YL.videos = (function () {
 
   /* ---------- build ---------- */
 
-  function buildFeatured(host, video) {
-    const slot = document.createElement("div");
-    slot.className = "video-main reveal d1";
-    slot.innerHTML = posterHtml(video);
-    host.appendChild(slot);
-
-    const meta = document.createElement("div");
-    meta.className = "video-meta";
-    meta.innerHTML =
-      durHtml(video) +
-      "<h3>" + video.title + "</h3>" +
-      '<p class="lead">' + video.blurb + "</p>";
-    host.appendChild(meta);
-
-    YL.images.wireAll(slot);
-    wire(slot, video);
-  }
-
-  function buildCard(grid, video, index) {
-    const card = document.createElement("article");
-    card.className = "vcard reveal" + (index ? " d" + index : "");
-
-    const slot = document.createElement("div");
-    slot.className = "thumb";
-    slot.innerHTML = posterHtml(video);
-    card.appendChild(slot);
-
-    const body = document.createElement("div");
-    body.className = "vcard-body";
-    body.innerHTML =
-      durHtml(video) +
-      "<h4>" + video.title + "</h4>" +
-      "<p>" + video.blurb + "</p>";
-    card.appendChild(body);
-
-    grid.appendChild(card);
-    YL.images.wireAll(slot);
-    wire(slot, video);
-  }
-
-  /* The 25 Years section shows the anniversary film in its own
-     wide frame. Same poster-then-player behaviour, different shell. */
-  function buildYears(video) {
-    const slot = YL.dom.$("#years-film");
+  function mount(slot, video) {
     if (!slot || !video) return;
-
     slot.innerHTML = posterHtml(video);
     YL.images.wireAll(slot);
     wire(slot, video);
   }
 
+  /* Silent looping clips (<video data-loop-src>): play only while on
+     screen, never on Save-Data or reduced motion. */
+  function loops() {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData || YL.dom.prefersReducedMotion()) return;
+    const watcher = new IntersectionObserver(entries => entries.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.getAttribute("src")) v.src = v.dataset.loopSrc;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      } else v.pause();
+    }), { threshold: 0.25 });
+    YL.dom.$$("video[data-loop-src]").forEach(v => {
+      v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
+      watcher.observe(v);
+    });
+  }
+
+  /* 04: the section opens on the short cut (years:true); a button swaps
+     the full film into the same frame. 06 and any other section use
+     <div data-film="<file>">. */
   function init() {
     if (typeof YL_VIDEOS === "undefined") return;
+    const byFile = f => YL_VIDEOS.filter(v => v.file === f)[0];
 
-    const host = YL.dom.$("#video-featured");
-    const grid = YL.dom.$("#video-grid");
-    if (!host || !grid) {
-      buildYears(YL_VIDEOS.filter(v => v.years)[0]);
-      return;
-    }
-
-    host.innerHTML = "";
-    grid.innerHTML = "";
-
-    /* The one marked featured leads; if nobody is, the first does. */
-    const featured = YL_VIDEOS.filter(v => v.featured)[0] || YL_VIDEOS[0];
-    if (!featured) return;
-
-    buildFeatured(host, featured);
-    YL_VIDEOS.filter(v => v !== featured).forEach((v, i) => buildCard(grid, v, i));
-
-    buildYears(YL_VIDEOS.filter(v => v.years)[0]);
+    mount(YL.dom.$("#years-film"), YL_VIDEOS.filter(v => v.years)[0]);
+    YL.dom.$$("[data-film]").forEach(slot => mount(slot, byFile(slot.getAttribute("data-film"))));
+    YL.dom.$$(".js-film-swap").forEach(button => button.addEventListener("click", () => {
+      const video = byFile(button.getAttribute("data-film"));
+      const slot = YL.dom.$(button.getAttribute("data-target"));
+      if (video && slot) { play(slot, video); slot.scrollIntoView({ block: "center" }); }
+      button.hidden = true;
+    }));
+    loops();
   }
 
   return { init };
@@ -1076,7 +954,17 @@ YL.reelsFeed = (function () {
     });
   }
 
-  function open(index) {
+  /* A section can open the feed on its own list (e.g. only club reels). */
+  function useList(list) {
+    if (!list || list === reels) return;
+    slides.forEach(el => { unload(el.firstChild); watcher.unobserve(el); });
+    track.innerHTML = "";
+    slides = [];
+    reels = list;
+  }
+
+  function open(index, list) {
+    useList(list);
     while (slides.length <= index + PRELOAD && slides.length < reels.length) addPage();
     feed.hidden = false;
     YL.dom.lockScroll();
@@ -1104,19 +992,21 @@ YL.reelsFeed = (function () {
     if (current) play(current);
   }
 
+  /* list is the default for "reels:open" events that carry none. */
   function init(list) {
+    if (watcher) return;
     feed = YL.dom.$("#feed");
     track = YL.dom.$("#feed-track");
     soundBtn = YL.dom.$("#feed-sound");
     if (!feed || !track) return;
-    reels = list;
+    reels = list || [];
 
     /* The slide that is at least 60% on screen is the one playing. */
     watcher = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) activate(Number(e.target.dataset.index)); });
     }, { root: track, threshold: 0.6 });
 
-    YL.dom.on("reels:open", e => open(e.detail.index));
+    YL.dom.on("reels:open", e => open(e.detail.index, e.detail.list));
     soundBtn.addEventListener("click", toggleSound);
     /* Close = go back, so the phone's back button closes the feed too. */
     YL.dom.$("#feed-close").addEventListener("click", () => history.back());
@@ -1137,78 +1027,23 @@ YL.reelsFeed = (function () {
 
 /* ---- js/components/reel-wall.js ---- */
 /* ============================================================
-   Reel wall — the moving columns of reels under the hero.
-   Built from reels.json: the first COLS x PER_COL reels, spread
-   over columns that drift slowly up or down (CSS animation, each
-   column's tiles repeated once so the loop has no seam).
-
-   Tiles on screen play muted; the rest are posters. At most
-   cap() play at once (fewer on phones), and none on Save-Data
-   or reduced motion. Tapping a tile announces "reels:open" and
-   the full-screen feed (js/reels/feed.js) takes over.
+   01 Home reel wall.
+   First: moving columns (the first COLS x PER_COL reels, each
+   column's tiles repeated once so the CSS loop has no seam).
+   "Show more reels": the wall stops and becomes a still grid of
+   the first FIRST reels; every further press adds STEP more,
+   on the same page, until every reel is shown.
+   Tiles, playback and the feed hand-off: js/core/reel-tiles.js.
    ============================================================ */
 window.YL = window.YL || {};
 
 YL.reelWall = (function () {
   "use strict";
 
-  const COLS = 5, PER_COL = 6;
-  const visible = new Set(), playing = new Set();
-  let wall, watcher, allowVideo = true, paused = false;
+  const COLS = 5, PER_COL = 6, FIRST = 24, STEP = 12;
+  let wall, home, more, tiles, list = [], shown = 0;
 
-  const cap = () => (window.innerWidth >= 900 ? 8 : 3);
-
-  function tile(reel, index, copy) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "wall-tile";
-    button.setAttribute("aria-label", "Play: " + reel.title);
-    if (copy) { button.tabIndex = -1; button.setAttribute("aria-hidden", "true"); }
-    button.innerHTML = '<img alt="" loading="lazy" decoding="async" width="360" height="640">' +
-      '<video muted loop playsinline preload="none" aria-hidden="true"></video>';
-    button.firstChild.src = "/reels/" + reel.id + ".webp";
-    button.lastChild.dataset.src = "/reels/" + reel.id + ".webm";
-    button.addEventListener("click", () => YL.dom.emit("reels:open", { index }));
-    return button;
-  }
-
-  function start(button) {
-    if (!allowVideo || paused || playing.has(button) || playing.size >= cap()) return;
-    const video = button.lastChild;
-    playing.add(button);
-    video.src = video.dataset.src;
-    video.addEventListener("playing", () => button.classList.add("is-playing"), { once: true });
-    const p = video.play();
-    /* Autoplay refused (iPhone low-power mode, browser settings):
-       stay on posters for the rest of the visit instead of retrying. */
-    if (p && p.catch) p.catch(err => {
-      if (err && err.name === "NotAllowedError") { allowVideo = false; stop(button); }
-    });
-  }
-
-  function stop(button) {
-    if (!playing.delete(button)) return;
-    const video = button.lastChild;
-    button.classList.remove("is-playing");
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    visible.forEach(start);              // hand the freed slot to a visible poster
-  }
-
-  function pauseAll() {
-    paused = true;
-    wall.classList.add("is-paused");
-    Array.from(playing).forEach(stop);
-  }
-
-  function resume() {
-    paused = false;
-    wall.classList.remove("is-paused");
-    visible.forEach(start);
-  }
-
-  function build(list) {
+  function buildColumns() {
     const cols = [];
     for (let c = 0; c < COLS; c++) {
       const col = document.createElement("div");
@@ -1220,80 +1055,117 @@ YL.reelWall = (function () {
     const count = Math.min(list.length, COLS * PER_COL);
     for (let copy = 0; copy < 2; copy++) {
       for (let i = 0; i < count; i++) {
-        const button = tile(list[i], i, copy === 1);
-        cols[i % COLS].firstChild.appendChild(button);
-        watcher.observe(button);
+        cols[i % COLS].firstChild.appendChild(tiles.tile(list[i], i, list, copy === 1));
       }
     }
+  }
+
+  function addTiles(n) {
+    const end = Math.min(shown + n, list.length);
+    const frag = document.createDocumentFragment();
+    for (let i = shown; i < end; i++) frag.appendChild(tiles.tile(list[i], i, list, false));
+    wall.appendChild(frag);
+    shown = end;
+    if (more && shown >= list.length) more.parentNode.hidden = true;
+  }
+
+  function showMore() {
+    if (!wall.classList.contains("is-grid")) {
+      tiles.reset();
+      wall.innerHTML = "";
+      wall.classList.add("is-grid");
+      if (home) home.classList.add("is-grid");
+      addTiles(FIRST);
+      wall.scrollIntoView({ behavior: YL.dom.prefersReducedMotion() ? "auto" : "smooth" });
+      return;
+    }
+    addTiles(STEP);
   }
 
   function init() {
     wall = YL.dom.$("#reel-wall");
     if (!wall) return;
+    home = wall.closest(".home");
+    more = YL.dom.$("#wall-more");
+    tiles = YL.reelTiles.pool({ cap: () => (window.innerWidth >= 900 ? 8 : 3) });
 
-    const saveData = navigator.connection && navigator.connection.saveData;
-    allowVideo = !saveData && !YL.dom.prefersReducedMotion();
-
-    watcher = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { visible.add(e.target); start(e.target); }
-        else { visible.delete(e.target); stop(e.target); }
-      });
-    }, { threshold: 0.5 });
-
-    fetch("/reels.json")
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error("reels.json " + r.status))))
-      .then(list => {
-        build(list);
-        YL.reelsFeed.init(list);
+    YL.reelTiles.load()
+      .then(data => {
+        list = data;
+        buildColumns();
+        if (more) more.addEventListener("click", showMore);
       })
       .catch(err => console.error("YL: reel wall failed to load", err));
 
-    YL.dom.on("reels:open", pauseAll);
-    YL.dom.on("reels:closed", resume);
-    document.addEventListener("visibilitychange", () => (document.hidden ? pauseAll() : resume()));
+    /* The drift stops while the feed is open, like the videos. */
+    YL.dom.on("reels:open", () => wall.classList.add("is-paused"));
+    YL.dom.on("reels:closed", () => wall.classList.remove("is-paused"));
   }
 
   return { init };
 })();
 
-/* ---- js/components/testimonials.js ---- */
+/* ---- js/components/reel-row.js ---- */
 /* ============================================================
-   Testimonials carousel.
-   Manual only — no autoplay, because a quote that moves on its
-   own is a quote half the audience never finishes reading.
+   A section's row of reels, e.g. 07 Clubs:
+     <div class="reel-row" data-tag="club"></div>
+   Filled with every reel in reels.json carrying that tag. The
+   tile on screen plays muted; tapping opens the full-screen feed
+   with only this row's reels in it. Tiles: js/core/reel-tiles.js.
    ============================================================ */
 window.YL = window.YL || {};
 
-YL.testimonials = (function () {
+YL.reelRow = (function () {
   "use strict";
 
-  let slides, dots;
-  let index = 0;
-
-  function show(next) {
-    index = (next + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
-    YL.dom.$$("button", dots).forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+  function fill(row, all) {
+    const tag = row.getAttribute("data-tag");
+    const list = all.filter(r => (r.tags || []).indexOf(tag) !== -1);
+    const tiles = YL.reelTiles.pool({ cap: () => 2 });
+    list.forEach((reel, i) => row.appendChild(tiles.tile(reel, i, list, false)));
   }
 
   function init() {
-    slides = YL.dom.$$(".voice");
-    dots   = YL.dom.$("#voiceDots");
-    if (!slides.length || !dots) return;
+    const rows = YL.dom.$$(".reel-row[data-tag]");
+    if (!rows.length) return;
+    YL.reelTiles.load()
+      .then(all => rows.forEach(row => fill(row, all)))
+      .catch(err => console.error("YL: reel rows failed to load", err));
+  }
 
-    slides.forEach((slide, i) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.innerHTML = "<i></i>";
-      dot.setAttribute("aria-label", String(i + 1));
-      dot.setAttribute("aria-current", String(i === 0));
-      dot.addEventListener("click", () => show(i));
-      dots.appendChild(dot);
-    });
+  return { init };
+})();
 
-    YL.dom.$("#vPrev").addEventListener("click", () => show(index - 1));
-    YL.dom.$("#vNext").addEventListener("click", () => show(index + 1));
+/* ---- js/components/share.js ---- */
+/* ============================================================
+   "Share this page" (09 How to become a part).
+   Phones open their own share sheet; elsewhere the link is copied
+   and the button says so for a moment.
+   ============================================================ */
+window.YL = window.YL || {};
+
+YL.share = (function () {
+  "use strict";
+
+  const TEXT = "Young Life Armenia: every kid in Armenia needs Jesus.";
+
+  function share(button) {
+    const url = location.origin + location.pathname;
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: TEXT, url: url }).catch(() => {});
+      return;
+    }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => {
+        const label = button.textContent;
+        button.textContent = "Link copied";
+        setTimeout(() => { button.textContent = label; }, 2000);
+      }).catch(() => {});
+    }
+  }
+
+  function init() {
+    YL.dom.$$(".js-share").forEach(b => b.addEventListener("click", () => share(b)));
   }
 
   return { init };
@@ -1405,7 +1277,7 @@ YL.reveal = (function () {
 /* ---- js/main.js ---- */
 /* ============================================================
    Boot sequence.
-   The gallery and the videos build their own markup, so they go
+   The videos and the reels build their own markup, so they go
    first; everything else only attaches behaviour to markup already
    in the page. `reveal` stays last, so it sees those new elements.
 
@@ -1422,16 +1294,16 @@ YL.reveal = (function () {
     catch (err) { console.error("YL: " + name + " failed to start", err); }
   }
 
-  start("gallery",      () => YL.gallery.init());     // builds the masonry markup
   start("videos",       () => YL.videos.init());      // builds the videos section
-  start("reelWall",     () => YL.reelWall.init());    // reel wall + its full-screen feed
+  start("reelsFeed",    () => YL.reelsFeed.init());   // full-screen feed, opened by the tiles
+  start("reelWall",     () => YL.reelWall.init());    // 01 Home: the reel wall
+  start("reelRow",      () => YL.reelRow.init());     // 07 Clubs: the club reels row
+  start("share",        () => YL.share.init());       // 09: "Share this page"
   start("images",       () => YL.images.wireAll());   // every remaining <img data-img>
-  start("lightbox",     () => YL.lightbox.init());
   start("header",       () => YL.header.init());
   start("mobileMenu",   () => YL.mobileMenu.init());
   start("navSubmenu",   () => YL.navSubmenu.init());
   start("campHistory",  () => YL.campHistory.init());
-  start("testimonials", () => YL.testimonials.init());
   start("contactForm",  () => YL.contactForm.init());
   start("donate",       () => YL.donate.init());
   start("reveal",       () => YL.reveal.init());

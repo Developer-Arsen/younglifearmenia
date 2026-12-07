@@ -12,3 +12,8 @@
   color:rgba(251,247,239,.55);margin-top:.35rem;letter-spacing:.06em;
 }
 .stat.pending b{color:rgba(251,247,239,.5)}
+
+/* 03: where the clubs are. A map replaces the list once the towns are known. */
+.where{margin-top:2rem;padding:1.5rem;border:1px dashed var(--line-dark);border-radius:var(--r-md)}
+.where h3{font-size:var(--fs-xl)}
+.where p{margin:.5rem 0 0;color:var(--part-text)}

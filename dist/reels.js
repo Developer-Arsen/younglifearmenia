@@ -182,7 +182,17 @@ YL.reelsFeed = (function () {
     });
   }
 
-  function open(index) {
+  /* A section can open the feed on its own list (e.g. only club reels). */
+  function useList(list) {
+    if (!list || list === reels) return;
+    slides.forEach(el => { unload(el.firstChild); watcher.unobserve(el); });
+    track.innerHTML = "";
+    slides = [];
+    reels = list;
+  }
+
+  function open(index, list) {
+    useList(list);
     while (slides.length <= index + PRELOAD && slides.length < reels.length) addPage();
     feed.hidden = false;
     YL.dom.lockScroll();
@@ -210,19 +220,21 @@ YL.reelsFeed = (function () {
     if (current) play(current);
   }
 
+  /* list is the default for "reels:open" events that carry none. */
   function init(list) {
+    if (watcher) return;
     feed = YL.dom.$("#feed");
     track = YL.dom.$("#feed-track");
     soundBtn = YL.dom.$("#feed-sound");
     if (!feed || !track) return;
-    reels = list;
+    reels = list || [];
 
     /* The slide that is at least 60% on screen is the one playing. */
     watcher = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) activate(Number(e.target.dataset.index)); });
     }, { root: track, threshold: 0.6 });
 
-    YL.dom.on("reels:open", e => open(e.detail.index));
+    YL.dom.on("reels:open", e => open(e.detail.index, e.detail.list));
     soundBtn.addEventListener("click", toggleSound);
     /* Close = go back, so the phone's back button closes the feed too. */
     YL.dom.$("#feed-close").addEventListener("click", () => history.back());

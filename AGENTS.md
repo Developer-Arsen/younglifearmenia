@@ -17,7 +17,6 @@ Find the row, open that file, change it. Do not open anything else.
 | Task | File |
 |---|---|
 | Change any visible text | `index.html` — the text is in the markup |
-| Gallery captions and filter labels | `js/config.js` (`YL_GALLERY` cap, `GALLERY_LABELS`) |
 | Page title / meta description | `<head>` of `index.html` |
 | Alt text for a photo | the `alt` attribute on that `<img>` |
 | Add a language back | see "History" below — this was multilingual until it was cut to English |
@@ -42,15 +41,12 @@ Find the row, open that file, change it. Do not open anything else.
 |---|---|
 | Donation URL | `js/config.js` → `DONATION_URL` |
 | Swap in real photographs | `js/config.js` → `YL_IMAGES`, then `USE_LOCAL_IMAGES = true` |
-| Add/remove/reorder gallery photos | `js/config.js` → `YL_GALLERY` (+ a `g.N` caption key in each i18n file) |
 | Add/remove/reorder a film, or its title and caption | `js/config.js` → `YL_VIDEOS` |
 | Move the films to another host (R2, Stream, Drive) | `js/config.js` → `VIDEO_DIR` + the `file`/`drive`/`stream` key on each entry — full steps in `videos/README.md` |
-| The moving reel wall under the hero | `js/components/reel-wall.js` (how many, how many play), `css/sections/reel-wall.css`, speed/height in `css/base/tokens.css` |
+| The 01 Home reel wall and "Show more reels" | `js/components/reel-wall.js` (how many, how many play), `css/sections/reel-wall.css`, speed/height in `css/base/tokens.css` |
 | Add/remove/reorder a reel, or the reels page | `reels.json` (the list), `reels.html`, `js/reels/*.js`, `css/sections/reels.css` — steps in `videos/README.md` |
+| A reel row in a section (by tag in `reels.json`) | `js/components/reel-row.js`, tiles/playback in `js/core/reel-tiles.js` |
 | How videos are served (R2, cache, hotlink block) | `src/index.js` + `src/media.js` — see `videos/README.md` |
-| Gallery filtering | `js/components/gallery.js` |
-| Lightbox behaviour | `js/components/lightbox.js` |
-| Carousel behaviour | `js/components/testimonials.js` |
 | Camp history tabs | `js/components/camp-history.js` |
 | When the sticky donate bar appears | `js/components/header.js` → `STICKY_AFTER` |
 | Connect the contact form to a backend | `js/components/contact-form.js` → the `submit` handler, nothing else |
@@ -58,10 +54,23 @@ Find the row, open that file, change it. Do not open anything else.
 
 ### `index.html` section map
 
-Only file over 130 lines. Jump straight to the line — do not read from the top.
+The homepage follows the team's 10-step flow, in this order. Search for the
+`<!-- ===== NN ... ===== -->` comment to jump to a section.
 
-| Line | Section |
-|---|---|
+| Step | id | Section |
+|---|---|---|
+| 01 | `#top` | Home: reel wall with the headline over it; "Show more reels" (js/components/reel-wall.js) |
+| 02 | `#story` | Our Story (text from Drive: Web site/02/text) |
+| 03 | `#numbers` | Statistics + "Where we are" (town list to come) |
+| 04 | `#years` | YL 25 video: short cut, button for the full film |
+| 05 | `#camp-history` | Camp transformation: then / transformation / today tabs |
+| 06 | `#camp` | Pioneer Camp: drone loop, camp tour film, camp details |
+| 07 | `#club` | Clubs, with the club reels row (`data-tag="club"`) |
+| 08 | `#ministries` | Our Ministries cards |
+| 09 | `#involved` | How to become a part: Pray, Share, Come & see, Give |
+| 10 | `#contact` | Contact |
+
+---|---|
 | 1–75 | `<head>`: meta, SEO, hreflang, stylesheet links |
 | 77 | header |
 | 112 | mobile menu |
@@ -123,7 +132,7 @@ sed -i 's/?v=20/?v=21/g' index.html    # then ./build.sh
 loaded the site on `localhost:8000` will happily reuse old files and show you a
 stale, sometimes broken page. The version parameter makes that impossible.
 `build.sh` carries the same number onto `dist/styles.css` and `dist/app.js`.
-Current version: **29**.
+Current version: **30**.
 
 ## Two safety nets, do not remove
 

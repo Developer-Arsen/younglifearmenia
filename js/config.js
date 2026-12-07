@@ -47,6 +47,10 @@ const YL_IMAGES = {
   face1:     { local:"images/games/games-face-girl.jpg", remote:"images/games/games-face-girl.jpg" },
   face2:     { local:"images/games/games-face-boy.jpg", remote:"images/games/games-face-boy.jpg" },
   jerryNelda: { local:"images/people/jerry-and-nelda.jpg", remote:"images/people/jerry-and-nelda.jpg" },
+  /* From the team's Drive folder (Web site/02 and 05). */
+  founders:        { local:"images/people/founders.jpg",          remote:"images/people/founders.jpg" },
+  campSovietYears: { local:"images/history/camp-soviet-years.jpg", remote:"images/history/camp-soviet-years.jpg" },
+  campAerialToday: { local:"images/camp/camp-aerial-today.jpg",    remote:"images/camp/camp-aerial-today.jpg" },
   way1:      { local:"images/wet-games/wet-games-group-wide.jpg", remote:"images/wet-games/wet-games-group-wide.jpg" },
   way2:      { local:"images/games/games-stilts-team.jpg", remote:"images/games/games-stilts-team.jpg" },
   way3:      { local:"images/archive/archive-stage.jpg", remote:"images/archive/archive-stage.jpg" },
@@ -191,8 +195,17 @@ const YL_VIDEOS = [
     blurb:  "A walk through the camp — the buildings, the grounds and what happens in them.",
     poster: "campHero",
     scene:  "forest",
-    dur:    "",
-    featured: true
+    dur:    ""
+  },
+  {
+    /* The shortened anniversary film (Drive: Web site/04/video). 04 opens on it. */
+    file:   "25-years-short",
+    title:  "25 years of Young Life Armenia",
+    blurb:  "The anniversary film, shortened.",
+    poster: "arch3",
+    scene:  "archive",
+    dur:    "2:29",
+    years:  true
   },
   {
     file:   "25-years",
@@ -200,8 +213,7 @@ const YL_VIDEOS = [
     blurb:  "The anniversary film: archive footage and today's camp, twenty-five years side by side.",
     poster: "arch3",
     scene:  "archive",
-    dur:    "",
-    years:  true
+    dur:    ""
   },
   {
     file:   "younglife-2",
