@@ -245,6 +245,7 @@ b.ph{display:inline-block}
   .gives{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prayers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .story-photos{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .story-photos--one{grid-template-columns:minmax(0,1fr)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-actions .btn{flex:0 1 auto;min-width:240px}
   .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
