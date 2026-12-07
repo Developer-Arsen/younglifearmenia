@@ -169,7 +169,7 @@ YL.videos = (function () {
     mount(YL.dom.$("#years-film"), YL_VIDEOS.filter(v => v.years)[0]);
     YL.dom.$$("[data-film]").forEach(slot => mount(slot, byFile(slot.getAttribute("data-film"))));
     YL.dom.$$(".js-film-swap").forEach(button => button.addEventListener("click", () => {
-      const video = byFile(button.getAttribute("data-film"));
+      const video = byFile(button.getAttribute("data-swap-film"));
       const slot = YL.dom.$(button.getAttribute("data-target"));
       if (video && slot) { play(slot, video); slot.scrollIntoView({ block: "center" }); }
       button.hidden = true;
