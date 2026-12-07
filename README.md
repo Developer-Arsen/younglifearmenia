@@ -10,7 +10,7 @@ no bundler, no `node_modules`. Open `index.html` in a browser and it runs.
 | # | What | Where |
 |---|------|-------|
 | 1 | Donation link | `js/config.js` → `DONATION_URL` (currently `DONATION_URL_HERE`) |
-| 2 | Domain | `index.html` canonical / `og:` tags, `sitemap.xml`, `robots.txt` — search for `example.org` |
+| 2 | Domain | Done: `younglifearmenia.com` in `index.html`, `sitemap.xml`, `robots.txt` |
 | 3 | Copy | `index.html` — English text lives in the markup |
 | 4 | 25 Years film | drop the file into `videos/` — see `videos/README.md` for the exact filename |
 

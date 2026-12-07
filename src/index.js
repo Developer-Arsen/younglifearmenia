@@ -19,15 +19,15 @@ const YEAR = 31536000;
    large screens; mp4 is the original, the fallback for iPhones that
    cannot play WebM. */
 const FILMS = {
-  "camp-tour":      { webm: "films/camp-tour.webm",      hd: "films/camp-tour-1080.webm",      mp4: "videos/CampTourWithLeeAnn.mp4" },
-  "25-years":       { webm: "films/25-years.webm",       hd: "films/25-years-1080.webm",       mp4: "videos/YoungLife25thbirthdayFullHD.mp4" },
+  "camp-tour":      { webm: "films/camp-tour.webm",      hd: "films/camp-tour-1080-v2.webm",      mp4: "videos/CampTourWithLeeAnn.mp4" },
+  "25-years":       { webm: "films/25-years.webm",       hd: "films/25-years-1080-v2.webm",       mp4: "videos/YoungLife25thbirthdayFullHD.mp4" },
   "younglife-2":    { webm: "films/younglife-2.webm",    mp4: "videos/YoungLife-2-New.mp4" },
-  "25-years-short": { webm: "films/25-years-short.webm", hd: "films/25-years-short-1080.webm" },  /* 04 */
+  "25-years-short": { webm: "films/25-years-short.webm", hd: "films/25-years-short-1080-v2.webm" },  /* 04 */
   "camp-aerial":    { webm: "films/camp-aerial.webm" },     /* 06: silent drone loop */
 };
 
 /* Posters are cached for a year, so a new poster gets a new key. */
-const POSTER = "_poster-v2.webp";
+const POSTER = "_poster-v3.webp";
 
 /* Hosts allowed to embed our media. A request whose Referer is
    some other site gets a 403, so nobody can hotlink the videos. */

@@ -184,7 +184,6 @@ Everything the Young Life Armenia team has to supply:
 - A high-resolution original of the Water Games group shot. The copy supplied
   is 724px wide, so it spans two columns rather than four (see the note in
   `css/responsive.css`). Widen it once a larger file arrives.
-- The real domain (`example.org` in `index.html`, `robots.txt`, `sitemap.xml`)
 - Every value marked with `class="ph"`: founding dates, phone, email,
   testimonial names, article dates
 - A local Armenian phone and email. The July 2025 handout lists Carrie

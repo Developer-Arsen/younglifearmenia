@@ -1,5 +1,4 @@
-# Replace example.org with the real domain before launch.
 User-agent: *
 Allow: /
 
-Sitemap: https://example.org/sitemap.xml
+Sitemap: https://younglifearmenia.com/sitemap.xml
