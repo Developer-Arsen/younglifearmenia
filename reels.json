@@ -14,199 +14,10 @@
   ]
  },
  {
-  "id": "art-therapy",
-  "title": "Art therapy",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "believe-camp",
-  "title": "Believe camp",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp-2",
-  "title": "Camp 2",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp-dance",
-  "title": "Camp dance",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp-day",
-  "title": "Camp day",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp-girls",
-  "title": "Camp girls",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp-invitation",
-  "title": "Camp invitation",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp-music",
-  "title": "Camp music",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp",
-  "title": "Camp",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp3",
-  "title": "Camp 3",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "camp5",
-  "title": "Camp 5",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "champions-mode-on",
-  "title": "Champions mode on",
-  "tags": [
-   "sport"
-  ]
- },
- {
-  "id": "chess",
-  "title": "Chess",
-  "tags": [
-   "sport"
-  ]
- },
- {
   "id": "club-birthday",
   "title": "Club birthday",
   "tags": [
    "club"
-  ]
- },
- {
-  "id": "club-day",
-  "title": "Club day",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "club-day4",
-  "title": "Club day 4",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "club-day5",
-  "title": "Club day 5",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "club-invitation",
-  "title": "Club Invitation",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "club-invitation2",
-  "title": "Club invitation 2",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "club-invitation3",
-  "title": "Club invitation 3",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "club-time",
-  "title": "Club time",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "club",
-  "title": "Club",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "color-games",
-  "title": "Color games",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "day-camp",
-  "title": "Day Camp",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "day-camp3",
-  "title": "Day Camp 3",
-  "tags": [
-   "camp"
-  ]
- },
- {
-  "id": "first-club",
-  "title": "First club",
-  "tags": [
-   "club"
-  ]
- },
- {
-  "id": "friends",
-  "title": "Friends",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "girls-meeting",
-  "title": "Girls meeting",
-  "tags": [
-   "life"
   ]
  },
  {
@@ -217,8 +28,50 @@
   ]
  },
  {
-  "id": "he-is-risen",
-  "title": "He is risen",
+  "id": "art-therapy",
+  "title": "Art therapy",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "champions-mode-on",
+  "title": "Champions mode on",
+  "tags": [
+   "sport"
+  ]
+ },
+ {
+  "id": "believe-camp",
+  "title": "Believe camp",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "color-games",
+  "title": "Color games",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "club-day",
+  "title": "Club day",
+  "tags": [
+   "club"
+  ]
+ },
+ {
+  "id": "camp-2",
+  "title": "Camp 2",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "friends",
+  "title": "Friends",
   "tags": [
    "life"
   ]
@@ -231,50 +84,50 @@
   ]
  },
  {
+  "id": "girls-meeting",
+  "title": "Girls meeting",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "camp-dance",
+  "title": "Camp dance",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "club-day4",
+  "title": "Club day 4",
+  "tags": [
+   "club"
+  ]
+ },
+ {
+  "id": "he-is-risen",
+  "title": "He is risen",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "chess",
+  "title": "Chess",
+  "tags": [
+   "sport"
+  ]
+ },
+ {
+  "id": "camp-day",
+  "title": "Camp day",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
   "id": "hiking-day1",
   "title": "Hiking day 1",
-  "tags": [
-   "hiking"
-  ]
- },
- {
-  "id": "hiking-day10",
-  "title": "Hiking day 10",
-  "tags": [
-   "hiking"
-  ]
- },
- {
-  "id": "hiking-day4",
-  "title": "Hiking Day 4",
-  "tags": [
-   "hiking"
-  ]
- },
- {
-  "id": "hiking-day6",
-  "title": "Hiking day 6",
-  "tags": [
-   "hiking"
-  ]
- },
- {
-  "id": "hiking-day7",
-  "title": "Hiking Day 7",
-  "tags": [
-   "hiking"
-  ]
- },
- {
-  "id": "hiking-day8",
-  "title": "Hiking Day 8",
-  "tags": [
-   "hiking"
-  ]
- },
- {
-  "id": "hiking-day9",
-  "title": "Hiking day 9",
   "tags": [
    "hiking"
   ]
@@ -287,10 +140,31 @@
   ]
  },
  {
+  "id": "club-day5",
+  "title": "Club day 5",
+  "tags": [
+   "club"
+  ]
+ },
+ {
+  "id": "camp-girls",
+  "title": "Camp girls",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
   "id": "kids-hugs",
   "title": "Kids hugs",
   "tags": [
    "life"
+  ]
+ },
+ {
+  "id": "camp-invitation",
+  "title": "Camp invitation",
+  "tags": [
+   "camp"
   ]
  },
  {
@@ -301,66 +175,17 @@
   ]
  },
  {
-  "id": "leadership",
-  "title": "Leadership",
+  "id": "hiking-day10",
+  "title": "Hiking day 10",
   "tags": [
-   "life"
+   "hiking"
   ]
  },
  {
-  "id": "my-name-is",
-  "title": "My name is",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "new-year-club",
-  "title": "New Year club",
+  "id": "club-invitation",
+  "title": "Club Invitation",
   "tags": [
    "club"
-  ]
- },
- {
-  "id": "new-year-gifts",
-  "title": "New Year gifts",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "new-year-mood",
-  "title": "New Year mood",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "next-one-is-you",
-  "title": "Next one is you",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "pottery-time",
-  "title": "Pottery time",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "small-group",
-  "title": "Small group",
-  "tags": [
-   "life"
-  ]
- },
- {
-  "id": "small-group1",
-  "title": "Small group 1",
-  "tags": [
-   "life"
   ]
  },
  {
@@ -371,6 +196,69 @@
   ]
  },
  {
+  "id": "leadership",
+  "title": "Leadership",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "camp-music",
+  "title": "Camp music",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "my-name-is",
+  "title": "My name is",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "camp",
+  "title": "Camp",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "club-invitation2",
+  "title": "Club invitation 2",
+  "tags": [
+   "club"
+  ]
+ },
+ {
+  "id": "hiking-day4",
+  "title": "Hiking Day 4",
+  "tags": [
+   "hiking"
+  ]
+ },
+ {
+  "id": "new-year-gifts",
+  "title": "New Year gifts",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "camp3",
+  "title": "Camp 3",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "new-year-mood",
+  "title": "New Year mood",
+  "tags": [
+   "life"
+  ]
+ },
+ {
   "id": "soccer2",
   "title": "Soccer 2",
   "tags": [
@@ -378,8 +266,78 @@
   ]
  },
  {
-  "id": "summer-time",
-  "title": "Summer time",
+  "id": "club-invitation3",
+  "title": "Club invitation 3",
+  "tags": [
+   "club"
+  ]
+ },
+ {
+  "id": "hiking-day6",
+  "title": "Hiking day 6",
+  "tags": [
+   "hiking"
+  ]
+ },
+ {
+  "id": "next-one-is-you",
+  "title": "Next one is you",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "camp5",
+  "title": "Camp 5",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "pottery-time",
+  "title": "Pottery time",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "day-camp",
+  "title": "Day Camp",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "club-time",
+  "title": "Club time",
+  "tags": [
+   "club"
+  ]
+ },
+ {
+  "id": "small-group",
+  "title": "Small group",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "hiking-day7",
+  "title": "Hiking Day 7",
+  "tags": [
+   "hiking"
+  ]
+ },
+ {
+  "id": "day-camp3",
+  "title": "Day Camp 3",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "small-group1",
+  "title": "Small group 1",
   "tags": [
    "life"
   ]
@@ -392,10 +350,10 @@
   ]
  },
  {
-  "id": "team-building",
-  "title": "Team building",
+  "id": "club",
+  "title": "Club",
   "tags": [
-   "life"
+   "club"
   ]
  },
  {
@@ -406,10 +364,52 @@
   ]
  },
  {
+  "id": "summer-time",
+  "title": "Summer time",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "hiking-day8",
+  "title": "Hiking Day 8",
+  "tags": [
+   "hiking"
+  ]
+ },
+ {
+  "id": "team-building",
+  "title": "Team building",
+  "tags": [
+   "life"
+  ]
+ },
+ {
+  "id": "winter-camp-day",
+  "title": "Winter camp day",
+  "tags": [
+   "camp"
+  ]
+ },
+ {
+  "id": "first-club",
+  "title": "First club",
+  "tags": [
+   "club"
+  ]
+ },
+ {
   "id": "the-best-week",
   "title": "The best week",
   "tags": [
    "life"
+  ]
+ },
+ {
+  "id": "winter-camp",
+  "title": "Winter camp",
+  "tags": [
+   "camp"
   ]
  },
  {
@@ -427,17 +427,17 @@
   ]
  },
  {
-  "id": "winter-camp-day",
-  "title": "Winter camp day",
+  "id": "hiking-day9",
+  "title": "Hiking day 9",
   "tags": [
-   "camp"
+   "hiking"
   ]
  },
  {
-  "id": "winter-camp",
-  "title": "Winter camp",
+  "id": "new-year-club",
+  "title": "New Year club",
   "tags": [
-   "camp"
+   "club"
   ]
  },
  {

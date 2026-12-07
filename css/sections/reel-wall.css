@@ -8,14 +8,14 @@
   -webkit-mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
           mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
 }
-.wall-col:nth-child(n+3){display:none}
 
 /* Each track holds its tiles twice; moving it by half (plus half a gap)
    lands the second copy exactly where the first began, so the loop is seamless. */
 .wall-track{display:flex;flex-direction:column;gap:var(--wall-gap);animation:wall-drift var(--wall-speed) linear infinite}
 .wall-col:nth-child(even) .wall-track{animation-direction:reverse}
-.wall-col:nth-child(3) .wall-track{animation-duration:calc(var(--wall-speed) * 1.2)}
-.wall-col:nth-child(4) .wall-track{animation-duration:calc(var(--wall-speed) * .85)}
+/* Columns drift at slightly different speeds so they never line up. */
+.wall-col:nth-child(3n+2) .wall-track{animation-duration:calc(var(--wall-speed) * 1.15)}
+.wall-col:nth-child(3n) .wall-track{animation-duration:calc(var(--wall-speed) * .9)}
 .wall:hover .wall-track,.wall.is-paused .wall-track{animation-play-state:paused}
 @keyframes wall-drift{to{transform:translateY(calc(-50% - var(--wall-gap) / 2))}}
 

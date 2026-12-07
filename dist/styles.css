@@ -511,14 +511,14 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   -webkit-mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
           mask-image:linear-gradient(transparent,var(--feed-bg) 8%,var(--feed-bg) 92%,transparent);
 }
-.wall-col:nth-child(n+3){display:none}
 
 /* Each track holds its tiles twice; moving it by half (plus half a gap)
    lands the second copy exactly where the first began, so the loop is seamless. */
 .wall-track{display:flex;flex-direction:column;gap:var(--wall-gap);animation:wall-drift var(--wall-speed) linear infinite}
 .wall-col:nth-child(even) .wall-track{animation-direction:reverse}
-.wall-col:nth-child(3) .wall-track{animation-duration:calc(var(--wall-speed) * 1.2)}
-.wall-col:nth-child(4) .wall-track{animation-duration:calc(var(--wall-speed) * .85)}
+/* Columns drift at slightly different speeds so they never line up. */
+.wall-col:nth-child(3n+2) .wall-track{animation-duration:calc(var(--wall-speed) * 1.15)}
+.wall-col:nth-child(3n) .wall-track{animation-duration:calc(var(--wall-speed) * .9)}
 .wall:hover .wall-track,.wall.is-paused .wall-track{animation-play-state:paused}
 @keyframes wall-drift{to{transform:translateY(calc(-50% - var(--wall-gap) / 2))}}
 
@@ -956,13 +956,11 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
   .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wall-col:nth-child(3){display:block}
 }
 @media (min-width:900px){
   .reels-grid{grid-template-columns:repeat(4,1fr)}
   .wall{grid-template-columns:repeat(4,minmax(0,1fr));--wall-gap:1rem}
   .minis{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .wall-col:nth-child(4){display:block}
   .camp-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .header .btn--donate{display:inline-flex}
   .story-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
@@ -1028,7 +1026,6 @@ form{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-
   .reels-grid{grid-template-columns:repeat(5,1fr)}
   .wall{grid-template-columns:repeat(5,minmax(0,1fr))}
   .parts{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .wall-col:nth-child(5){display:block}
   /* The gallery has no breakpoint: its grid is auto-fill, so it steps
      1 -> 4 columns by itself. See css/sections/gallery.css. */
   .story-grid{gap:4.5rem}
