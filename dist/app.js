@@ -53,6 +53,12 @@ const YL_IMAGES = {
   founders:        { local:"images/people/founders.jpg",          remote:"images/people/founders.jpg" },
   campSovietYears: { local:"images/history/camp-soviet-years.jpg", remote:"images/history/camp-soviet-years.jpg" },
   campAerialToday: { local:"images/camp/camp-aerial-today.jpg",    remote:"images/camp/camp-aerial-today.jpg" },
+  watermelon:      { local:"images/games/games-watermelon.jpg",   remote:"images/games/games-watermelon.jpg" },
+  /* Each film's own first frame, served by the Worker from R2, so a
+     film's poster is never a photo that also appears on the page. */
+  film25Short:     { local:"/video/25-years-short.webp", remote:"/video/25-years-short.webp" },
+  film25:          { local:"/video/25-years.webp",       remote:"/video/25-years.webp" },
+  filmCampTour:    { local:"/video/camp-tour.webp",      remote:"/video/camp-tour.webp" },
   way1:      { local:"images/wet-games/wet-games-group-wide.jpg", remote:"images/wet-games/wet-games-group-wide.jpg" },
   way2:      { local:"images/games/games-stilts-team.jpg", remote:"images/games/games-stilts-team.jpg" },
   way3:      { local:"images/archive/archive-stage.jpg", remote:"images/archive/archive-stage.jpg" },
@@ -195,7 +201,7 @@ const YL_VIDEOS = [
     file:   "camp-tour",
     title:  "A tour of Pioneer Camp with Lee Ann",
     blurb:  "A walk through the camp — the buildings, the grounds and what happens in them.",
-    poster: "campHero",
+    poster: "filmCampTour",
     scene:  "forest",
     dur:    ""
   },
@@ -204,7 +210,7 @@ const YL_VIDEOS = [
     file:   "25-years-short",
     title:  "25 years of Young Life Armenia",
     blurb:  "The anniversary film, shortened.",
-    poster: "arch3",
+    poster: "film25Short",
     scene:  "archive",
     dur:    "2:29",
     years:  true
@@ -213,7 +219,7 @@ const YL_VIDEOS = [
     file:   "25-years",
     title:  "25 years of Young Life Armenia",
     blurb:  "The anniversary film: archive footage and today's camp, twenty-five years side by side.",
-    poster: "arch3",
+    poster: "film25",
     scene:  "archive",
     dur:    ""
   },
@@ -1107,7 +1113,8 @@ YL.reelWall = (function () {
 
     YL.reelTiles.load()
       .then(data => {
-        list = data;
+        /* Club reels have their own row in 07 Clubs, so Home doesn't repeat them. */
+        list = data.filter(r => (r.tags || []).indexOf("club") === -1);
         buildColumns();
         if (more) more.addEventListener("click", showMore);
         /* Rotating a phone or resizing a window can change the column count. */

@@ -79,7 +79,8 @@ YL.reelWall = (function () {
 
     YL.reelTiles.load()
       .then(data => {
-        list = data;
+        /* Club reels have their own row in 07 Clubs, so Home doesn't repeat them. */
+        list = data.filter(r => (r.tags || []).indexOf("club") === -1);
         buildColumns();
         if (more) more.addEventListener("click", showMore);
         /* Rotating a phone or resizing a window can change the column count. */
